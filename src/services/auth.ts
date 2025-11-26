@@ -24,6 +24,7 @@ export const login = async (
     const resp = await Axios.post<LoginResponse>(`/auth/login`, credentials);
     return resp.data;
   } catch (error) {
+    console.error("Login service error:", error);
     throw new Error("Login failed");
   }
 };

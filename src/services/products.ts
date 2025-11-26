@@ -35,16 +35,6 @@ export const getProducts = async (pageParam = 0): Promise<ProductsResponse> => {
   }
 };
 
-export const deleteProduct = async (id: number): Promise<Product> => {
-  try {
-    const resp = await Axios.delete(`/products/${id}`);
-    return { ...resp.data, isDeleted: true };
-  } catch (error) {
-    console.log("deleteProduct ERROR ===>", error);
-    throw error;
-  }
-};
-
 export const getCategoryProducts = async (
   category: string,
   pageParam = 0

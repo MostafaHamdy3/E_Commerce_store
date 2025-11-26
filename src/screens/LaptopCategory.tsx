@@ -6,17 +6,13 @@ import {
   View,
 } from "react-native";
 
-import { useDispatch } from "react-redux";
-
 import { useLaptopsQuery } from "../hooks/useCateogryProductsQuery";
 import ProductCard from "../components/ProductCard";
 import NoInternetConnection from "../components/NoInternetConnection";
-import { resetInactivity } from "../store/authSlice";
 import { saveQueryCache } from "../utils/queryPersistence";
 import { useTheme } from "../theme/ThemeContext";
 
 const LaptopCategory = () => {
-  const dispatch = useDispatch();
   const { getThemeColor } = useTheme();
   const {
     data,
@@ -34,13 +30,8 @@ const LaptopCategory = () => {
   }, [data?.pages?.length]);
 
   const handleRefresh = () => {
-    dispatch(resetInactivity());
     refetchCategory();
   };
-
-  const handleScroll = useCallback(() => {
-    dispatch(resetInactivity());
-  }, [dispatch]);
 
   const handleEndReached = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -88,8 +79,6 @@ const LaptopCategory = () => {
             />
           }
           ListHeaderComponent={<View style={{ height: 16 }} />}
-          onScroll={handleScroll}
-          scrollEventThrottle={200}
           numColumns={2}
           columnWrapperStyle={{ justifyContent: "space-between" }}
           showsVerticalScrollIndicator={false}

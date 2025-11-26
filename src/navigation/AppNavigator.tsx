@@ -24,14 +24,12 @@ import { validateSession } from "../services/auth";
 import {
   loginSuccess,
   logout,
-  resetInactivity,
   selectAuth,
 } from "../store/authSlice";
 import {
   checkInternetConnection,
   initNetworkListener,
 } from "../services/connection";
-import { LOCK_TIME } from "../utils/constants";
 import LockModal from "../components/LockModal";
 import {
   clearQueryCache,
@@ -55,10 +53,6 @@ function BottomTabNavigator() {
     clearAuth();
     clearQueryCache();
   };
-
-  const handleTabFocus = useCallback(() => {
-    dispatch(resetInactivity());
-  }, [dispatch]);
 
   const getBottomTabIcon = (routeName: string, focused: boolean) => {
     const iconColor = useMemo(
@@ -89,9 +83,6 @@ function BottomTabNavigator() {
           backgroundColor: getThemeColor('bgScreen'),
         },
       })}
-      screenListeners={{
-        focus: handleTabFocus,
-      }}
     >
       {I18nManager.isRTL ? (
         <>
@@ -132,23 +123,11 @@ const AppNavigator = () => {
   const dispatch = useDispatch();
   const appState = useRef(AppState.currentState);
 
-  const { isAuthenticated, lastInteraction } = useSelector(selectAuth);
+  const { isAuthenticated } = useSelector(selectAuth);
 
   const [isInitialized, setIsInitialized] = useState(false);
   const [isLock, setIsLock] = useState(false);
   const [dehydratedState, setDehydratedState] = useState<any>(undefined);
-
-  useEffect(() => {
-    if (!isAuthenticated) return;
-    const remainingTime = LOCK_TIME - (Date.now() - lastInteraction);
-    const timeoutId = setTimeout(
-      () => {
-        setIsLock(true);
-      },
-      Math.max(0, remainingTime)
-    );
-    return () => clearTimeout(timeoutId);
-  }, [isAuthenticated, lastInteraction]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener(
@@ -170,7 +149,6 @@ const AppNavigator = () => {
         if (token) {
           const response = await validateSession();
           dispatch(loginSuccess(response));
-          dispatch(resetInactivity());
           setIsLock(true);
         }
       } catch (error) {
@@ -202,7 +180,6 @@ const AppNavigator = () => {
         token
       ) {
         setIsLock(true);
-        dispatch(resetInactivity());
         saveQueryCache();
       }
       appState.current = nextAppState;
@@ -212,7 +189,6 @@ const AppNavigator = () => {
 
   const unlockHandler = useCallback(() => {
     setIsLock(false);
-    dispatch(resetInactivity());
   }, [dispatch]);
 
   if (!isInitialized) {

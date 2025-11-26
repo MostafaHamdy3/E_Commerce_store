@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "store_payIn",
+    "name": "E_Commerce",
     "slug": "e-commerce",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -21,14 +21,14 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow $(Store_PayIn) to use Face ID."
+          "faceIDPermission": "Allow $(E_Commerce) to use Face ID."
         }
       ]
     ],
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSFaceIDUsageDescription": "The Store_PayIn app uses Face ID for authentication."
+        "NSFaceIDUsageDescription": "The E_Commerce app uses Face ID for authentication."
       },
       "bundleIdentifier": "com.mostafa7amdy.store-payIn"
     },

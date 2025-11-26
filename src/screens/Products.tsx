@@ -6,18 +6,14 @@ import {
   View,
 } from "react-native";
 
-import { useDispatch } from "react-redux";
-
 import { useProductsQuery } from "../hooks/useProductsQuery";
 import ProductCard from "../components/ProductCard";
 import { checkInternetConnection } from "../services/connection";
 import NoInternetConnection from "../components/NoInternetConnection";
-import { resetInactivity } from "../store/authSlice";
 import { saveQueryCache } from "../utils/queryPersistence";
 import { useTheme } from "../theme/ThemeContext";
 
 const Products = () => {
-  const dispatch = useDispatch();
   const { getThemeColor } = useTheme();
   const {
     data: productsData,
@@ -39,13 +35,8 @@ const Products = () => {
   }, [productsData?.pages?.length]);
 
   const handleRefresh = () => {
-    dispatch(resetInactivity());
     refetchProducts();
   };
-
-  const handleScroll = useCallback(() => {
-    dispatch(resetInactivity());
-  }, [dispatch]);
 
   const handleEndReached = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -59,7 +50,7 @@ const Products = () => {
   );
 
   const renderItem = useCallback(
-    ({ item }: { item: any }) => <ProductCard product={item} isAllTab={true} />,
+    ({ item }: { item: any }) => <ProductCard product={item} />,
     []
   );
 
@@ -92,8 +83,6 @@ const Products = () => {
               tintColor={getThemeColor('primaryColor')}
             />
           }
-          onScroll={handleScroll}
-          scrollEventThrottle={200}
           numColumns={2}
           columnWrapperStyle={{ justifyContent: "space-between" }}
           showsVerticalScrollIndicator={false}

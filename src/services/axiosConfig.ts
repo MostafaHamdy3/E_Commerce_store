@@ -5,6 +5,7 @@ import { getAccessToken } from "../utils/storage";
 
 const Axios: AxiosInstance = axios.create({
   baseURL: BASE_URL,
+  timeout: 10000,
   headers: {
     "Content-Type": "application/json",
   },
