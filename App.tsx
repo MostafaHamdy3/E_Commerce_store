@@ -34,6 +34,9 @@ export default function App() {
     'enRg': require('./src/assets/fonts/SourceSans3-Regular.ttf'),
     'enMd': require('./src/assets/fonts/SourceSans3-Medium.ttf'),
     'enB': require('./src/assets/fonts/SourceSans3-Bold.ttf'),
+    'arRg': require('./src/assets/fonts/IBMPlexSansArabic-Regular.ttf'),
+    'arMd': require('./src/assets/fonts/IBMPlexSansArabic-Medium.ttf'),
+    'arB': require('./src/assets/fonts/IBMPlexSansArabic-Bold.ttf'),
   });
 
   if (!fontsLoaded) return null;

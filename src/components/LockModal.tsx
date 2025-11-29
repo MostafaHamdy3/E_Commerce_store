@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { Modal, Text, View } from "react-native";
 
 import * as LocalAuthentication from "expo-local-authentication";
@@ -11,13 +11,18 @@ type LockModalProps = {
 };
 
 const LockModal = ({ isVisible, unlockHandler }: LockModalProps) => {
+  const isAuthenticating = useRef(false);
+
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && !isAuthenticating.current) {
       handleBiometric();
     }
   }, [isVisible]);
 
   const handleBiometric = async () => {
+    if (isAuthenticating.current) return;
+
+    isAuthenticating.current = true;
     try {
       const result = await LocalAuthentication.authenticateAsync({
         promptMessage: "Authenticate with your biometric credential",
@@ -29,6 +34,8 @@ const LockModal = ({ isVisible, unlockHandler }: LockModalProps) => {
       }
     } catch (error) {
       console.log("handleBiometric ERROR ==>", error);
+    } finally {
+      isAuthenticating.current = false;
     }
   };
 

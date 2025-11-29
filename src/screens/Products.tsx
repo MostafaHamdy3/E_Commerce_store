@@ -1,17 +1,18 @@
 import React, { useCallback, useEffect, useMemo } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  RefreshControl,
-  View,
-} from "react-native";
+import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 
 import { useProductsQuery } from "../hooks/useProductsQuery";
 import ProductCard from "../components/ProductCard";
+import LoadingScreen from "../components/LoadingScreen";
 import { checkInternetConnection } from "../services/connection";
 import NoInternetConnection from "../components/NoInternetConnection";
 import { saveQueryCache } from "../utils/queryPersistence";
 import { useTheme } from "../theme/ThemeContext";
+import { Product } from "../services/products";
+import { CategoryGroup, filterActiveProducts, groupProductsByCategory } from "../utils/productHelpers";
+import { scaleFont } from "../utils/Normalize";
+
+const MAX_PRODUCTS_PER_CATEGORY = 7;
 
 const Products = () => {
   const { getThemeColor } = useTheme();
@@ -32,11 +33,18 @@ const Products = () => {
     if (productsData?.pages) {
       saveQueryCache();
     }
-  }, [productsData?.pages?.length]);
+  }, [productsData?.pages]);
 
-  const handleRefresh = () => {
-    refetchProducts();
-  };
+  const allProducts = useMemo(() => {
+    if (!productsData?.pages) return [];
+    const products = productsData.pages.flatMap((page) => page.products);
+    return filterActiveProducts(products);
+  }, [productsData?.pages]);
+
+  const categorizedProducts = useMemo(
+    () => groupProductsByCategory(allProducts, MAX_PRODUCTS_PER_CATEGORY),
+    [allProducts]
+  );
 
   const handleEndReached = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -44,67 +52,73 @@ const Products = () => {
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  const allProducts = useMemo(
-    () => productsData?.pages.flatMap((page) => page.products.filter((p) => !p.isDeleted)) || [],
-    [productsData?.pages]
-  );
-
   const renderItem = useCallback(
-    ({ item }: { item: any }) => <ProductCard product={item} />,
+    ({ item }: { item: Product }) => <ProductCard product={item} />,
     []
   );
 
-  const keyExtractor = useCallback((item: any) => item.id.toString(), []);
-
-  if (productsLoading) {
-    return (
-      <View className={"flex-1 justify-center items-center bg-bgScreen"}>
-        <ActivityIndicator
-          size="large"
-          color={getThemeColor('primaryColor')}
+  const renderCategorySection = useCallback(
+    ({ item }: { item: CategoryGroup }) => (
+      <View className="mb-6">
+        <Text className="font-bold text-textPrimary capitalize mb-4" style={styles.categoryTitle}>
+          {item.category}
+        </Text>
+        <FlatList
+          data={item.products}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyExtractor={(product) => product.id.toString()}
+          renderItem={renderItem}
         />
       </View>
-    );
+    ),
+    [renderItem]
+  );
+
+  const keyExtractor = useCallback((item: CategoryGroup) => item.category, []);
+
+  const renderFooter = useCallback(() => {
+    if (!isFetchingNextPage) return null;
+    return <LoadingScreen />;
+  }, [isFetchingNextPage]);
+
+  if (productsLoading) {
+    return <LoadingScreen />;
   }
 
   return (
     <>
       <NoInternetConnection />
-      <View className={"flex-1 bg-bgScreen p-4"}>
+      <View className="flex-1 bg-bgScreen p-4">
         <FlatList
-          data={allProducts}
+          data={categorizedProducts}
           keyExtractor={keyExtractor}
-          renderItem={renderItem}
+          renderItem={renderCategorySection}
           refreshControl={
             <RefreshControl
               refreshing={productsLoading && !!productsData}
-              onRefresh={handleRefresh}
+              onRefresh={refetchProducts}
               colors={[getThemeColor('primaryColor')]}
               tintColor={getThemeColor('primaryColor')}
             />
           }
-          numColumns={2}
-          columnWrapperStyle={{ justifyContent: "space-between" }}
           showsVerticalScrollIndicator={false}
-          ListHeaderComponent={<View style={{ height: 16 }} />}
           onEndReached={handleEndReached}
           onEndReachedThreshold={0.5}
           removeClippedSubviews={true}
-          maxToRenderPerBatch={30}
-          initialNumToRender={10}
-          ListFooterComponent={
-            isFetchingNextPage ? (
-              <ActivityIndicator
-                size="small"
-                color={getThemeColor('primaryColor')}
-                style={{ marginVertical: 16 }}
-              />
-            ) : null
-          }
+          maxToRenderPerBatch={10}
+          initialNumToRender={5}
+          ListFooterComponent={renderFooter}
         />
       </View>
     </>
   );
 };
+
+const styles = StyleSheet.create({
+  categoryTitle: {
+    fontSize: scaleFont(20),
+  },
+});
 
 export default Products;

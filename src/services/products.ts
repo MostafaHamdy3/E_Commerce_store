@@ -13,6 +13,15 @@ export interface Product {
   thumbnail: string;
   images: string[];
   isDeleted?: boolean;
+  reviews?: Review[];
+}
+
+export interface Review {
+  rating: number;
+  comment: string;
+  date: string;
+  reviewerName: string;
+  reviewerEmail: string;
 }
 
 export interface ProductsResponse {
@@ -47,6 +56,32 @@ export const getCategoryProducts = async (
     return resp.data;
   } catch (error) {
     console.log("getCategoryProducts ERROR ===>", error);
+    throw error;
+  }
+};
+
+export interface Category {
+  slug: string;
+  name: string;
+  url: string;
+}
+
+export const getCategories = async (): Promise<Category[]> => {
+  try {
+    const resp = await Axios.get<Category[]>("/products/categories");
+    return resp.data;
+  } catch (error) {
+    console.log("getCategories ERROR ===>", error);
+    throw error;
+  }
+};
+
+export const getProductById = async (productId: number): Promise<Product> => {
+  try {
+    const resp = await Axios.get<Product>(`/products/${productId}`);
+    return resp.data;
+  } catch (error) {
+    console.log("getProductById ERROR ===>", error);
     throw error;
   }
 };
