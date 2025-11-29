@@ -1,43 +1,55 @@
-import React from "react";
-import { I18nManager, Image, StyleSheet, Text, View } from "react-native";
+import React, { useMemo } from "react";
+import {
+  I18nManager,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { useDispatch } from "react-redux";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { Formik, FormikHelpers } from "formik";
-import { object, string } from "yup";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
-import { scaleFont } from "../utils/Normalize";
 import InputIcon from "../components/common/InputIcon";
 import { useTheme } from "../theme/ThemeContext";
 import { Button } from "../components/common/Button";
 import { useLoginMutation } from "../hooks/useLoginMutation";
-import { setAccessToken } from "../utils/storage";
-import { loginSuccess } from "../store/authSlice";
+import { useAuthSuccess } from "../hooks/useAuthSuccess";
+import { createLoginSchema } from "../utils/validationSchemas";
+import { authStyles } from "../utils/authStyles";
 import Email from "../assets/svgs/email.svg";
 import Password from "../assets/svgs/lock.svg";
+import i18n from "../locales/i18n";
+import { RootStackParamList } from "../types/navigation";
+import { isRTL } from "../utils/I18nUtils";
 
-type LoginFormValues = {
-  username: string;
+interface LoginFormValues {
+  email: string;
   password: string;
-};
+}
 
-const initialValues: LoginFormValues & { status?: { error?: string } } = {
-  username: "",
+type LoginScreenNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  "Login"
+>;
+
+interface LoginProps {
+  navigation: LoginScreenNavigationProp;
+}
+
+const INITIAL_VALUES: LoginFormValues = {
+  email: "",
   password: "",
-  status: { error: undefined },
 };
 
-const Login = () => {
+const Login = ({ navigation }: LoginProps) => {
   const { getThemeColor } = useTheme();
-  const dispatch = useDispatch();
+  const { handleAuthSuccess } = useAuthSuccess();
   const loginMutation = useLoginMutation();
 
-  const loginSchema = object({
-    username: string().required("This field is required"),
-    password: string()
-      .min(6, "Password must be more than 6 characters")
-      .required("This field is required"),
-  });
+  const rtl = isRTL();
+  const loginSchema = useMemo(() => createLoginSchema(), []);
 
   const handleLogin = async (
     values: LoginFormValues,
@@ -45,20 +57,20 @@ const Login = () => {
   ): Promise<void> => {
     try {
       const response = await loginMutation.mutateAsync({
-        username: values.username,
+        email: values.email,
         password: values.password,
       });
-
-      setAccessToken(response.accessToken);
-      // setUser(response);
-      dispatch(loginSuccess(response));
+      handleAuthSuccess(response);
       actions.resetForm();
     } catch (error) {
-      console.log("handleLogin ERROR ==>", error);
       const errorMessage =
-        error instanceof Error ? error.message : "Login failed";
+        error instanceof Error ? error.message : i18n.t("auth.loginFailed");
       actions.setStatus({ error: errorMessage });
     }
+  };
+
+  const goToSignup = (): void => {
+    navigation.navigate("Signup");
   };
 
   return (
@@ -68,17 +80,26 @@ const Login = () => {
       contentContainerStyle={{ flexGrow: 1 }}
       keyboardShouldPersistTaps="handled"
     >
-      <View className={"flex-1 bg-bgScreen items-center justify-center pb-36"}>
-        <Image source={require("../assets/logo.png")} className={"w-48 h-48 mb-[-24px]"} />
-        <Text className={'text-mainColor font-enMd'} style={styles.welcomeText}>
-          {"Welcome Back!"}
+      <View className="flex-1 bg-bgScreen items-center justify-center pb-36">
+        <Image
+          source={require("../assets/logo.png")}
+          className="w-48 h-48 mb-[-24px]"
+        />
+        <Text
+          className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
+          style={authStyles.welcomeText}
+        >
+          {i18n.t("auth.welcomeBack")}
         </Text>
-        <Text className={'w-full text-center text-descColor font-enMd'} style={styles.continueText}>
-          {"Sign in to your account"}
+        <Text
+          className={`w-full text-center text-descColor ${rtl ? "font-arMd" : "font-enMd"}`}
+          style={authStyles.continueText}
+        >
+          {i18n.t("auth.signInToAccount")}
         </Text>
-        <View className={"w-[92%] mt-12"}>
+        <View className="w-[92%] mt-12">
           <Formik
-            initialValues={initialValues}
+            initialValues={INITIAL_VALUES}
             validationSchema={loginSchema}
             onSubmit={handleLogin}
           >
@@ -86,39 +107,40 @@ const Login = () => {
               <>
                 <InputIcon
                   escortSvg={<Email color={getThemeColor("placeholder")} />}
-                  placeholder={"Username"}
-                  value={formikProps.values.username}
-                  onChangeText={formikProps.handleChange("username")}
-                  onBlur={formikProps.handleBlur("username")}
+                  placeholder={i18n.t("auth.email")}
+                  value={formikProps.values.email}
+                  onChangeText={formikProps.handleChange("email")}
+                  onBlur={formikProps.handleBlur("email")}
+                  keyboardType="email-address"
                 />
                 <Text
-                  className={`text-error mt-1 mx-2 font-enRg ${I18nManager.isRTL ? 'text-right' : 'text-left'}`}
-                  style={styles.errorText}
+                  className={`text-error mt-1 mx-2 ${rtl ? "font-arRg text-right" : "font-enRg text-left"}`}
+                  style={authStyles.errorText}
                 >
-                  {formikProps.touched.username && formikProps.errors.username}
+                  {formikProps.touched.email && formikProps.errors.email}
                 </Text>
                 <InputIcon
                   escortSvg={<Password color={getThemeColor("placeholder")} />}
-                  placeholder={"Password"}
+                  placeholder={i18n.t("auth.password")}
                   value={formikProps.values.password}
                   onChangeText={formikProps.handleChange("password")}
                   onBlur={formikProps.handleBlur("password")}
-                  secureTextEntry={true}
+                  secureTextEntry
                 />
                 <Text
-                  className={`text-error mt-1 mx-2 font-enRg ${I18nManager.isRTL ? 'text-right' : 'text-left'}`}
-                  style={styles.errorText}
+                  className={`text-error mt-1 mx-2 ${rtl ? "font-arRg text-right" : "font-enRg text-left"}`}
+                  style={authStyles.errorText}
                 >
                   {formikProps.touched.password && formikProps.errors.password}
                 </Text>
                 <Text
-                  className={`text-error mb-1 mx-2 font-enMd ${I18nManager.isRTL ? 'text-right' : 'text-left'}`}
-                  style={styles.errorText}
+                  className={`text-error mb-1 mx-2 ${rtl ? "font-arMd text-right" : "font-enMd text-left"}`}
+                  style={authStyles.errorText}
                 >
                   {formikProps.status?.error}
                 </Text>
                 <Button
-                  btnText={"Sign In"}
+                  btnText={i18n.t("auth.signIn")}
                   onPress={formikProps.handleSubmit}
                   isLoading={loginMutation.isPending}
                   disabled={formikProps.isSubmitting}
@@ -126,16 +148,26 @@ const Login = () => {
               </>
             )}
           </Formik>
+          <View
+            className={`${rtl ? "flex-row-reverse" : "flex-row"} gap-1 mt-6`}
+          >
+            <Text
+              className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
+            >
+              {i18n.t("auth.noAccount")}
+            </Text>
+            <TouchableOpacity onPress={goToSignup}>
+              <Text
+                className={`text-primaryColor ${rtl ? "font-arMd" : "font-enMd"}`}
+              >
+                {i18n.t("auth.signUp")}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </KeyboardAwareScrollView>
   );
 };
-
-const styles = StyleSheet.create({
-  welcomeText: { fontSize: scaleFont(27) },
-  continueText: { fontSize: scaleFont(14) },
-  errorText: { fontSize: scaleFont(12) },
-});
 
 export default Login;

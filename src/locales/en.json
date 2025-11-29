@@ -1,8 +1,42 @@
 {
+  "auth": {
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signUp": "Sign Up",
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "fillDetails": "Fill in your details to get started",
+    "welcomeBack": "Welcome Back!",
+    "signInToAccount": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "fullNameMin": "Name must be at least 2 characters",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordsNotMatch": "Passwords do not match",
+    "loginFailed": "Login failed. Please try again.",
+    "signupFailed": "Sign up failed. Please try again."
+  },
   "bottomTabs": {
     "Home": "Home",
     "Category": "Categories",
     "Profile": "Profile",
     "Cart": "Cart"
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "logout": "Logout",
+    "logoutTitle": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "loggingOut": "Logging out...",
+    "logoutError": "Failed to logout. Please try again.",
+    "cancel": "Cancel",
+    "error": "Error",
+    "noName": "No Name",
+    "noEmail": "No Email"
   }
 }

@@ -1,8 +1,42 @@
 {
+  "auth": {
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "signUp": "إنشاء حساب",
+    "signIn": "تسجيل الدخول",
+    "createAccount": "إنشاء حساب",
+    "fillDetails": "املأ بياناتك للبدء",
+    "welcomeBack": "مرحباً بعودتك!",
+    "signInToAccount": "سجل دخولك إلى حسابك",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "fullName": "الاسم الكامل",
+    "required": "هذا الحقل مطلوب",
+    "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح",
+    "fullNameMin": "يجب أن يكون الاسم حرفين على الأقل",
+    "passwordMin": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+    "passwordsNotMatch": "كلمات المرور غير متطابقة",
+    "loginFailed": "فشل تسجيل الدخول. حاول مرة أخرى.",
+    "signupFailed": "فشل إنشاء الحساب. حاول مرة أخرى."
+  },
   "bottomTabs": {
     "Home": "الرئيسية",
     "Category": "الفئات",
     "Profile": "الحساب",
     "Cart": "العربة"
+  },
+  "profile": {
+    "title": "الحساب",
+    "language": "اللغة",
+    "logout": "تسجيل الخروج",
+    "logoutTitle": "تسجيل الخروج",
+    "logoutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "loggingOut": "جاري تسجيل الخروج...",
+    "logoutError": "فشل تسجيل الخروج. حاول مرة أخرى.",
+    "cancel": "إلغاء",
+    "error": "خطأ",
+    "noName": "لا يوجد اسم",
+    "noEmail": "لا يوجد بريد"
   }
 }

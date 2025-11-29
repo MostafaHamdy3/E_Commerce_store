@@ -3,6 +3,7 @@ import { Product } from '../services/products';
 
 export type RootStackParamList = {
   Login: undefined;
+  Signup: undefined;
   Home: undefined;
   CategoryProducts: {
     categorySlug: string;

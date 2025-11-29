@@ -32,6 +32,7 @@ import CategoriesIcon from "../assets/svgs/products.svg";
 import ProfileIcon from "../assets/svgs/user.svg";
 import CartIcon from "../assets/svgs/cart.svg";
 import { scaleFont } from "../utils/Normalize";
+import { Signup } from "../screens/Signup";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTab = createBottomTabNavigator();
@@ -123,8 +124,10 @@ const AppNavigator = () => {
         if (token) {
           try {
             const response = await validateSession();
-            dispatch(loginSuccess(response));
-            setIsLock(true);
+            if (response) {
+              dispatch(loginSuccess(response.user));
+              setIsLock(true);
+            }
           } catch (error) {
             clearAuth();
             console.log("Session validation failed:", error);
@@ -195,7 +198,10 @@ const AppNavigator = () => {
               <Stack.Screen name="ProductDetails" component={ProductDetails} />
             </>
           ) : (
-            <Stack.Screen name="Login" component={Login} />
+            <>
+              <Stack.Screen name="Login" component={Login} />
+              <Stack.Screen name="Signup" component={Signup} />
+            </>
           )}
         </Stack.Navigator>
       </NavigationContainer>
