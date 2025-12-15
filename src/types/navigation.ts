@@ -4,7 +4,9 @@ import { Product } from '../services/products';
 export type RootStackParamList = {
   Login: undefined;
   Signup: undefined;
-  Home: undefined;
+  MainApp:  {
+    screen?: string;
+  };
   CategoryProducts: {
     categorySlug: string;
     categoryName: string;
@@ -12,6 +14,7 @@ export type RootStackParamList = {
   ProductDetails: {
     product: Product;
   };
+  Cart: undefined;
 };
 
 export type NavigationProp = NativeStackNavigationProp<RootStackParamList>;

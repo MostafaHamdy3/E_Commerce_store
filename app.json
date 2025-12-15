@@ -11,7 +11,7 @@
       [
         "react-native-bootsplash",
         {
-          "assetsDir": "assets/bootsplash",
+          "assetsDir": "src/assets/bootsplash",
           "android": {
             "parentTheme": "TransparentStatus",
             "darkContentBarsStyle": true

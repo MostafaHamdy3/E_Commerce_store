@@ -60,7 +60,7 @@ const Products = () => {
   const renderCategorySection = useCallback(
     ({ item }: { item: CategoryGroup }) => (
       <View className="mb-6">
-        <Text className="font-bold text-textPrimary capitalize mb-4" style={styles.categoryTitle}>
+        <Text className="font-bold text-mainColor capitalize mb-4" style={styles.categoryTitle}>
           {item.category}
         </Text>
         <FlatList

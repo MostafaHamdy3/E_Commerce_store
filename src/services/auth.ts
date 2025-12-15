@@ -104,17 +104,21 @@ export const signup = async (credentials: AuthCredentials): Promise<AuthResponse
   }
 };
 
-export const logoutUser = async (): Promise<void> => {
-  try {
-    await signOut(auth);
-  } catch (error: any) {
-    console.error("Logout error:", error);
-    throw new Error(getAuthErrorMessage(error, "Logout failed"));
-  }
-};
-
 export const validateSession = async (): Promise<AuthResponse | null> => {
-  const user = auth.currentUser;
-  if (!user) return null;
-  return createAuthResponse(user);
+  return new Promise((resolve) => {
+    const unsubscribe = auth.onAuthStateChanged(async (user) => {
+      unsubscribe();
+      if (!user) {
+        resolve(null);
+      } else {
+        try {
+          const response = await createAuthResponse(user);
+          resolve(response);
+        } catch (error) {
+          console.error("Error creating auth response:", error);
+          resolve(null);
+        }
+      }
+    });
+  });
 };

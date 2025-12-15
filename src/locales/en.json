@@ -1,24 +1,26 @@
 {
   "auth": {
-    "noAccount": "Don't have an account?",
-    "haveAccount": "Already have an account?",
-    "signUp": "Sign Up",
-    "signIn": "Sign In",
-    "createAccount": "Create Account",
-    "fillDetails": "Fill in your details to get started",
-    "welcomeBack": "Welcome Back!",
-    "signInToAccount": "Sign in to your account",
+    "welcome": "Welcome Back!",
+    "loginToContinue": "Login to continue your journey.",
+    "fullName": "Full Name",
     "email": "Email",
     "password": "Password",
-    "confirmPassword": "Confirm Password",
-    "fullName": "Full Name",
-    "required": "This field is required",
-    "invalidEmail": "Please enter a valid email address",
-    "fullNameMin": "Name must be at least 2 characters",
-    "passwordMin": "Password must be at least 6 characters",
-    "passwordsNotMatch": "Passwords do not match",
-    "loginFailed": "Login failed. Please try again.",
-    "signupFailed": "Sign up failed. Please try again."
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign Up",
+    "login": "Login",
+    "createAccount": "Create an account",
+    "fillDetails": "Fill in your details to get started",
+    "haveAccount": "Already have an account?"
+  },
+  "validation": {
+    "invalidLogin": "Email or Password are invalid!",
+    "emailAlreadyExist": "Email already exist!",
+    "invalidEmail": "Invalid email!",
+    "moreThan6Chars": "Password must be more than 6 characters",
+    "passwordsMustMatch": "Passwords must match",
+    "thisFieldIsRequired": "This field is required",
+    "noSpaces":"No spaces allowed",
+    "passwordRules":"English letters, numbers & symbols"
   },
   "bottomTabs": {
     "Home": "Home",
@@ -26,17 +28,26 @@
     "Profile": "Profile",
     "Cart": "Cart"
   },
-  "profile": {
-    "title": "Profile",
+  "settings": {
+    "profile": "Profile",
     "language": "Language",
+    "selectLanguage": "Select Language",
+    "darkMode": "Dark Mode",
+    "arabic": "Arabic",
+    "english": "English",
     "logout": "Logout",
-    "logoutTitle": "Logout",
-    "logoutConfirm": "Are you sure you want to logout?",
-    "loggingOut": "Logging out...",
-    "logoutError": "Failed to logout. Please try again.",
-    "cancel": "Cancel",
-    "error": "Error",
-    "noName": "No Name",
-    "noEmail": "No Email"
+    "logoutSure": "Are you sure you want to logout?"
+  },
+  "products": {
+    "categories": "Categories"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "cart": {
+    "emptyCart": "Your cart is empty for a long time",
+    "whenAdd": "When will you start adding products?",
+    "startShoppingNow": "Start shopping now"
   }
 }

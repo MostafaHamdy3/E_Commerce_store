@@ -1,10 +1,15 @@
 import React, { memo } from "react";
-import { Image, Platform, StyleSheet, Text, TouchableOpacity } from "react-native";
-import { scaleFont } from "../utils/Normalize";
+import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+
+import { scaleFont } from "../utils/Normalize";
 import { RootStackParamList } from "../types/navigation";
 import { Product } from "../services/products";
+import { useTheme } from "../theme/ThemeContext";
+import Heart from '../assets/svgs/heart-plus.svg';
+import CartPlus from '../assets/svgs/cart-plus.svg';
 
 type ProductCardNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -14,10 +19,15 @@ type productCardProps = {
 
 const ProductCard = ({ product }: productCardProps) => {
   const navigation = useNavigation<ProductCardNavigationProp>();
+  const {getThemeColor} = useTheme();
 
   const handlePress = () => {
     navigation.navigate("ProductDetails", { product });
   };
+
+  const onAddToFav = () => {};
+
+  const onAddToCart = () => {};
 
   return (
     <TouchableOpacity
@@ -25,11 +35,33 @@ const ProductCard = ({ product }: productCardProps) => {
       activeOpacity={0.8}
       className={`w-48 mr-2 bg-bgContainer rounded-lg p-4 mb-4 ${Platform.OS === 'ios' ? 'shadow-sm' : 'shadow-md'}`}
     >
-      <Image
-        source={{ uri: product.thumbnail }}
-        className="w-36 h-36 mb-2 self-center"
-        resizeMode="cover"
-      />
+      <View className="w-48 h-48 self-center justify-center items-center mb-8">
+        <Image
+          source={{ uri: product.thumbnail }}
+          className="w-36 h-36"
+          resizeMode="cover"
+        />
+        <TouchableOpacity
+          className="absolute top-2 left-2 z-10 bg-borderColor p-2 rounded-md"
+          onPress={onAddToFav}
+        >
+          <Heart
+            width={24}
+            height={24}
+            color={getThemeColor('mainColor')}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          className="absolute bottom-2 left-2 z-10 bg-borderColor p-2 rounded-md"
+          onPress={onAddToCart}
+        >
+          <CartPlus
+            width={24}
+            height={24}
+            color={getThemeColor('mainColor')}
+          />
+        </TouchableOpacity>
+      </View>
       <Text className={"text-descColor font-enMd text-md leading-5"} style={styles.productName} numberOfLines={2}>
         {product.title}
       </Text>

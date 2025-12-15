@@ -7,6 +7,7 @@ import {
 } from "react-native";
 
 import { scaleFont } from "../../utils/Normalize";
+import { isRTL } from "../../utils/I18nUtils";
 
 interface ButtonProps {
   btnText: string;
@@ -23,9 +24,11 @@ export const Button = ({
   isLoading,
   disabled,
 }: ButtonProps) => {
+  const rtl = isRTL();
+
   return (
     <TouchableOpacity
-      className={'h-[52px] flex-row items-center justify-center bg-primaryColor rounded-[12px] gap-[12px] mt-4'}
+      className={'h-[52px] flex-row items-center justify-center bg-primaryColor rounded-[12px] gap-[12px] px-8'}
       onPress={onPress}
       disabled={disabled || isLoading}
       activeOpacity={0.8}
@@ -34,7 +37,7 @@ export const Button = ({
       {isLoading ? (
         <ActivityIndicator size="small" color="#fff" />
       ) : (
-        <Text className={'text-white text-center font-enMd'} style={styles.btnText}>
+        <Text className={`text-white text-center ${rtl ? 'font-arMd' : 'font-enMd'}`} style={styles.btnText}>
           {btnText}
         </Text>
       )}
@@ -44,6 +47,6 @@ export const Button = ({
 
 const styles = StyleSheet.create({
   btnText: {
-    fontSize: scaleFont(18),
+    fontSize: scaleFont(17),
   },
 });

@@ -7,15 +7,15 @@ import {
 } from "react-native";
 
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { Formik, FormikHelpers } from "formik";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Formik, FormikHelpers } from "formik";
+import { object, string } from "yup";
 
 import InputIcon from "../components/common/InputIcon";
 import { useTheme } from "../theme/ThemeContext";
 import { Button } from "../components/common/Button";
 import { useSignupMutation } from "../hooks/useSignupMutation";
 import { useAuthSuccess } from "../hooks/useAuthSuccess";
-import { createSignupSchema } from "../utils/validationSchemas";
 import { authStyles } from "../utils/authStyles";
 import Email from "../assets/svgs/email.svg";
 import Password from "../assets/svgs/lock.svg";
@@ -28,7 +28,6 @@ interface SignupFormValues {
   fullName: string;
   email: string;
   password: string;
-  confirmPassword: string;
 }
 
 type SignupScreenNavigationProp = NativeStackNavigationProp<
@@ -44,7 +43,6 @@ const INITIAL_VALUES: SignupFormValues = {
   fullName: "",
   email: "",
   password: "",
-  confirmPassword: "",
 };
 
 export const Signup = ({ navigation }: SignupProps) => {
@@ -53,7 +51,27 @@ export const Signup = ({ navigation }: SignupProps) => {
   const signupMutation = useSignupMutation();
 
   const rtl = isRTL();
-  const signupSchema = useMemo(() => createSignupSchema(), []);
+  const signupSchema = object({
+    fullName: string().required(i18n.t('validation.thisFieldIsRequired')),
+    email: string()
+      .email(i18n.t('validation.invalidEmail'))
+      .required(i18n.t('validation.thisFieldIsRequired')),
+    password: string()
+      .min(6, i18n.t('validation.moreThan6Chars'))
+      .test('no-spaces', i18n.t('validation.noSpaces'), value => {
+        return !value || !/\s/.test(value);
+      })
+      .test('password-rules', i18n.t('validation.passwordRules'), value => {
+        if (!value) {
+          return true;
+        }
+        const hasEnglish = /[a-zA-Z]/.test(value);
+        const hasNumber = /[0-9]/.test(value);
+        const hasSymbol = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(value);
+        return hasEnglish && hasNumber && hasSymbol;
+      })
+      .required(i18n.t('validation.thisFieldIsRequired')),
+  });
 
   const handleSignup = async (
     values: SignupFormValues,
@@ -81,11 +99,11 @@ export const Signup = ({ navigation }: SignupProps) => {
   return (
     <KeyboardAwareScrollView
       className="w-[100%] bg-bgScreen"
-      bottomOffset={120}
+      bottomOffset={130}
       contentContainerStyle={{ flexGrow: 1 }}
       keyboardShouldPersistTaps="handled"
     >
-      <View className="items-center justify-center pb-12">
+      <View className="flex-1 bg-bgScreen items-center pt-8">
         <Image
           source={require("../assets/logo.png")}
           className="w-48 h-48 mb-[-24px]"
@@ -102,7 +120,7 @@ export const Signup = ({ navigation }: SignupProps) => {
         >
           {i18n.t("auth.fillDetails")}
         </Text>
-        <View className="w-[92%] mt-12">
+        <View className="w-[92%] mt-12 gap-3">
           <Formik
             initialValues={INITIAL_VALUES}
             validationSchema={signupSchema}
@@ -118,7 +136,7 @@ export const Signup = ({ navigation }: SignupProps) => {
                   onBlur={formikProps.handleBlur("fullName")}
                 />
                 <Text
-                  className={`text-error mt-1 mx-2 ${rtl ? "font-arRg text-right" : "font-enRg text-left"}`}
+                  className={`text-error mx-2 ${rtl ? "font-arRg" : "font-enRg"}`}
                   style={authStyles.errorText}
                 >
                   {formikProps.touched.fullName && formikProps.errors.fullName}
@@ -132,7 +150,7 @@ export const Signup = ({ navigation }: SignupProps) => {
                   keyboardType="email-address"
                 />
                 <Text
-                  className={`text-error mt-1 mx-2 ${rtl ? "font-arRg text-right" : "font-enRg text-left"}`}
+                  className={`text-error mx-2 ${rtl ? "font-arRg" : "font-enRg"}`}
                   style={authStyles.errorText}
                 >
                   {formikProps.touched.email && formikProps.errors.email}
@@ -146,28 +164,13 @@ export const Signup = ({ navigation }: SignupProps) => {
                   secureTextEntry
                 />
                 <Text
-                  className={`text-error mt-1 mx-2 ${rtl ? "font-arRg text-right" : "font-enRg text-left"}`}
+                  className={`text-error mx-2 ${rtl ? "font-arRg" : "font-enRg"}`}
                   style={authStyles.errorText}
                 >
                   {formikProps.touched.password && formikProps.errors.password}
                 </Text>
-                <InputIcon
-                  escortSvg={<Password color={getThemeColor("placeholder")} />}
-                  placeholder={i18n.t("auth.confirmPassword")}
-                  value={formikProps.values.confirmPassword}
-                  onChangeText={formikProps.handleChange("confirmPassword")}
-                  onBlur={formikProps.handleBlur("confirmPassword")}
-                  secureTextEntry
-                />
                 <Text
-                  className={`text-error mt-1 mx-2 ${rtl ? "font-arRg text-right" : "font-enRg text-left"}`}
-                  style={authStyles.errorText}
-                >
-                  {formikProps.touched.confirmPassword &&
-                    formikProps.errors.confirmPassword}
-                </Text>
-                <Text
-                  className={`text-error mb-1 mx-2 ${rtl ? "font-arMd text-right" : "font-enMd text-left"}`}
+                  className={`text-error mx-2 ${rtl ? "font-arMd" : "font-enMd"}`}
                   style={authStyles.errorText}
                 >
                   {formikProps.status?.error}
@@ -181,19 +184,13 @@ export const Signup = ({ navigation }: SignupProps) => {
               </>
             )}
           </Formik>
-          <View
-            className={`${rtl ? "flex-row-reverse" : "flex-row"} gap-1 mt-6`}
-          >
-            <Text
-              className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
-            >
+          <View className="flex-row justify-center gap-2 my-4">
+            <Text className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}>
               {i18n.t("auth.haveAccount")}
             </Text>
             <TouchableOpacity onPress={goToLogin}>
-              <Text
-                className={`text-primaryColor ${rtl ? "font-arMd" : "font-enMd"}`}
-              >
-                {i18n.t("auth.signIn")}
+              <Text className={`text-primaryColor ${rtl ? "font-arMd" : "font-enMd"}`}>
+                {i18n.t("auth.login")}
               </Text>
             </TouchableOpacity>
           </View>

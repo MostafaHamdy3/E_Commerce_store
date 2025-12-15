@@ -1,12 +1,10 @@
 import React, { memo } from "react";
-import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, Platform, StyleSheet, Text, TouchableOpacity } from "react-native";
 import { scaleFont } from "../utils/Normalize";
 import { Category } from "../services/products";
-import { ColorScheme } from "../constants/colors";
 
 interface CategoryCardProps {
   category: Category;
-  colorScheme: ColorScheme;
   onPress: (categorySlug: string, categoryName: string) => void;
 }
 
@@ -33,11 +31,11 @@ const categoryImages: Record<string, any> = {
   'womens-bags': require('../assets/images/womens-bags.png'),
   'womens-dresses': require('../assets/images/womens-dresses.png'),
   'womens-jewellery': require('../assets/images/womens-jewellery.png'),
-  'womens-shoes': require('../assets/images/womens-shoes.jpg'),
-  'womens-watches': require('../assets/images/womens-watches.jpg'),
+  'womens-shoes': require('../assets/images/womens-shoes.png'),
+  'womens-watches': require('../assets/images/womens-watches.png'),
 };
 
-const CategoryCard = ({ category, colorScheme, onPress }: CategoryCardProps) => {
+const CategoryCard = ({ category, onPress }: CategoryCardProps) => {
   const handlePress = () => {
     onPress(category.slug, category.name);
   };
@@ -48,16 +46,9 @@ const CategoryCard = ({ category, colorScheme, onPress }: CategoryCardProps) => 
     <TouchableOpacity
       activeOpacity={0.8}
       onPress={handlePress}
-      className={`flex-1 items-center m-2 rounded-2xl p-4 ${
+      className={`flex-1 items-center bg-bgContainer m-2 rounded-2xl p-4 ${
         Platform.OS === "ios" ? "shadow-md" : "shadow-lg"
       }`}
-      style={[
-        styles.card,
-        {
-          backgroundColor: colorScheme.light,
-          borderColor: colorScheme.bg,
-        },
-      ]}
     >
       <Image
         source={categoryImage}

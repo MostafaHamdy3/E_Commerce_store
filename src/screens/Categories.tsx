@@ -12,7 +12,7 @@ import LoadingScreen from "../components/LoadingScreen";
 import CategoryCard from "../components/CategoryCard";
 import { checkInternetConnection } from "../services/connection";
 import { RootStackParamList } from "../types/navigation";
-import { getCategoryColorScheme } from "../constants/colors";
+import i18n from "../locales/i18n";
 
 type CategoriesNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -39,7 +39,6 @@ const Categories = () => {
     ({ item }: { item: Category; index: number }) => (
       <CategoryCard
         category={item}
-        colorScheme={getCategoryColorScheme(item.slug)}
         onPress={handleCategoryPress}
       />
     ),
@@ -57,7 +56,9 @@ const Categories = () => {
       <NoInternetConnection />
       <View className="flex-1 bg-bgScreen">
         <View className="px-4 pt-6 pb-4">
-          <Text className="text-textPrimary font-enB text-3xl">Categories</Text>
+          <Text className="text-mainColor font-enB text-3xl">
+            {i18n.t('products.categories')}
+          </Text>
         </View>
         <FlatList
           data={categories}

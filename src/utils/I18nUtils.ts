@@ -1,4 +1,5 @@
 import { I18nManager, NativeModules, Platform } from "react-native";
+
 import i18n from "../locales/i18n";
 import { TranslationService } from "../services/translation";
 

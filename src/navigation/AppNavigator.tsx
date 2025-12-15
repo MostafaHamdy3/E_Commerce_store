@@ -193,7 +193,7 @@ const AppNavigator = () => {
         >
           {isAuthenticated ? (
             <>
-              <Stack.Screen name="Home" component={BottomTabNavigator} />
+              <Stack.Screen name="MainApp" component={BottomTabNavigator} options={{ headerShown: false }} />
               <Stack.Screen name="CategoryProducts" component={CategoryProducts} />
               <Stack.Screen name="ProductDetails" component={ProductDetails} />
             </>
