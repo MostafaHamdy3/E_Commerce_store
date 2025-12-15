@@ -15,6 +15,7 @@ export type RootStackParamList = {
     product: Product;
   };
   Cart: undefined;
+  Favorites: undefined;
 };
 
 export type NavigationProp = NativeStackNavigationProp<RootStackParamList>;

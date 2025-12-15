@@ -20,6 +20,7 @@ import ChangeTheme from "../components/setting/ChangeTheme";
 import ConfirmModal from "../components/modals/ConfirmModal";
 import { auth } from "../../FirebaseConfig";
 import UserIcon from "../assets/svgs/user.svg";
+import FavoriteCard from "../components/setting/FavoriteCard";
 
 const Profile = () => {
   const dispatch = useDispatch();
@@ -99,6 +100,8 @@ const Profile = () => {
           <View className="w-full border-b border-borderColor" />
           <ChangeTheme />
         </View>
+
+        <FavoriteCard />
 
         <TouchableOpacity
           className="justify-center items-center bg-error mt-6 py-4 rounded-2xl"

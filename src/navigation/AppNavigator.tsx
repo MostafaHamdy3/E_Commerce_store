@@ -33,6 +33,7 @@ import ProfileIcon from "../assets/svgs/user.svg";
 import CartIcon from "../assets/svgs/cart.svg";
 import { scaleFont } from "../utils/Normalize";
 import { Signup } from "../screens/Signup";
+import Favorites from "../screens/Favorites";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTab = createBottomTabNavigator();
@@ -196,6 +197,7 @@ const AppNavigator = () => {
               <Stack.Screen name="MainApp" component={BottomTabNavigator} options={{ headerShown: false }} />
               <Stack.Screen name="CategoryProducts" component={CategoryProducts} />
               <Stack.Screen name="ProductDetails" component={ProductDetails} />
+              <Stack.Screen name="Favorites" component={Favorites} />
             </>
           ) : (
             <>

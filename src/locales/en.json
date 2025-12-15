@@ -35,6 +35,7 @@
     "darkMode": "Dark Mode",
     "arabic": "Arabic",
     "english": "English",
+    "favorites": "Favorites",
     "logout": "Logout",
     "logoutSure": "Are you sure you want to logout?"
   },
@@ -48,6 +49,13 @@
   "cart": {
     "emptyCart": "Your cart is empty for a long time",
     "whenAdd": "When will you start adding products?",
-    "startShoppingNow": "Start shopping now"
+    "startShoppingNow": "Start shopping now",
+    "total": "Total",
+    "checkout": "Checkout"
+  },
+  "favorites": {
+    "emptyFavorites": "No favorites yet",
+    "whenAdd": "Start adding products to your wishlist!",
+    "startBrowsing": "Browse Products"
   }
 }

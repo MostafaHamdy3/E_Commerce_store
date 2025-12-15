@@ -1,0 +1,124 @@
+import React from "react";
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+
+import i18n from "../locales/i18n";
+import { scaleFont } from "../utils/Normalize";
+import { isRTL } from "../utils/I18nUtils";
+import { RootState } from "../store/store";
+import { removeFromFavorites } from "../store/favoritesSlice";
+import { addToCart } from "../store/cartSlice";
+import { useTheme } from "../theme/ThemeContext";
+import { Product } from "../services/products";
+import { Button } from "../components/common/Button";
+import { NavigationProp } from "../types/navigation";
+import Trash from "../assets/svgs/trash.svg";
+import CartPlus from "../assets/svgs/cart-plus.svg";
+
+interface FavoritesProps {
+  navigation: NavigationProp;
+}
+
+const Favorites = ({ navigation }: FavoritesProps) => {
+  const dispatch = useDispatch();
+  const { getThemeColor } = useTheme();
+  const favorites = useSelector((state: RootState) => state.favorites.items);
+  const rtl = isRTL();
+
+  const goToProducts = () => {
+    navigation.navigate("MainApp", { screen: "Home" });
+  };
+
+  const handleRemove = (id: number) => {
+    dispatch(removeFromFavorites(id));
+  };
+
+  const handleAddToCart = (product: Product) => {
+    dispatch(addToCart(product));
+  };
+
+  const renderItem = ({ item }: { item: Product }) => (
+    <View className="flex-row bg-bgContainer rounded-lg p-3 mb-3 items-center">
+      <Image
+        source={{ uri: item.thumbnail }}
+        className="w-20 h-20 rounded-lg"
+        resizeMode="cover"
+      />
+      <View className="flex-1 ml-3">
+        <Text
+          className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
+          style={styles.itemTitle}
+          numberOfLines={2}
+        >
+          {item.title}
+        </Text>
+        <Text className={`text-descColor ${rtl ? "font-arR" : "font-enR"} mt-1`} style={styles.itemPrice}>
+          ${item.price}
+        </Text>
+      </View>
+      <View className="flex-row gap-2">
+        <TouchableOpacity
+          className="bg-borderColor p-2 rounded-md"
+          onPress={() => handleAddToCart(item)}
+        >
+          <CartPlus width={20} height={20} color={getThemeColor("mainColor")} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          className="bg-borderColor p-2 rounded-md"
+          onPress={() => handleRemove(item.id)}
+        >
+          <Trash width={20} height={20} color="#e74c3c" />
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+
+  if (favorites.length === 0) {
+    return (
+      <View className="flex-1 justify-center items-center bg-bgScreen px-4">
+        <Text
+          style={styles.emptyText}
+          className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
+        >
+          {i18n.t("favorites.emptyFavorites")}
+        </Text>
+        <Text
+          style={styles.subText}
+          className={`text-descColor mt-1 ${rtl ? "font-arMd" : "font-enMd"}`}
+        >
+          {i18n.t("favorites.whenAdd")}
+        </Text>
+        <View className="my-6" />
+        <Button btnText={i18n.t("favorites.startBrowsing")} onPress={goToProducts} />
+      </View>
+    );
+  }
+
+  return (
+    <View className="flex-1 bg-bgScreen px-4 pt-4">
+      <FlatList
+        data={favorites}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  emptyText: {
+    fontSize: scaleFont(18),
+  },
+  subText: {
+    fontSize: scaleFont(15),
+  },
+  itemTitle: {
+    fontSize: scaleFont(14),
+  },
+  itemPrice: {
+    fontSize: scaleFont(14),
+  },
+});
+
+export default Favorites;
