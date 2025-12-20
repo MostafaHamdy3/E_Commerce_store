@@ -7,7 +7,7 @@ A full-featured React Native e-commerce application built with Expo. The app pro
 ### Key Features
 
 - **Authentication**: Firebase Authentication with signup/login functionality
-- **Auto-lock**: Locks after 10 seconds of inactivity or when the app goes to the background. Unlocks via biometrics (with password fallback)
+- **Auto-lock**: Locks when the app goes to the background. Unlocks via biometrics (with password fallback)
 - **Product Browsing**: Browse all products, filter by categories, and view detailed product information with reviews
 - **Shopping Cart**: Add/remove products, manage quantities with persistent storage
 - **Favorites**: Save favorite products for quick access
