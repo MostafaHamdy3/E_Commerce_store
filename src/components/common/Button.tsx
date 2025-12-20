@@ -15,6 +15,7 @@ interface ButtonProps {
   svgIcon?: JSX.Element;
   isLoading?: boolean;
   disabled?: boolean;
+  isCancelBtn?: boolean;
 }
 
 export const Button = ({
@@ -23,12 +24,13 @@ export const Button = ({
   svgIcon,
   isLoading,
   disabled,
+  isCancelBtn,
 }: ButtonProps) => {
   const rtl = isRTL();
 
   return (
     <TouchableOpacity
-      className={'h-[52px] flex-row items-center justify-center bg-primaryColor rounded-[12px] gap-[12px] px-8'}
+      className={`h-[52px] flex-row items-center justify-center ${isCancelBtn ? 'bg-borderColor' : 'bg-primaryColor'} rounded-[12px] gap-[12px] px-8`}
       onPress={onPress}
       disabled={disabled || isLoading}
       activeOpacity={0.8}

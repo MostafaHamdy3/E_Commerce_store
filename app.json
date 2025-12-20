@@ -23,7 +23,9 @@
         {
           "faceIDPermission": "Allow $(E_Commerce) to use Face ID."
         }
-      ]
+      ],
+      "expo-font",
+      "expo-localization"
     ],
     "ios": {
       "supportsTablet": true,

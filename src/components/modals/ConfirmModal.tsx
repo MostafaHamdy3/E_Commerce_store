@@ -72,9 +72,9 @@ const ConfirmModal = ({
           transform: [{ translateY: slideAnim }],
           opacity: fadeAnim,
         }}
-        className="absolute inset-0 justify-center items-center pointer-events-none"
+        className="absolute inset-0 justify-center items-center pointer-events-box-none"
       >
-        <Animated.View className="w-[94%] justify-center items-center bg-bgContainer rounded-3xl py-8 px-4 ">
+        <Animated.View className="w-[94%] justify-center items-center bg-bgContainer rounded-3xl py-8 px-4 pointer-events-auto">
           <Image
             source={require("../../assets/images/warn.png")}
             className="w-16 h-16"
@@ -94,6 +94,7 @@ const ConfirmModal = ({
             <Button
               btnText={i18n.t("common.no")}
               onPress={onCancelPress || closeModal}
+              isCancelBtn
             />
           </View>
         </Animated.View>

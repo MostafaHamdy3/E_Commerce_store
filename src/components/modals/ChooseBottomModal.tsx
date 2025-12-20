@@ -63,7 +63,7 @@ const ChooseBottomModal = ({
       setSelectedItem(itemValue);
       setTimeout(() => {
         onSelect(itemValue);
-      }, 500);
+      }, 200);
     }
   };
 
