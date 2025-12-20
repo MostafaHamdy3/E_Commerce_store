@@ -21,6 +21,8 @@ import Header from "../components/common/Header";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleCart } from "../store/cartSlice";
 import { RootState } from "../store/store";
+import i18n from "../locales/i18n";
+import { isRTL } from "../utils/I18nUtils";
 
 type ProductDetailsRouteProp = RouteProp<RootStackParamList, "ProductDetails">;
 
@@ -34,6 +36,7 @@ const ProductDetails = () => {
   const isInCart = cartItems.some((item) => item.id === product.id);
 
   const { getThemeColor } = useTheme();
+  const rtl = isRTL();
 
   const initialImage = product.images && product.images.length > 0 
     ? product.images[0] 
@@ -117,22 +120,28 @@ const ProductDetails = () => {
             <Text className="text-mainColor font-enB" style={styles.title}>
               {product.title}
             </Text>
-            <Text className="text-descColor font-enR mt-1" style={styles.description}>
-              Brand: {product.brand}
+            <Text className={`text-descColor ${rtl ? 'font-arRg' : 'font-enRg'} mt-1`} style={styles.description}>
+              {i18n.t("products.brand")}: {product.brand}
             </Text>
           </View>
 
           <View className="flex-row justify-between items-center my-3">
-            <Text className="text-yellow-500 font-enB" style={styles.mediumText}>
-              ⭐ {product.rating.toFixed(2)}
-            </Text>
+            <View>
+              <Text className="text-yellow-500 font-enB" style={styles.mediumText}>
+                ⭐ {product.rating.toFixed(2)}
+              </Text>
+            </View>
             <View className="flex-row items-center gap-2">
-              <View className={`w-3 h-3 rounded-full ${isInStock ? "bg-primaryColor" : "bg-errorColor"}`} />
+              <View className={`w-3 h-3 rounded-full ${isInStock ? "bg-primaryColor" : "bg-error"}`} />
               <Text
-                className={`font-enM ${isInStock ? "text-primaryColor" : "text-errorColor"}`}
+                className={`${rtl ? 'font-arMd' : 'font-enMd'} ${isInStock ? "text-primaryColor" : "text-error"}`}
                 style={styles.stock}
+                numberOfLines={1}
               >
-                {isInStock ? `In Stock (${product.stock} available)` : "Out of Stock"}
+                {isInStock
+                  ? `${i18n.t("products.inStock")} (${product.stock} ${i18n.t("products.available")})`
+                  : i18n.t("products.outOfStock")
+                }
               </Text>
             </View>
           </View>
@@ -148,16 +157,16 @@ const ProductDetails = () => {
                 </Text>
               </View>
               <View className="bg-error px-3 py-2 rounded-full">
-                <Text className="text-white font-enB" style={styles.discount}>
-                  Discount: {product.discountPercentage}%
+                <Text className={`text-white ${rtl ? 'font-arMd' : 'font-enB'}`} style={styles.discount}>
+                  {i18n.t("products.discount")}: {product.discountPercentage}%
                 </Text>
               </View>
             </View>
           </View>
 
           <View className="mt-6">
-            <Text className="text-mainColor font-enB" style={styles.sectionTitle}>
-              Description
+            <Text className={`text-mainColor ${rtl ? 'font-arB' : 'font-enB'}`} style={styles.sectionTitle}>
+              {i18n.t("products.description")}
             </Text>
             <Text className="text-descColor font-enR mt-2 leading-6" style={styles.description}>
               {product.description}
@@ -166,8 +175,8 @@ const ProductDetails = () => {
 
           {hasReviews && product.reviews && (
             <View className="mt-6">
-              <Text className="text-mainColor font-enB mb-4" style={styles.sectionTitle}>
-                Customer Reviews
+              <Text className={`text-mainColor ${rtl ? 'font-arB' : 'font-enB'} mb-4`} style={styles.sectionTitle}>
+                {i18n.t("products.customerReviews")}
               </Text>
               {product.reviews.map((review, index) => (
                 <ReviewCard key={`review-${index}`} review={review} />
@@ -175,18 +184,21 @@ const ProductDetails = () => {
             </View>
           )}
 
-          <TouchableOpacity
-            className={`mt-6 py-4 rounded-xl items-center justify-center ${
-              isInStock ? (isInCart ? "bg-error" : "bg-primaryColor") : "bg-placeholder"
-            }`}
-            onPress={addToCart}
-            activeOpacity={0.8}
-            disabled={!isInStock}
-          >
-            <Text className="text-white font-enB" style={styles.mediumText}>
-              {isInStock ? (isInCart ? "Remove from Cart" : "Add to Cart") : "Out of Stock"}
-            </Text>
-          </TouchableOpacity>
+          {isInStock && (
+            <TouchableOpacity
+              className={`mt-6 py-4 rounded-xl items-center justify-center ${(isInCart ? "bg-error" : "bg-primaryColor")}`}
+              onPress={addToCart}
+              activeOpacity={0.8}
+            >
+              <Text
+                className={`text-white ${rtl ? 'font-arB' : 'font-enB'}`}
+                style={styles.mediumText}
+                numberOfLines={1}
+              >
+                {isInCart ? i18n.t("products.removeFromCart") : i18n.t("products.addToCart")}
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       </ScrollView>
     </>

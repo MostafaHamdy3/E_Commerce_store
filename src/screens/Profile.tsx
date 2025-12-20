@@ -8,7 +8,6 @@ import {
 } from "react-native";
 
 import { useDispatch, useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
 import { signOut } from "firebase/auth";
 
 import { selectAuth, logout } from "../store/authSlice";
@@ -22,6 +21,7 @@ import { auth } from "../../FirebaseConfig";
 import UserIcon from "../assets/svgs/user.svg";
 import FavoriteCard from "../components/setting/FavoriteCard";
 import Header from "../components/common/Header";
+import i18n from "../locales/i18n";
 
 const Profile = () => {
   const dispatch = useDispatch();
@@ -31,7 +31,6 @@ const Profile = () => {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  const { t } = useTranslation();
   const rtl = isRTL();
 
   const onShowConfirmModal = async () => {
@@ -61,12 +60,12 @@ const Profile = () => {
         <ConfirmModal
           showModal={showLogoutModal}
           closeModal={onCloseConfirmModal}
-          mainModalText={t("settings.logoutSure")}
+          mainModalText={i18n.t("settings.logoutSure")}
           confirmPress={handleLogout}
           isLoading={isLoggingOut}
         />
       )}
-      <Header title={t("settings.profile")} hideBack />
+      <Header title={i18n.t("settings.profile")} hideBack />
       <View className="flex-1 bg-bgScreen p-5 py-8">
         <ScrollView>
           <View className="bg-bgContainer p-4 mb-5 rounded-2xl">
@@ -101,16 +100,16 @@ const Profile = () => {
 
         </ScrollView>
         <TouchableOpacity
-          className="justify-center items-center bg-error mt-6 py-4 rounded-2xl"
+          className="justify-center items-center bg-error py-4 rounded-2xl"
           onPress={onShowConfirmModal}
           disabled={isLoggingOut}
           activeOpacity={0.8}
         >
           <Text
             style={styles.logoutText}
-            className={`text-white ${rtl ? "font-arB" : "font-enB"}`}
+            className={`text-white ${rtl ? "font-arMd" : "font-enMd"}`}
           >
-            {t("settings.logout")}
+            {i18n.t("settings.logout")}
           </Text>
         </TouchableOpacity>
       </View>
@@ -152,6 +151,6 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   logoutText: {
-    fontSize: scaleFont(18),
+    fontSize: scaleFont(16),
   },
 });

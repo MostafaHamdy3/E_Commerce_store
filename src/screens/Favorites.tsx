@@ -45,52 +45,52 @@ const Favorites = ({ navigation }: FavoritesProps) => {
     const isInCart = cartItems.some((cartItem) => cartItem.id === item.id);
 
     return (
-    <View className="flex-row bg-bgContainer rounded-lg p-3 mb-3 items-center">
-      <Image
-        source={{ uri: item.thumbnail }}
-        className="w-20 h-20 rounded-lg"
-        resizeMode="cover"
-      />
-      <View className="flex-1 ml-3">
-        <Text
-          className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
-          style={styles.itemTitle}
-          numberOfLines={2}
-        >
-          {item.title}
-        </Text>
-        <Text className={`text-descColor ${rtl ? "font-arR" : "font-enR"} mt-1`} style={styles.itemPrice}>
-          ${item.price}
-        </Text>
+      <View className="flex-row bg-bgContainer rounded-lg p-3 mb-3 items-center">
+        <Image
+          source={{ uri: item.thumbnail }}
+          className="w-20 h-20 rounded-lg"
+          resizeMode="cover"
+        />
+        <View className="flex-1 ml-3">
+          <Text
+            className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
+            style={styles.itemTitle}
+            numberOfLines={2}
+          >
+            {item.title}
+          </Text>
+          <Text className="text-descColor font-enRg mt-1" style={styles.itemPrice}>
+            ${item.price}
+          </Text>
+        </View>
+        <View className="flex-row gap-2">
+          <TouchableOpacity
+            className="bg-borderColor p-2 rounded-md"
+            onPress={() => handleAddToCart(item)}
+          >
+            {isInCart ? (
+              <Shopping
+                width={24}
+                height={24}
+                color={getThemeColor('primaryColor')}
+                fill={getThemeColor('primaryColor')}
+              />
+            ) : (
+              <CartPlus
+                width={24}
+                height={24}
+                color={getThemeColor('mainColor')}
+              />
+            )}
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="bg-borderColor p-2 rounded-md"
+            onPress={() => handleRemove(item.id)}
+          >
+            <Trash width={20} height={20} color="#e74c3c" />
+          </TouchableOpacity>
+        </View>
       </View>
-      <View className="flex-row gap-2">
-        <TouchableOpacity
-          className="bg-borderColor p-2 rounded-md"
-          onPress={() => handleAddToCart(item)}
-        >
-          {isInCart ? (
-            <Shopping
-              width={24}
-              height={24}
-              color={getThemeColor('primaryColor')}
-              fill={getThemeColor('primaryColor')}
-            />
-          ) : (
-            <CartPlus
-              width={24}
-              height={24}
-              color={getThemeColor('mainColor')}
-            />
-          )}
-        </TouchableOpacity>
-        <TouchableOpacity
-          className="bg-borderColor p-2 rounded-md"
-          onPress={() => handleRemove(item.id)}
-        >
-          <Trash width={20} height={20} color="#e74c3c" />
-        </TouchableOpacity>
-      </View>
-    </View>
     );
   };
 
@@ -98,22 +98,25 @@ const Favorites = ({ navigation }: FavoritesProps) => {
     <>
       <Header title={i18n.t("favorites.favorites")} />
       {favorites.length === 0 ? (
-        <View className="flex-1 justify-center items-center bg-bgScreen px-4 pb-12">
+        <View className="flex-1 justify-center bg-bgScreen pb-8">
           <Text
             style={styles.emptyText}
-            className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
+            className={`text-center text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
           >
             {i18n.t("favorites.emptyFavorites")}
           </Text>
           <Text
             style={styles.subText}
-            className={`text-descColor mt-1 mb-6 ${rtl ? "font-arMd" : "font-enMd"}`}
+            className={`text-center text-descColor mt-1 mb-6 ${rtl ? "font-arMd" : "font-enMd"}`}
           >
             {i18n.t("favorites.whenAdd")}
           </Text>
-          <AddFavorite width={124} height={124} color={getThemeColor("primaryColor")} />
-          <View className="mb-10" />
-          <Button btnText={i18n.t("cart.startShoppingNow")} onPress={goToProducts} />
+          <View className="items-center">
+            <AddFavorite width={148} height={148} color={getThemeColor("primaryColor")} />
+          </View>
+          <View className="px-8 mt-8">
+            <Button btnText={i18n.t("cart.startShoppingNow")} onPress={goToProducts} />
+          </View>
         </View>
       ) : (
         <View className="flex-1 bg-bgScreen px-4 pt-4">
@@ -131,10 +134,10 @@ const Favorites = ({ navigation }: FavoritesProps) => {
 
 const styles = StyleSheet.create({
   emptyText: {
-    fontSize: scaleFont(18),
+    fontSize: scaleFont(22),
   },
   subText: {
-    fontSize: scaleFont(15),
+    fontSize: scaleFont(16),
   },
   itemTitle: {
     fontSize: scaleFont(14),

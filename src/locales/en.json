@@ -40,7 +40,17 @@
     "logoutSure": "Are you sure you want to logout?"
   },
   "products": {
-    "categories": "Categories"
+    "products": "Products",
+    "categories": "Categories",
+    "brand": "Brand",
+    "inStock": "In Stock",
+    "available": "available",
+    "outOfStock": "Out of Stock",
+    "discount": "Discount",
+    "description": "Description",
+    "customerReviews": "Customer Reviews",
+    "addToCart": "Add to Cart",
+    "removeFromCart": "Remove from Cart"
   },
   "common": {
     "yes": "Yes",

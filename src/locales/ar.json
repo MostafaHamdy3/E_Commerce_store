@@ -40,7 +40,17 @@
     "logoutSure": "هل أنت متأكد من تسجيل الخروج؟"
   },
   "products": {
-    "categories": "الفئات"
+    "products": "المنتجات",
+    "categories": "الفئات",
+    "brand": "الماركة",
+    "inStock": "متوفر",
+    "available": "متاح",
+    "outOfStock": "غير متوفر",
+    "discount": "خصم",
+    "description": "الوصف",
+    "customerReviews": "تقييمات العملاء",
+    "addToCart": "أضف إلى العربة",
+    "removeFromCart": "إزالة من العربة"
   },
   "common": {
     "yes": "نعم",

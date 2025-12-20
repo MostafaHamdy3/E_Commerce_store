@@ -35,7 +35,7 @@ const FavoriteCard = () => {
           {i18n.t("settings.favorites")}
         </Text>
       </View>
-      <Arrow color={getThemeColor("mainColor")} />
+      <Arrow color={getThemeColor("mainColor")} style={{ transform: [{ rotate: rtl ? "180deg" : "0deg" }] }} />
     </TouchableOpacity>
   );
 };

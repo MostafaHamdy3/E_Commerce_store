@@ -9,7 +9,6 @@ import { isRTL } from "../utils/I18nUtils";
 import { NavigationProp } from "../types/navigation";
 import { RootState } from "../store/store";
 import { CartItem, updateQuantity } from "../store/cartSlice";
-import { useTheme } from "../theme/ThemeContext";
 import Header from "../components/common/Header";
 
 interface CartProps {
@@ -43,12 +42,12 @@ const Cart = ({ navigation }: CartProps) => {
         <View className="flex-1">
           <Text
             className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
-            style={styles.itemTitle}
+            style={styles.mediumText}
             numberOfLines={2}
           >
             {item.title}
           </Text>
-          <Text className={`text-descColor ${rtl ? "font-arR" : "font-enR"} mt-1`} style={styles.itemPrice}>
+          <Text className="text-descColor font-enRg mt-1" style={styles.itemPrice}>
             ${item.price}
           </Text>
         </View>
@@ -60,7 +59,7 @@ const Cart = ({ navigation }: CartProps) => {
         >
           <Text className="text-mainColor font-enB" style={styles.quantityBtn}>-</Text>
         </TouchableOpacity>
-        <Text className="text-mainColor font-enMd" style={styles.quantity}>
+        <Text className="text-mainColor font-enMd" style={styles.mediumText}>
           {item.quantity}
         </Text>
         <TouchableOpacity
@@ -77,27 +76,31 @@ const Cart = ({ navigation }: CartProps) => {
     <>
       <Header title={i18n.t("cart.myCart")} hideBack />
       {cartItems.length === 0 ? (
-        <View className="flex-1 justify-center items-center bg-bgScreen">
+        <View className="flex-1 justify-center bg-bgScreen">
           <Text
-            style={styles.emptyText}
-            className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
+            style={styles.largeText}
+            className={`text-center text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
           >
             {i18n.t("cart.emptyCart")}
           </Text>
           <Text
             style={styles.whenAddText}
-            className={`text-descColor mt-1 ${rtl ? "font-arMd" : "font-enMd"}`}
+            className={`text-center text-descColor mt-1 ${rtl ? "font-arMd" : "font-enMd"}`}
           >
             {i18n.t("cart.whenAdd")}
           </Text>
-          <Image
-            source={require("../assets/images/cart.png")}
-            className="w-64 h-64 mb-6"
-          />
-          <Button
-            btnText={i18n.t("cart.startShoppingNow")}
-            onPress={goToProducts}
-          />
+          <View className="items-center">
+            <Image
+              source={require("../assets/images/cart.png")}
+              className="w-64 h-64 mb-6"
+            />
+          </View>
+          <View className="px-8 mt-6">
+            <Button
+              btnText={i18n.t("cart.startShoppingNow")}
+              onPress={goToProducts}
+            />
+          </View>
         </View>
       ) : (
         <View className="flex-1 bg-bgScreen pt-4">
@@ -109,10 +112,10 @@ const Cart = ({ navigation }: CartProps) => {
           />
           <View className="mt-4 p-4 pb-8 bg-bgContainer rounded-lg">
             <View className="flex-row justify-between items-center mb-6 border-b-2 border-borderColor pb-4">
-              <Text className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`} style={styles.totalLabel}>
+              <Text className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`} style={styles.mediumText}>
                 {i18n.t("cart.total")}
               </Text>
-              <Text className="text-mainColor font-enB" style={styles.totalPrice}>
+              <Text className="text-mainColor font-enB" style={styles.largeText}>
                 ${total.toFixed(2)}
               </Text>
             </View>
@@ -125,29 +128,20 @@ const Cart = ({ navigation }: CartProps) => {
 };
 
 const styles = StyleSheet.create({
-  emptyText: {
+  largeText: {
     fontSize: scaleFont(18),
   },
   whenAddText: {
     fontSize: scaleFont(15),
   },
-  itemTitle: {
+  mediumText: {
     fontSize: scaleFont(16),
   },
   itemPrice: {
     fontSize: scaleFont(14),
   },
-  quantity: {
-    fontSize: scaleFont(16),
-  },
   quantityBtn: {
     fontSize: scaleFont(20),
-  },
-  totalLabel: {
-    fontSize: scaleFont(16),
-  },
-  totalPrice: {
-    fontSize: scaleFont(18),
   },
 });
 

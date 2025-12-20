@@ -9,7 +9,7 @@ interface EmptyStateProps {
 const EmptyState = ({ message }: EmptyStateProps) => {
   return (
     <View className="flex-1 justify-center items-center">
-      <Text className="text-descColor font-enR" style={styles.message}>
+      <Text className="text-descColor font-enRg" style={styles.message}>
         {message}
       </Text>
     </View>

@@ -81,26 +81,28 @@ const ProductCard = ({ product, fromCategory }: productCardProps) => {
             />
           )}
         </TouchableOpacity>
-        <TouchableOpacity
-          className="absolute bottom-2 left-2 z-10 bg-borderColor p-2 rounded-md"
-          onPress={onAddToCart}
-          activeOpacity={0.8}
-        >
-          {isInCart ? (
-            <Shopping
-              width={24}
-              height={24}
-              color={getThemeColor('primaryColor')}
-              fill={getThemeColor('primaryColor')}
-            />
-          ) : (
-            <CartPlus
-              width={24}
-              height={24}
-              color={getThemeColor('mainColor')}
-            />
-          )}
-        </TouchableOpacity>
+        {product.stock > 0 && (
+          <TouchableOpacity
+            className="absolute bottom-2 left-2 z-10 bg-borderColor p-2 rounded-md"
+            onPress={onAddToCart}
+            activeOpacity={0.8}
+          >
+            {isInCart ? (
+              <Shopping
+                width={24}
+                height={24}
+                color={getThemeColor('primaryColor')}
+                fill={getThemeColor('primaryColor')}
+              />
+            ) : (
+              <CartPlus
+                width={24}
+                height={24}
+                color={getThemeColor('mainColor')}
+              />
+            )}
+          </TouchableOpacity>
+        )}
       </View>
       <Text className={"text-descColor font-enMd text-md leading-5"} style={styles.productName} numberOfLines={2}>
         {product.title}
