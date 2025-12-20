@@ -178,9 +178,9 @@ const AppNavigator = () => {
     return null;
   }
 
-  // if (isLock) {
-  //   return <LockModal isVisible={isLock} unlockHandler={unlockHandler} />;
-  // }
+  if (isLock) {
+    return <LockModal isVisible={isLock} unlockHandler={unlockHandler} />;
+  }
 
   return (
     <QueryProvider dehydratedState={dehydratedState}>
