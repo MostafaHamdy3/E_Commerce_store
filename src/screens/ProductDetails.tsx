@@ -9,7 +9,7 @@ import {
   View,
   Dimensions,
 } from "react-native";
-import { useRoute, RouteProp } from "@react-navigation/native";
+import { useRoute, RouteProp, useNavigation } from "@react-navigation/native";
 
 import { useTheme } from "../theme/ThemeContext";
 import { RootStackParamList } from "../types/navigation";
@@ -18,6 +18,9 @@ import NoInternetConnection from "../components/NoInternetConnection";
 import ReviewCard from "../components/ReviewCard";
 import { calculateDiscountedPrice } from "../utils/productHelpers";
 import Header from "../components/common/Header";
+import { useDispatch, useSelector } from "react-redux";
+import { toggleCart } from "../store/cartSlice";
+import { RootState } from "../store/store";
 
 type ProductDetailsRouteProp = RouteProp<RootStackParamList, "ProductDetails">;
 
@@ -26,6 +29,9 @@ const { width } = Dimensions.get("window");
 const ProductDetails = () => {
   const route = useRoute<ProductDetailsRouteProp>();
   const { product } = route.params;
+  const dispatch = useDispatch();
+  const cartItems = useSelector((state: RootState) => state.cart.items);
+  const isInCart = cartItems.some((item) => item.id === product.id);
 
   const { getThemeColor } = useTheme();
 
@@ -48,9 +54,13 @@ const ProductDetails = () => {
     setIsImageLoading(true);
   }, []);
 
-  const handleImageLoad = useCallback(() => {
+  const handleImageLoad = () => {
     setIsImageLoading(false);
-  }, []);
+  };
+
+  const addToCart = () => {
+    dispatch(toggleCart(product));
+  }
 
   const hasReviews = product.reviews && product.reviews.length > 0;
 
@@ -59,7 +69,7 @@ const ProductDetails = () => {
       <NoInternetConnection />
       <Header title="Product Details" />
       <ScrollView className="flex-1 bg-bgScreen">
-        <View className="bg-white items-center justify-center my-4 rounded-lg" style={styles.imageContainer}>
+        <View className="bg-bgContainer items-center justify-center my-4 rounded-lg" style={styles.imageContainer}>
           <Image
             source={{ uri: selectedImage }}
             style={styles.mainImage}
@@ -104,7 +114,7 @@ const ProductDetails = () => {
 
         <View className="px-4 pb-6">
           <View className="mt-4">
-            <Text className="text-textPrimary font-enB" style={styles.title}>
+            <Text className="text-mainColor font-enB" style={styles.title}>
               {product.title}
             </Text>
             <Text className="text-descColor font-enR mt-1" style={styles.description}>
@@ -146,7 +156,7 @@ const ProductDetails = () => {
           </View>
 
           <View className="mt-6">
-            <Text className="text-textPrimary font-enB" style={styles.sectionTitle}>
+            <Text className="text-mainColor font-enB" style={styles.sectionTitle}>
               Description
             </Text>
             <Text className="text-descColor font-enR mt-2 leading-6" style={styles.description}>
@@ -156,7 +166,7 @@ const ProductDetails = () => {
 
           {hasReviews && product.reviews && (
             <View className="mt-6">
-              <Text className="text-textPrimary font-enB mb-4" style={styles.sectionTitle}>
+              <Text className="text-mainColor font-enB mb-4" style={styles.sectionTitle}>
                 Customer Reviews
               </Text>
               {product.reviews.map((review, index) => (
@@ -167,13 +177,14 @@ const ProductDetails = () => {
 
           <TouchableOpacity
             className={`mt-6 py-4 rounded-xl items-center justify-center ${
-              isInStock ? "bg-primaryColor" : "bg-placeholder"
+              isInStock ? (isInCart ? "bg-error" : "bg-primaryColor") : "bg-placeholder"
             }`}
+            onPress={addToCart}
             activeOpacity={0.8}
             disabled={!isInStock}
           >
             <Text className="text-white font-enB" style={styles.mediumText}>
-              {isInStock ? "Add to Cart" : "Out of Stock"}
+              {isInStock ? (isInCart ? "Remove from Cart" : "Add to Cart") : "Out of Stock"}
             </Text>
           </TouchableOpacity>
         </View>

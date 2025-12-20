@@ -58,7 +58,7 @@ const CategoryProducts = () => {
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const renderItem = useCallback(
-    ({ item }: { item: Product }) => <ProductCard product={item} />,
+    ({ item }: { item: Product }) => <ProductCard product={item} fromCategory />,
     []
   );
 

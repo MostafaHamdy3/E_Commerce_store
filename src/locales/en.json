@@ -55,8 +55,8 @@
     "checkout": "Checkout"
   },
   "favorites": {
+    "favorites": "Favorites",
     "emptyFavorites": "No favorites yet",
-    "whenAdd": "Start adding products to your wishlist!",
-    "startBrowsing": "Browse Products"
+    "whenAdd": "Start adding products to your wishlist!"
   }
 }

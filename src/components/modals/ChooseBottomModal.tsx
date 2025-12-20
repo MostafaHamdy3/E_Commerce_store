@@ -108,7 +108,7 @@ const ChooseBottomModal = ({
             >
               <RadioIcon active={item.key === selectedItem} />
               <Text
-                className={`${rtl ? "font-arMd" : "font-enMd"} ${item.key === selectedItem ? "text-greenColor" : "text-mainColor"}`}
+                className={`${rtl ? "font-arMd" : "font-enMd"} ${item.key === selectedItem ? "text-primaryColor" : "text-mainColor"}`}
                 style={styles.textStyle}
               >
                 {item.value}

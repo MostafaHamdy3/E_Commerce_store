@@ -56,7 +56,7 @@ const CategoryCard = ({ category, onPress }: CategoryCardProps) => {
         resizeMode="contain"
       />
       <Text
-        className="text-textPrimary font-enB capitalize mt-4"
+        className="text-mainColor font-enB capitalize mt-4"
         style={styles.categoryName}
         numberOfLines={1}
       >

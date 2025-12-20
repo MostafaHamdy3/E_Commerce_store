@@ -32,7 +32,7 @@ const ReviewCard = ({ review }: ReviewCardProps) => {
               {review.reviewerName.charAt(0).toUpperCase()}
             </Text>
           </View>
-          <Text className="text-textPrimary font-enB" style={styles.reviewerName}>
+          <Text className="text-mainColor font-enB" style={styles.reviewerName}>
             {review.reviewerName}
           </Text>
         </View>

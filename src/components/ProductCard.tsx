@@ -21,9 +21,10 @@ type ProductCardNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 type productCardProps = {
   product: Product;
+  fromCategory?: boolean;
 };
 
-const ProductCard = ({ product }: productCardProps) => {
+const ProductCard = ({ product, fromCategory }: productCardProps) => {
   const navigation = useNavigation<ProductCardNavigationProp>();
   const dispatch = useDispatch();
 
@@ -53,7 +54,7 @@ const ProductCard = ({ product }: productCardProps) => {
     <TouchableOpacity
       onPress={handlePress}
       activeOpacity={0.8}
-      className={`w-48 mr-2 bg-bgContainer rounded-lg p-4 mb-4 ${Platform.OS === 'ios' ? 'shadow-sm' : 'shadow-md'}`}
+      className={`${fromCategory ? "w-[48%]" : "w-48 mr-2"} bg-bgContainer rounded-lg p-4 mb-4 ${Platform.OS === 'ios' ? 'shadow-sm' : 'shadow-md'}`}
     >
       <View className="w-48 h-48 self-center justify-center items-center mb-8">
         <Image
