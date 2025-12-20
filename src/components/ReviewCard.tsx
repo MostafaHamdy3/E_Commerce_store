@@ -9,16 +9,18 @@ interface ReviewCardProps {
 
 const ReviewCard = ({ review }: ReviewCardProps) => {
   const renderStars = (rating: number) => {
-    return "⭐".repeat(Math.floor(rating)) + (rating % 1 >= 0.5 ? "⭐" : "");
-  };
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
+    const filledStars = Math.round(rating);
+    const emptyStars = 5 - filledStars;
+    return (
+      <View className="flex-row items-center">
+        <Text style={[styles.star, { color: "#FFD700" }]}>
+          {"★".repeat(filledStars)}
+        </Text>
+        <Text style={[styles.star, { color: "#D3D3D3" }]}>
+          {"★".repeat(emptyStars)}
+        </Text>
+      </View>
+    );
   };
 
   return (
@@ -30,21 +32,11 @@ const ReviewCard = ({ review }: ReviewCardProps) => {
               {review.reviewerName.charAt(0).toUpperCase()}
             </Text>
           </View>
-          <View>
-            <Text className="text-textPrimary font-enB" style={styles.reviewerName}>
-              {review.reviewerName}
-            </Text>
-            <Text className="text-descColor font-enR" style={styles.date}>
-              {formatDate(review.date)}
-            </Text>
-          </View>
-        </View>
-        <View className="flex-row items-center">
-          <Text style={styles.stars}>{renderStars(review.rating)}</Text>
-          <Text className="text-textPrimary font-enB ml-1" style={styles.ratingText}>
-            {review.rating.toFixed(1)}
+          <Text className="text-textPrimary font-enB" style={styles.reviewerName}>
+            {review.reviewerName}
           </Text>
         </View>
+        {renderStars(review.rating)}
       </View>
       <Text className="text-descColor font-enR leading-5" style={styles.comment}>
         {review.comment}
@@ -54,20 +46,14 @@ const ReviewCard = ({ review }: ReviewCardProps) => {
 };
 
 const styles = StyleSheet.create({
+  star: {
+    fontSize: scaleFont(18),
+  },
   avatar: {
     fontSize: scaleFont(16),
   },
   reviewerName: {
     fontSize: scaleFont(14),
-  },
-  date: {
-    fontSize: scaleFont(11),
-  },
-  stars: {
-    fontSize: scaleFont(12),
-  },
-  ratingText: {
-    fontSize: scaleFont(13),
   },
   comment: {
     fontSize: scaleFont(13),

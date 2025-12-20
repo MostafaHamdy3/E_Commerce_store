@@ -11,8 +11,8 @@ import EmptyState from "../components/EmptyState";
 import ProductCard from "../components/ProductCard";
 import { RootStackParamList } from "../types/navigation";
 import { getCategoryProducts, ProductsResponse, Product } from "../services/products";
-import { useHeaderConfig } from "../hooks/useHeaderConfig";
 import { filterActiveProducts } from "../utils/productHelpers";
+import Header from "../components/common/Header";
 
 type CategoryProductsRouteProp = RouteProp<RootStackParamList, "CategoryProducts">;
 
@@ -20,8 +20,6 @@ const CategoryProducts = () => {
   const { getThemeColor } = useTheme();
   const route = useRoute<CategoryProductsRouteProp>();
   const { categorySlug, categoryName } = route.params;
-
-  useHeaderConfig({ title: categoryName });
 
   const {
     data: productsData,
@@ -89,6 +87,7 @@ const CategoryProducts = () => {
   return (
     <>
       <NoInternetConnection />
+      <Header title={categoryName} />
       <View className="flex-1 bg-bgScreen p-4">
         <FlatList
           data={allProducts}

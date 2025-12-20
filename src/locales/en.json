@@ -47,6 +47,7 @@
     "no": "No"
   },
   "cart": {
+    "myCart": "My Cart",
     "emptyCart": "Your cart is empty for a long time",
     "whenAdd": "When will you start adding products?",
     "startShoppingNow": "Start shopping now",

@@ -11,6 +11,7 @@ import { useTheme } from "../theme/ThemeContext";
 import { Product } from "../services/products";
 import { CategoryGroup, filterActiveProducts, groupProductsByCategory } from "../utils/productHelpers";
 import { scaleFont } from "../utils/Normalize";
+import Header from "../components/common/Header";
 
 const MAX_PRODUCTS_PER_CATEGORY = 7;
 
@@ -89,6 +90,7 @@ const Products = () => {
   return (
     <>
       <NoInternetConnection />
+      <Header title="Products" hideBack />
       <View className="flex-1 bg-bgScreen p-4">
         <FlatList
           data={categorizedProducts}

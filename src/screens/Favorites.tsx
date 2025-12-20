@@ -14,6 +14,7 @@ import { Button } from "../components/common/Button";
 import { NavigationProp } from "../types/navigation";
 import Trash from "../assets/svgs/trash.svg";
 import CartPlus from "../assets/svgs/cart-plus.svg";
+import AddFavorite from "../assets/svgs/heart-plus.svg";
 
 interface FavoritesProps {
   navigation: NavigationProp;
@@ -84,11 +85,12 @@ const Favorites = ({ navigation }: FavoritesProps) => {
         </Text>
         <Text
           style={styles.subText}
-          className={`text-descColor mt-1 ${rtl ? "font-arMd" : "font-enMd"}`}
+          className={`text-descColor mt-1 mb-6 ${rtl ? "font-arMd" : "font-enMd"}`}
         >
           {i18n.t("favorites.whenAdd")}
         </Text>
-        <View className="my-6" />
+        <AddFavorite width={124} height={124} color={getThemeColor("primaryColor")} />
+        <View className="mb-10" />
         <Button btnText={i18n.t("favorites.startBrowsing")} onPress={goToProducts} />
       </View>
     );

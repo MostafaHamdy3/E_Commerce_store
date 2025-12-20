@@ -21,6 +21,7 @@ import ConfirmModal from "../components/modals/ConfirmModal";
 import { auth } from "../../FirebaseConfig";
 import UserIcon from "../assets/svgs/user.svg";
 import FavoriteCard from "../components/setting/FavoriteCard";
+import Header from "../components/common/Header";
 
 const Profile = () => {
   const dispatch = useDispatch();
@@ -65,44 +66,40 @@ const Profile = () => {
           isLoading={isLoggingOut}
         />
       )}
-      <ScrollView className="flex-1 bg-bgScreen p-5 pt-14">
-        <Text
-          style={styles.headerTitle}
-          className={`text-mainColor ${rtl ? "font-arB" : "font-enB"} mb-6`}
-        >
-          {t("settings.profile")}
-        </Text>
-
-        <View className="bg-bgContainer p-4 mb-5 rounded-2xl">
-          <View className="flex-row items-center gap-4">
-            <View className="justify-center items-center bg-primaryColor w-20 h-20 rounded-full">
-              <UserIcon color="#fff" width={40} height={40} />
-            </View>
-            <View>
-              <Text
-                style={styles.userName}
-                className={`text-mainColor ${rtl ? "font-arB" : "font-enB"} mb-1`}
-              >
-                {user?.displayName}
-              </Text>
-              <Text
-                style={styles.userEmail}
-                className={`text-descColor ${rtl ? "font-arMd" : "font-enMd"}`}
-              >
-                {user?.email}
-              </Text>
+      <Header title={t("settings.profile")} hideBack />
+      <View className="flex-1 bg-bgScreen p-5 py-8">
+        <ScrollView>
+          <View className="bg-bgContainer p-4 mb-5 rounded-2xl">
+            <View className="flex-row items-center gap-4">
+              <View className="justify-center items-center bg-primaryColor w-20 h-20 rounded-full">
+                <UserIcon color="#fff" width={40} height={40} />
+              </View>
+              <View>
+                <Text
+                  style={styles.userName}
+                  className={`text-mainColor ${rtl ? "font-arB" : "font-enB"} mb-1`}
+                >
+                  {user?.displayName}
+                </Text>
+                <Text
+                  style={styles.userEmail}
+                  className={`text-descColor ${rtl ? "font-arMd" : "font-enMd"}`}
+                >
+                  {user?.email}
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
 
-        <View className="bg-bgContainer rounded-2xl shadow-sm">
-          <ChangeLanguage />
-          <View className="w-full border-b border-borderColor" />
-          <ChangeTheme />
-        </View>
+          <View className="bg-bgContainer rounded-2xl shadow-sm">
+            <ChangeLanguage />
+            <View className="w-full border-b border-borderColor" />
+            <ChangeTheme />
+          </View>
 
-        <FavoriteCard />
+          <FavoriteCard />
 
+        </ScrollView>
         <TouchableOpacity
           className="justify-center items-center bg-error mt-6 py-4 rounded-2xl"
           onPress={onShowConfirmModal}
@@ -116,7 +113,7 @@ const Profile = () => {
             {t("settings.logout")}
           </Text>
         </TouchableOpacity>
-      </ScrollView>
+      </View>
     </>
   );
 };

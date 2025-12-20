@@ -15,6 +15,7 @@ import { toggleCart } from "../store/cartSlice";
 import Heart from '../assets/svgs/heart-plus.svg';
 import HeartFilled from '../assets/svgs/heart.svg';
 import CartPlus from '../assets/svgs/cart-plus.svg';
+import Shopping from '../assets/svgs/shopping-cart.svg';
 
 type ProductCardNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -84,11 +85,20 @@ const ProductCard = ({ product }: productCardProps) => {
           onPress={onAddToCart}
           activeOpacity={0.8}
         >
-          <CartPlus
-            width={24}
-            height={24}
-            color={isInCart ? getThemeColor('primaryColor') : getThemeColor('mainColor')}
-          />
+          {isInCart ? (
+            <Shopping
+              width={24}
+              height={24}
+              color={getThemeColor('primaryColor')}
+              fill={getThemeColor('primaryColor')}
+            />
+          ) : (
+            <CartPlus
+              width={24}
+              height={24}
+              color={getThemeColor('mainColor')}
+            />
+          )}
         </TouchableOpacity>
       </View>
       <Text className={"text-descColor font-enMd text-md leading-5"} style={styles.productName} numberOfLines={2}>

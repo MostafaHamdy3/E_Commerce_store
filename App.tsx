@@ -22,7 +22,7 @@ function AppContent() {
   return (
     <>
       <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
-      <SafeAreaView className='flex-1 bg-bgScreen'>
+      <SafeAreaView className='flex-1 bg-bgScreen' edges={['bottom']}>
         <AppNavigator />
       </SafeAreaView>
     </>
