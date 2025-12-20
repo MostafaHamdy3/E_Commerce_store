@@ -54,9 +54,9 @@ A full-featured React Native e-commerce application built with Expo. The app pro
 
 </div>
 
-## 📽️ Video preview
+<!-- ## 📽️ Video preview
 
-https://github.com/user-attachments/assets/0c0bc89d-31a3-4056-b065-b81d0b58a5c0
+https://github.com/user-attachments/assets/0c0bc89d-31a3-4056-b065-b81d0b58a5c0 -->
 
 ## Setup Steps and How to Run
 
@@ -67,9 +67,9 @@ https://github.com/user-attachments/assets/0c0bc89d-31a3-4056-b065-b81d0b58a5c0
 
 ### Installation
 
-You can download the APK direct on Android from here [Download APK](https://drive.google.com/file/d/1Mx0GTIrcACXdyeRkCVowM-ghPGtzAh_N/view?usp=sharing)
+<!-- You can download the APK direct on Android from here [Download APK](https://drive.google.com/file/d/1Mx0GTIrcACXdyeRkCVowM-ghPGtzAh_N/view?usp=sharing)
 
-OR run the project locally following these steps
+OR run the project locally following these steps -->
 
 1. **Clone the Repository:**
    ```bash
