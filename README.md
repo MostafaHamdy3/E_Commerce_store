@@ -1,41 +1,56 @@
-# Pages Store - React Native App
+# E-Commerce Store - React Native App
 
 ## Overview
 
-This is a minimal React Native application.
-The app demonstrates a simple e-commerce store with authentication, product listing, and offline persistence.
-It uses DummyJSON as the backend API for authentication and product data.
+A full-featured React Native e-commerce application built with Expo. The app provides a complete shopping experience with authentication, product browsing, cart management, favorites, and multi-language support. It uses DummyJSON as the backend API for product data and Firebase for authentication.
 
 ### Key Features
 
-- **Authentication**: Login via DummyJSON API with token storage and session validation
+- **Authentication**: Firebase Authentication with signup/login functionality
 - **Auto-lock**: Locks after 10 seconds of inactivity or when the app goes to the background. Unlocks via biometrics (with password fallback)
-- **Product Screens**: Displays all products and a filtered list for a specific category `Laptop`
+- **Product Browsing**: Browse all products, filter by categories, and view detailed product information with reviews
+- **Shopping Cart**: Add/remove products, manage quantities with persistent storage
+- **Favorites**: Save favorite products for quick access
+- **Categories**: Dynamic category navigation with category-specific product listings
+- **Multi-language Support**: Full localization support for English and Arabic (RTL)
 - **Offline Support**: Persists React Query cache using MMKV for offline visibility on relaunch
-- **Theme**: Light/dark theme depend on device theme
+- **Theme**: Light/dark theme with manual toggle option
+- **User Profile**: View and manage user settings, language preferences, and theme
 
-## Super-admin User Chosen
+## Demo User
 
-- **Username**: `noahh`
-- **Password**: `noahhpass`
+- **email**: `example@gmail.com`
+- **Password**: `Ex77$Store`
 
 ## 📱 Screenshots
 
 <div align="center">
 
-### App Interface - White
-<img src="src/assets/screenshots/login_white.jpg" width="250" alt="Login white Screen"/>
-<img src="src/assets/screenshots/allProducts_white.jpg" width="250" alt="All Product white Screen"/>
-<img src="src/assets/screenshots/laptop_white.jpg" width="250" alt="Laptop white Screen"/>
+### App Interface - White & English
+<img src="src/assets/screenshots/login_light.jpg" width="250" alt="Login light & English Screen"/>
+<img src="src/assets/screenshots/signup-light.jpg" width="250" alt="Sign-Up light & English Screen"/>
+<img src="src/assets/screenshots/products_light.jpg" width="250" alt="All products light & English Screen"/>
+<img src="src/assets/screenshots/categories_light.jpg" width="250" alt="All categories light & English Screen"/>
+<img src="src/assets/screenshots/profile_light.jpg" width="250" alt="Profile light & English Screen"/>
+<img src="src/assets/screenshots/empty_cart_light.jpg" width="250" alt="Empty cart light & English Screen"/>
+<img src="src/assets/screenshots/cart_light.jpg" width="250" alt="Cart light & English Screen"/>
+<img src="src/assets/screenshots/favorite_light.jpg" width="250" alt="Favorite light & English Screen"/>
+<img src="src/assets/screenshots/product_details_light.jpg" width="250" alt="Product details light & English Screen"/>
 
 </div>
 
 <div align="center">
 
-### App Interface - Dark
-<img src="src/assets/screenshots/login_dark.jpg" width="250" alt="Login dark Screen"/>
-<img src="src/assets/screenshots/allProducts_dark.jpg" width="250" alt="All Product dark Screen"/>
-<img src="src/assets/screenshots/laptop_dark.jpg" width="250" alt="Laptop dark Screen"/>
+### App Interface - Dark & Arabic
+<img src="src/assets/screenshots/login_dark.jpg" width="250" alt="Login dark & Arabic Screen"/>
+<img src="src/assets/screenshots/signup_dark.jpg" width="250" alt="Sign-Up dark & Arabic Screen"/>
+<img src="src/assets/screenshots/products_dark.jpg" width="250" alt="All products dark & Arabic Screen"/>
+<img src="src/assets/screenshots/categories_dark.jpg" width="250" alt="All categories dark & Arabic Screen"/>
+<img src="src/assets/screenshots/profile_dark.jpg" width="250" alt="Profile dark & Arabic Screen"/>
+<img src="src/assets/screenshots/empty_cart_dark.jpg" width="250" alt="Empty cart dark & Arabic Screen"/>
+<img src="src/assets/screenshots/cart_dark.jpg" width="250" alt="Cart dark & Arabic Screen"/>
+<img src="src/assets/screenshots/favorite_dark.jpg" width="250" alt="Favorite dark & Arabic Screen"/>
+<img src="src/assets/screenshots/product_details_dark.jpg" width="250" alt="Product details dark & Arabic Screen"/>
 
 </div>
 
@@ -82,48 +97,30 @@ OR run the project locally following these steps
 ## 📁 Project Structure
 
 ```
-store_payIn/
-├── assets/                   # Static assets
-│   ├── bootsplash/           # Boot splash configurations
-│   └── screenshots/          # App screenshots for README
-├── src/
-│   ├── assets/                     # App assets
-│   ├── components/           # Reusable UI components
-│   ├── hooks/                   # Custom React hooks
-│   ├── navigation/              # Navigation configuration
-│   ├── provider/                # Context providers
-│   ├── screens/                 # Screen components
-│   ├── services/                # API services and configurations
-│   ├── store/                   # Redux store configuration
-│   ├── theme/                   # Theme configuration
-│   ├── types/                   # TypeScript type definitions
-│   └── utils/                   # Utility functions
-├── App.tsx                         # Main app component
-├── index.ts                        # Entry point
-├── package.json                 # Dependencies and scripts
-├── tailwind.config.js           # TailwindCSS configuration
-├── tsconfig.json                 # TypeScript configuration
-└── README.md                    # Project documentation
+src/
+├── assets/                     # Static assets (fonts, images, icons, svgs)
+├── components/                 # Reusable UI components
+├── constants/                  # App constants
+├── hooks/                      # Custom React hooks
+├── locales/                    # i18n translations (English, Arabic)
+├── navigation/                 # Navigation configuration
+├── provider/                   # Context providers (Query, Theme)
+├── screens/                    # Screen components
+├── services/                   # API services and configurations
+├── store/                      # Redux store (auth, cart, favorites, network)
+├── theme/                      # Theme configuration
+├── types/                      # TypeScript type definitions
+└── utils/                      # Utility functions
 ```
 
-## Trade-offs and Future Improvements
+## Future Improvements
 
-### If I Had More Time
+- **Payment Integration**
+  - Implement checkout flow with payment gateway integration
+  - Add order history and tracking
 
-- **Migrate from DummyJSON to Firebase Authentication**
-  - Implement sign-up screen.
-  - Implement proper OAuth providers (Google, Apple, Facebook).
-  - Add email verification and password reset functionality.
-
-- **Complete Category System**
-  - Add dynamic category navigation or filtration with all available categories.
-  - Add more details in product card.
-  - Add detailed product page to show all product detail.
-
-- **Shopping Cart & Checkout**
-  - Implement shopping cart with persistent storage.
-  - Using FlashList instead of FlatList.
-
+- **Enhanced Authentication**
+  - Add email verification and password reset functionality
 
 
 ## Tech Stack 🛠️
@@ -132,14 +129,16 @@ store_payIn/
 
 | Category          | Technologies                                                                 |
 |-------------------|-----------------------------------------------------------------------------|
-| **Frontend**      | ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) |
-| **Backend**       | ![DummyJSON](https://img.shields.io/badge/DummyJSON-FF6B6B?style=for-the-badge&logo=json&logoColor=white) |
+| **Frontend**      | ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) |
+| **Backend**       | ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black) ![DummyJSON](https://img.shields.io/badge/DummyJSON-FF6B6B?style=for-the-badge&logo=json&logoColor=white) |
 | **Navigation**    | ![React Navigation](https://img.shields.io/badge/React_Navigation-6F52FF?style=for-the-badge) |
-| **Data Fetching** | ![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white) |
+| **Data Fetching** | ![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white) |
 | **Storage**       | ![MMKV](https://img.shields.io/badge/MMKV-4CAF50?style=for-the-badge) |
 | **State Management** | ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white) |
-| **Validation**    | ![Yup](https://img.shields.io/badge/Yup-FFA500?style=for-the-badge) |
+| **Validation**    | ![Formik](https://img.shields.io/badge/Formik-2563EB?style=for-the-badge) ![Yup](https://img.shields.io/badge/Yup-FFA500?style=for-the-badge) |
 | **Styling**       | ![NativeWind](https://img.shields.io/badge/NativeWind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white) |
+| **Localization**  | ![i18next](https://img.shields.io/badge/i18next-26A69A?style=for-the-badge&logo=i18next&logoColor=white) |
+| **Security**      | ![Biometrics](https://img.shields.io/badge/Biometrics-00C853?style=for-the-badge) |
 
 </div>
 

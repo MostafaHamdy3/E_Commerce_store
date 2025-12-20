@@ -68,5 +68,11 @@
     "favorites": "Favorites",
     "emptyFavorites": "No favorites yet",
     "whenAdd": "Start adding products to your wishlist!"
+  },
+  "lock": {
+    "authenticate": "Authenticate",
+    "useBiometrics": "Use biometric authentication to continue",
+    "unLock": "Unlock",
+    "enterPasscode": "Enter passcode to continue"
   }
 }

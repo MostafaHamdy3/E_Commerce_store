@@ -11,15 +11,24 @@ export const changeLanguage = async (languageCode: string): Promise<void> => {
   TranslationService.setLanguage(languageCode);
   await i18n.changeLanguage(languageCode);
   const shouldBeRTL = languageCode === 'ar';
-  I18nManager.forceRTL(shouldBeRTL);
+  
+  if (I18nManager.isRTL !== shouldBeRTL) {
+    I18nManager.allowRTL(shouldBeRTL);
+    I18nManager.forceRTL(shouldBeRTL);
 
-  setTimeout(() => {
-    if (Platform.OS === 'android') {
-      NativeModules.DevSettings?.reload();
-    } else {
-      NativeModules.DevMenu?.reload();
-    }
-  }, 0);
+    setTimeout(() => {
+      if (Platform.OS === 'android') {
+        NativeModules.DevSettings?.reload?.() || 
+        NativeModules.BlobModule?.reload?.() ||
+        (() => {
+          const { UIManager } = require('react-native');
+          UIManager.getViewManagerConfig && NativeModules.DevMenu?.reload?.();
+        })();
+      } else {
+        NativeModules.DevSettings?.reload?.() || NativeModules.DevMenu?.reload?.();
+      }
+    }, 100);
+  }
 };
 
 export const getCurrentLanguage = (): string => {
