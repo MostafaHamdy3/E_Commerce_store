@@ -6,10 +6,10 @@ import { Provider as ReduxProvider } from "react-redux";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 
 import "./global.css";
-import { ProviderTheme } from "./src/theme/Provider";
-import { store } from "./src/store/store";
-import AppNavigator from "./src/navigation/AppNavigator";
-import { useTheme } from "./src/theme/ThemeContext";
+import { ProviderTheme } from "./src/shared/theme/Provider";
+import { store } from "./src/app/store";
+import AppNavigator from "./src/app/navigation/AppNavigator";
+import { useTheme } from "./src/shared/theme/ThemeContext";
 
 configureReanimatedLogger({
   level: ReanimatedLogLevel.warn,

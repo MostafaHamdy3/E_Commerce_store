@@ -82,7 +82,7 @@
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}",
       "!src/**/__tests__/**",
-      "!src/test-utils/**",
+      "!src/shared/test-utils/**",
       "!src/assets/**"
     ]
   }
