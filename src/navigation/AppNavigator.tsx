@@ -72,7 +72,7 @@ function BottomTabNavigator() {
             className={`${
               rtl
                 ? focused
-                  ? "fonts-arB"
+                  ? "font-arB"
                   : "font-arMd"
                 : focused
                   ? "font-enB"
@@ -99,7 +99,7 @@ function BottomTabNavigator() {
 
 const AppNavigator = () => {
   const dispatch = useDispatch();
-  const appState = useRef<AppStateStatus>(AppState.currentState);
+  const appState = useRef<string | null | undefined>(AppState.currentState);
 
   const { isAuthenticated } = useSelector(selectAuth);
 
@@ -110,7 +110,7 @@ const AppNavigator = () => {
   useEffect(() => {
     const subscription = AppState.addEventListener(
       "change",
-      handleAppStateChange
+      handleAppStateChange,
     );
     return () => subscription.remove();
   }, []);
@@ -167,7 +167,7 @@ const AppNavigator = () => {
       }
       appState.current = nextAppState;
     },
-    []
+    [],
   );
 
   const unlockHandler = useCallback(() => {
@@ -194,8 +194,15 @@ const AppNavigator = () => {
         >
           {isAuthenticated ? (
             <>
-              <Stack.Screen name="MainApp" component={BottomTabNavigator} options={{ headerShown: false }} />
-              <Stack.Screen name="CategoryProducts" component={CategoryProducts} />
+              <Stack.Screen
+                name="MainApp"
+                component={BottomTabNavigator}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="CategoryProducts"
+                component={CategoryProducts}
+              />
               <Stack.Screen name="ProductDetails" component={ProductDetails} />
               <Stack.Screen name="Favorites" component={Favorites} />
             </>

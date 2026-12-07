@@ -2,7 +2,6 @@
 
 # dependencies
 node_modules/
-package-lock.json
 yarn.lock
 
 # Expo
@@ -41,3 +40,5 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+CLAUDE.md

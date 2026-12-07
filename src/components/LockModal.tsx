@@ -51,17 +51,18 @@ const LockModal = ({ isVisible, unlockHandler }: LockModalProps) => {
       statusBarTranslucent
     >
       <View className={"flex-1 items-center justify-center bg-bgScreen pb-16"}>
-        <View className={"w-[92%] self-center bg-bgContainer p-6 rounded-lg shadow-lg"}>
-          <Text className={"text-center text-mainColor font-enBold text-lg mb-4"}>
+        <View
+          className={
+            "w-[92%] self-center bg-bgContainer p-6 rounded-lg shadow-lg"
+          }
+        >
+          <Text className={"text-center text-mainColor font-enB text-lg mb-4"}>
             {i18n.t("lock.authenticate")}
           </Text>
           <Text className={"text-center text-secondaryColor mb-4"}>
             {i18n.t("lock.useBiometrics")}
           </Text>
-          <Button
-            btnText={i18n.t("lock.unLock")}
-            onPress={retryUnlock}
-          />
+          <Button btnText={i18n.t("lock.unLock")} onPress={retryUnlock} />
         </View>
       </View>
     </Modal>

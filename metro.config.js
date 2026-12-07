@@ -13,7 +13,6 @@ const createConfig = () => {
     ...config.resolver,
     assetExts: config.resolver.assetExts.filter((ext) => ext !== "svg"),
     sourceExts: [...config.resolver.sourceExts, "svg"],
-    unstable_enablePackageExports: false,
   };
 
   return config;

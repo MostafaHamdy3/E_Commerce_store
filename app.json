@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "icon": "./src/assets/logo.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "plugins": [
       [
         "react-native-bootsplash",
@@ -25,7 +24,8 @@
         }
       ],
       "expo-font",
-      "expo-localization"
+      "expo-localization",
+      "expo-status-bar"
     ],
     "ios": {
       "supportsTablet": true,
@@ -39,7 +39,6 @@
         "foregroundImage": "./src/assets/logo.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.mostafa7amdy.e_commerce",
       "permissions": [
