@@ -1,11 +1,11 @@
-import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
 import React, { useCallback, useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import { useCategoriesQuery } from "../hooks/useCategoriesQuery";
 import { type Category } from "../../products/services/products";
-import { useTheme } from "../../../shared/theme/ThemeContext";
+import ThemedRefreshControl from "../../../shared/components/common/ThemedRefreshControl";
 import { scaleFont } from "../../../shared/utils/Normalize";
 import NoInternetConnection from "../../network/components/NoInternetConnection";
 import LoadingScreen from "../../../shared/components/LoadingScreen";
@@ -18,7 +18,6 @@ import Header from "../../../shared/components/common/Header";
 type CategoriesNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const Categories = () => {
-  const { getThemeColor } = useTheme();
   const navigation = useNavigation<CategoriesNavigationProp>();
   const { data: categories, isLoading, refetch } = useCategoriesQuery();
 
@@ -66,11 +65,9 @@ const Categories = () => {
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl
+            <ThemedRefreshControl
               refreshing={isLoading && !!categories}
               onRefresh={handleRefresh}
-              colors={[getThemeColor("primaryColor")]}
-              tintColor={getThemeColor("primaryColor")}
             />
           }
         />

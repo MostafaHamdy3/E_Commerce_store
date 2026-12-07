@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo } from "react";
-import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
 import { useRoute, type RouteProp } from "@react-navigation/native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { useTheme } from "../../../shared/theme/ThemeContext";
+import ThemedRefreshControl from "../../../shared/components/common/ThemedRefreshControl";
 import { checkInternetConnection } from "../../network/services/connection";
 import NoInternetConnection from "../../network/components/NoInternetConnection";
 import LoadingScreen from "../../../shared/components/LoadingScreen";
@@ -21,7 +21,6 @@ import Header from "../../../shared/components/common/Header";
 type CategoryProductsRouteProp = RouteProp<RootStackParamList, "CategoryProducts">;
 
 const CategoryProducts = () => {
-  const { getThemeColor } = useTheme();
   const route = useRoute<CategoryProductsRouteProp>();
   const { categorySlug, categoryName } = route.params;
 
@@ -97,11 +96,9 @@ const CategoryProducts = () => {
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           refreshControl={
-            <RefreshControl
+            <ThemedRefreshControl
               refreshing={isLoading && !!productsData}
               onRefresh={handleRefresh}
-              colors={[getThemeColor("primaryColor")]}
-              tintColor={getThemeColor("primaryColor")}
             />
           }
           numColumns={2}

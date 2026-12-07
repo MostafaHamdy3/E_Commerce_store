@@ -1,13 +1,17 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, type AppStateStatus, StyleSheet, Text } from "react-native";
+import React, { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import { AppState, type AppStateStatus, StyleSheet, Text, View } from "react-native";
+import type { SvgProps } from "react-native-svg";
 import { useDispatch, useSelector } from "react-redux";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, type ParamListBase, type RouteProp } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import {
+  createBottomTabNavigator,
+  type BottomTabNavigationOptions,
+} from "@react-navigation/bottom-tabs";
 import BootSplash from "react-native-bootsplash";
 import { type DehydratedState } from "@tanstack/react-query";
 
-import { useTheme } from "../../shared/theme/ThemeContext";
+import ThemedIcon from "../../shared/components/common/ThemedIcon";
 import Login from "../../features/auth/screens/Login";
 import Products from "../../features/products/screens/Products";
 import Categories from "../../features/categories/screens/Categories";
@@ -39,49 +43,51 @@ import Favorites from "../../features/favorites/screens/Favorites";
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTab = createBottomTabNavigator();
 
-function BottomTabNavigator() {
-  const { getThemeColor } = useTheme();
-  const rtl = isRTL();
+type TabRouteName = "Home" | "Category" | "Profile" | "Cart";
 
-  const getBottomTabIcon = (routeName: string, focused: boolean) => {
-    const iconColor = focused ? getThemeColor("primaryColor") : getThemeColor("placeholder");
-    switch (routeName) {
-      case "Home":
-        return <HomeIcon color={iconColor} />;
-      case "Category":
-        return <CategoriesIcon color={iconColor} />;
-      case "Profile":
-        return <ProfileIcon color={iconColor} />;
-      case "Cart":
-        return <CartIcon color={iconColor} />;
-      default:
-        return null;
-    }
-  };
+const TAB_ICONS: Record<TabRouteName, ComponentType<SvgProps>> = {
+  Home: HomeIcon,
+  Category: CategoriesIcon,
+  Profile: ProfileIcon,
+  Cart: CartIcon,
+};
+
+const TabBarIcon = ({ routeName, focused }: { routeName: string; focused: boolean }) => {
+  const Icon = TAB_ICONS[routeName as TabRouteName];
+  if (!Icon) return null;
+  return <ThemedIcon Icon={Icon} color={focused ? "primaryColor" : "placeholder"} />;
+};
+
+const TabBarLabel = ({ label, focused }: { label: string; focused: boolean }) => {
+  const rtl = isRTL();
+  const font = rtl ? (focused ? "font-arB" : "font-arMd") : focused ? "font-enB" : "font-enMd";
 
   return (
-    <BottomTab.Navigator
-      initialRouteName="Home"
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused }) => getBottomTabIcon(route.name, focused),
-        tabBarActiveTintColor: getThemeColor("primaryColor"),
-        tabBarInactiveTintColor: getThemeColor("placeholder"),
-        tabBarLabel: ({ focused, children, color }) => (
-          <Text
-            className={`${
-              rtl ? (focused ? "font-arB" : "font-arMd") : focused ? "font-enB" : "font-enMd"
-            }`}
-            style={[styles.labelText, { color }]}
-          >
-            {i18n.t(`bottomTabs.${children}`)}
-          </Text>
-        ),
-        tabBarStyle: {
-          backgroundColor: getThemeColor("bgScreen"),
-        },
-        headerShown: false,
-      })}
+    <Text
+      className={`${font} ${focused ? "text-primaryColor" : "text-placeholder"}`}
+      style={styles.labelText}
     >
+      {i18n.t(`bottomTabs.${label}`)}
+    </Text>
+  );
+};
+
+const TabBarBackground = () => <View className="flex-1 bg-bgScreen" />;
+
+const tabScreenOptions = ({
+  route,
+}: {
+  route: RouteProp<ParamListBase>;
+}): BottomTabNavigationOptions => ({
+  headerShown: false,
+  tabBarIcon: ({ focused }) => <TabBarIcon routeName={route.name} focused={focused} />,
+  tabBarLabel: ({ focused, children }) => <TabBarLabel label={children} focused={focused} />,
+  tabBarBackground: TabBarBackground,
+});
+
+function BottomTabNavigator() {
+  return (
+    <BottomTab.Navigator initialRouteName="Home" screenOptions={tabScreenOptions}>
       <BottomTab.Screen name="Home" component={Products} />
       <BottomTab.Screen name="Category" component={Categories} />
       <BottomTab.Screen name="Profile" component={Profile} />

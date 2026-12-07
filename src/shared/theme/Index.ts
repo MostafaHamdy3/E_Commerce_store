@@ -1,6 +1,6 @@
-import { vars } from "nativewind";
+import type { ThemeMode, ThemesVariables } from "./ThemeContext";
 
-export const themesVariables = {
+export const themesVariables: Record<ThemeMode, Record<`--${ThemesVariables}`, string>> = {
   light: {
     "--bgScreen": "#F9F9F9",
     "--bgContainer": "#FFFFFF",
@@ -23,9 +23,4 @@ export const themesVariables = {
     "--borderColor": "#828282",
     "--placeholder": "#E0E0E0",
   },
-};
-
-export const themes = {
-  light: vars(themesVariables.light),
-  dark: vars(themesVariables.dark),
 };

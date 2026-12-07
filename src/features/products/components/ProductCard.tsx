@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { scaleFont } from "../../../shared/utils/Normalize";
 import { type RootStackParamList } from "../../../app/navigation/types";
 import { type Product } from "../services/products";
-import { useTheme } from "../../../shared/theme/ThemeContext";
+import ThemedIcon from "../../../shared/components/common/ThemedIcon";
 import { type RootState } from "../../../app/store";
 import { toggleFavorite } from "../../favorites/store/favoritesSlice";
 import { toggleCart } from "../../cart/store/cartSlice";
@@ -27,8 +27,6 @@ type productCardProps = {
 const ProductCard = ({ product, fromCategory }: productCardProps) => {
   const navigation = useNavigation<ProductCardNavigationProp>();
   const dispatch = useDispatch();
-
-  const { getThemeColor } = useTheme();
 
   const isFavorite = useSelector((state: RootState) =>
     state.favorites.items.some((item) => item.id === product.id),
@@ -63,14 +61,9 @@ const ProductCard = ({ product, fromCategory }: productCardProps) => {
           onPress={onAddToFav}
         >
           {isFavorite ? (
-            <HeartFilled
-              width={24}
-              height={24}
-              color={getThemeColor("primaryColor")}
-              fill={getThemeColor("primaryColor")}
-            />
+            <ThemedIcon Icon={HeartFilled} width={24} height={24} color="primaryColor" filled />
           ) : (
-            <Heart width={24} height={24} color={getThemeColor("mainColor")} />
+            <ThemedIcon Icon={Heart} width={24} height={24} color="mainColor" />
           )}
         </TouchableOpacity>
         {product.stock > 0 && (
@@ -80,14 +73,9 @@ const ProductCard = ({ product, fromCategory }: productCardProps) => {
             activeOpacity={0.8}
           >
             {isInCart ? (
-              <Shopping
-                width={24}
-                height={24}
-                color={getThemeColor("primaryColor")}
-                fill={getThemeColor("primaryColor")}
-              />
+              <ThemedIcon Icon={Shopping} width={24} height={24} color="primaryColor" filled />
             ) : (
-              <CartPlus width={24} height={24} color={getThemeColor("mainColor")} />
+              <ThemedIcon Icon={CartPlus} width={24} height={24} color="mainColor" />
             )}
           </TouchableOpacity>
         )}

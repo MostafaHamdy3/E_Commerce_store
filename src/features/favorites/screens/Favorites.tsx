@@ -8,7 +8,7 @@ import { isRTL } from "../../../shared/i18n/I18nUtils";
 import { type RootState } from "../../../app/store";
 import { removeFromFavorites } from "../store/favoritesSlice";
 import { toggleCart } from "../../cart/store/cartSlice";
-import { useTheme } from "../../../shared/theme/ThemeContext";
+import ThemedIcon from "../../../shared/components/common/ThemedIcon";
 import { type Product } from "../../products/services/products";
 import { Button } from "../../../shared/components/common/Button";
 import { type NavigationProp } from "../../../app/navigation/types";
@@ -24,7 +24,6 @@ interface FavoritesProps {
 
 const Favorites = ({ navigation }: FavoritesProps) => {
   const dispatch = useDispatch();
-  const { getThemeColor } = useTheme();
   const favorites = useSelector((state: RootState) => state.favorites.items);
   const cartItems = useSelector((state: RootState) => state.cart.items);
   const rtl = isRTL();
@@ -69,14 +68,9 @@ const Favorites = ({ navigation }: FavoritesProps) => {
             onPress={() => handleAddToCart(item)}
           >
             {isInCart ? (
-              <Shopping
-                width={24}
-                height={24}
-                color={getThemeColor("primaryColor")}
-                fill={getThemeColor("primaryColor")}
-              />
+              <ThemedIcon Icon={Shopping} width={24} height={24} color="primaryColor" filled />
             ) : (
-              <CartPlus width={24} height={24} color={getThemeColor("mainColor")} />
+              <ThemedIcon Icon={CartPlus} width={24} height={24} color="mainColor" />
             )}
           </TouchableOpacity>
           <TouchableOpacity
@@ -108,7 +102,7 @@ const Favorites = ({ navigation }: FavoritesProps) => {
             {i18n.t("favorites.whenAdd")}
           </Text>
           <View className="items-center">
-            <AddFavorite width={148} height={148} color={getThemeColor("primaryColor")} />
+            <ThemedIcon Icon={AddFavorite} width={148} height={148} color="primaryColor" />
           </View>
           <View className="px-8 mt-8">
             <Button btnText={i18n.t("cart.startShoppingNow")} onPress={goToProducts} />

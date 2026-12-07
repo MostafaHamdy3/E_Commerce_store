@@ -1,3 +1,27 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bgScreen: #f9f9f9;
+  --bgContainer: #ffffff;
+  --mainColor: #333;
+  --primaryColor: #3bae49;
+  --secondaryColor: #f6871f;
+  --descColor: #4f4f4f;
+  --error: #d40e0e;
+  --borderColor: #e0e0e0;
+  --placeholder: #828282;
+}
+
+.dark:root {
+  --bgScreen: #232321;
+  --bgContainer: #31312f;
+  --mainColor: #eeeeee;
+  --primaryColor: #3bae49;
+  --secondaryColor: #f6871f;
+  --descColor: #bdbdbd;
+  --error: #d40e0e;
+  --borderColor: #828282;
+  --placeholder: #e0e0e0;
+}

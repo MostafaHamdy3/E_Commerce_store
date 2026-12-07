@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from "react";
-import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 import { useProductsQuery } from "../hooks/useProductsQuery";
 import ProductCard from "../components/ProductCard";
@@ -7,7 +7,7 @@ import LoadingScreen from "../../../shared/components/LoadingScreen";
 import { checkInternetConnection } from "../../network/services/connection";
 import NoInternetConnection from "../../network/components/NoInternetConnection";
 import { saveQueryCache } from "../../../app/providers/queryPersistence";
-import { useTheme } from "../../../shared/theme/ThemeContext";
+import ThemedRefreshControl from "../../../shared/components/common/ThemedRefreshControl";
 import { type Product } from "../services/products";
 import {
   type CategoryGroup,
@@ -21,7 +21,6 @@ import i18n from "../../../shared/i18n/i18n";
 const MAX_PRODUCTS_PER_CATEGORY = 7;
 
 const Products = () => {
-  const { getThemeColor } = useTheme();
   const {
     data: productsData,
     isLoading: productsLoading,
@@ -106,11 +105,9 @@ const Products = () => {
           keyExtractor={keyExtractor}
           renderItem={renderCategorySection}
           refreshControl={
-            <RefreshControl
+            <ThemedRefreshControl
               refreshing={productsLoading && !!productsData}
               onRefresh={handleRefresh}
-              colors={[getThemeColor("primaryColor")]}
-              tintColor={getThemeColor("primaryColor")}
             />
           }
           showsVerticalScrollIndicator={false}

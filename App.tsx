@@ -9,25 +9,11 @@ import "./global.css";
 import { ProviderTheme } from "./src/shared/theme/Provider";
 import { store } from "./src/app/store";
 import AppNavigator from "./src/app/navigation/AppNavigator";
-import { useTheme } from "./src/shared/theme/ThemeContext";
 
 configureReanimatedLogger({
   level: ReanimatedLogLevel.warn,
   strict: false,
 });
-
-function AppContent() {
-  const { theme } = useTheme();
-
-  return (
-    <>
-      <StatusBar style={theme === "dark" ? "light" : "dark"} />
-      <SafeAreaView className="flex-1 bg-bgScreen" edges={["bottom"]}>
-        <AppNavigator />
-      </SafeAreaView>
-    </>
-  );
-}
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -45,7 +31,10 @@ export default function App() {
     <KeyboardProvider>
       <ReduxProvider store={store}>
         <ProviderTheme>
-          <AppContent />
+          <StatusBar style="auto" />
+          <SafeAreaView className="flex-1 bg-bgScreen" edges={["bottom"]}>
+            <AppNavigator />
+          </SafeAreaView>
         </ProviderTheme>
       </ReduxProvider>
     </KeyboardProvider>
