@@ -5,17 +5,17 @@ import { useDispatch, useSelector } from "react-redux";
 import i18n from "../locales/i18n";
 import { scaleFont } from "../utils/Normalize";
 import { isRTL } from "../utils/I18nUtils";
-import { RootState } from "../store/store";
+import { type RootState } from "../store/store";
 import { removeFromFavorites } from "../store/favoritesSlice";
 import { toggleCart } from "../store/cartSlice";
 import { useTheme } from "../theme/ThemeContext";
-import { Product } from "../services/products";
+import { type Product } from "../services/products";
 import { Button } from "../components/common/Button";
-import { NavigationProp } from "../types/navigation";
+import { type NavigationProp } from "../types/navigation";
 import Header from "../components/common/Header";
 import Trash from "../assets/svgs/trash.svg";
 import CartPlus from "../assets/svgs/cart-plus.svg";
-import Shopping from '../assets/svgs/shopping-cart.svg';
+import Shopping from "../assets/svgs/shopping-cart.svg";
 import AddFavorite from "../assets/svgs/heart-plus.svg";
 
 interface FavoritesProps {
@@ -72,15 +72,11 @@ const Favorites = ({ navigation }: FavoritesProps) => {
               <Shopping
                 width={24}
                 height={24}
-                color={getThemeColor('primaryColor')}
-                fill={getThemeColor('primaryColor')}
+                color={getThemeColor("primaryColor")}
+                fill={getThemeColor("primaryColor")}
               />
             ) : (
-              <CartPlus
-                width={24}
-                height={24}
-                color={getThemeColor('mainColor')}
-              />
+              <CartPlus width={24} height={24} color={getThemeColor("mainColor")} />
             )}
           </TouchableOpacity>
           <TouchableOpacity

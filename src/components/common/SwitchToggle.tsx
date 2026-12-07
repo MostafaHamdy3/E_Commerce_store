@@ -16,8 +16,8 @@ const SwitchToggle = ({ isOn, onToggle }: SwitchToggleProps) => {
   return (
     <ToggleSwitch
       isOn={isOn}
-      onColor={getThemeColor('primaryColor')}
-      offColor={getThemeColor('borderColor')}
+      onColor={getThemeColor("primaryColor")}
+      offColor={getThemeColor("borderColor")}
       thumbOffStyle={styles.thumbStyle}
       thumbOnStyle={styles.thumbStyle}
       onToggle={onToggle}

@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 
 import { useTheme } from "../../theme/ThemeContext";
 import { isRTL } from "../../utils/I18nUtils";
-import Arrow from '../../assets/svgs/arrow.svg';
+import Arrow from "../../assets/svgs/arrow.svg";
 import { scaleFont } from "../../utils/Normalize";
 import SwitchToggle from "../common/SwitchToggle";
 
@@ -17,39 +17,48 @@ type SettingCardProps = {
   onPress?: () => void;
 };
 
-const SettingCard = ({ leftText, rightText, SVGIcon, isSwitch, switchValue, onSwitchToggle, onPress }: SettingCardProps) => {
+const SettingCard = ({
+  leftText,
+  rightText,
+  SVGIcon,
+  isSwitch,
+  switchValue,
+  onSwitchToggle,
+  onPress,
+}: SettingCardProps) => {
   const { getThemeColor } = useTheme();
   const rtl = isRTL();
 
   return (
     <TouchableOpacity
-      className={'flex-row justify-between py-5 px-4'}
+      className={"flex-row justify-between py-5 px-4"}
       onPress={onPress}
       activeOpacity={0.7}
       disabled={isSwitch}
     >
-      <View className='flex-row items-center gap-3'>
+      <View className="flex-row items-center gap-3">
         {SVGIcon}
         <Text
-          className={`text-mainColor ${rtl ? 'font-arMd' : 'font-enMd'}`}
+          className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
           style={styles.mainText}
-        >{rightText}</Text>
+        >
+          {rightText}
+        </Text>
       </View>
-      <View className='flex-row items-center gap-3'>
+      <View className="flex-row items-center gap-3">
         {isSwitch ? (
-          <SwitchToggle
-            isOn={switchValue ?? false} 
-            onToggle={onSwitchToggle ?? (() => {})} 
-          />
+          <SwitchToggle isOn={switchValue ?? false} onToggle={onSwitchToggle ?? (() => {})} />
         ) : (
           <>
             <Text
-              className={`text-secondaryColor ${rtl ? 'font-arRg' : 'font-enRg'}`}
+              className={`text-secondaryColor ${rtl ? "font-arRg" : "font-enRg"}`}
               style={styles.valueText}
-            >{leftText}</Text>
+            >
+              {leftText}
+            </Text>
             <Arrow
               color={getThemeColor("secondaryColor")}
-              style={rtl ? { transform: [{ rotate: '180deg' }] } : {}}
+              style={rtl ? { transform: [{ rotate: "180deg" }] } : {}}
             />
           </>
         )}

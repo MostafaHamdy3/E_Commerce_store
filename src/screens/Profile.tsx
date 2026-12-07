@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  ScrollView,
-} from "react-native";
+import { StyleSheet, Text, View, TouchableOpacity, ScrollView } from "react-native";
 
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "firebase/auth";
@@ -97,7 +91,6 @@ const Profile = () => {
           </View>
 
           <FavoriteCard />
-
         </ScrollView>
         <TouchableOpacity
           className="justify-center items-center bg-error py-4 rounded-2xl"

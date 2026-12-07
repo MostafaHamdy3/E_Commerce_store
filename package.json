@@ -8,7 +8,14 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "test:ci": "jest --ci --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "dependencies": {
     "@react-native-community/netinfo": "12.0.1",
@@ -47,8 +54,12 @@
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
     "babel-preset-expo": "~58.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^58.0.4",
+    "eslint-config-prettier": "^10.1.9",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
+    "prettier": "^3.10.2",
     "react-native-svg-transformer": "^1.5.1",
     "tailwindcss": "^3.4.18",
     "test-renderer": "^1.3.2",
@@ -58,7 +69,7 @@
   "jest": {
     "preset": "jest-expo",
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|react-native-svg|nativewind|react-native-css-interop)"
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|react-native-svg|nativewind|react-native-css-interop|immer|@reduxjs/toolkit|redux|reselect)"
     ],
     "moduleNameMapper": {
       ".svg$": "<rootDir>/__mocks__/svgMock.js"
@@ -67,6 +78,12 @@
       "/node_modules/",
       "/android/",
       "/ios/"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/__tests__/**",
+      "!src/test-utils/**",
+      "!src/assets/**"
     ]
   }
 }

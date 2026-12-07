@@ -37,12 +37,8 @@ const ChooseBottomModal = ({
 
   const rtl = isRTL();
   const { getThemeColor } = useTheme();
-  const {
-    slideAnim,
-    fadeAnim,
-    showAnimatedModalHandler,
-    hideAnimatedModalHandler,
-  } = useModalAnimation();
+  const { slideAnim, fadeAnim, showAnimatedModalHandler, hideAnimatedModalHandler } =
+    useModalAnimation();
 
   useEffect(() => {
     if (showModal) {
@@ -50,7 +46,7 @@ const ChooseBottomModal = ({
     } else {
       hideAnimatedModalHandler();
     }
-  }, [showModal]);
+  }, [showModal, showAnimatedModalHandler, hideAnimatedModalHandler]);
 
   const handleClose = () => {
     hideAnimatedModalHandler(closeModal);
@@ -103,8 +99,10 @@ const ChooseBottomModal = ({
           {data.map((item) => (
             <TouchableOpacity
               key={item.key}
-              onPress={() => { onChange(item.key); }}
-              className={`w-[92%] h-16 flex-row self-center items-center gap-4 px-3 my-1 border rounded-xl ${item.value === selectedItem ? 'bg-lightBgGreen border-greenColor' : 'border-placeholder'}`}
+              onPress={() => {
+                onChange(item.key);
+              }}
+              className={`w-[92%] h-16 flex-row self-center items-center gap-4 px-3 my-1 border rounded-xl ${item.value === selectedItem ? "bg-lightBgGreen border-greenColor" : "border-placeholder"}`}
             >
               <RadioIcon active={item.key === selectedItem} />
               <Text

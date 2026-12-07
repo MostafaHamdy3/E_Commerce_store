@@ -1,4 +1,4 @@
-import axios, { AxiosInstance } from "axios";
+import axios, { type AxiosInstance } from "axios";
 
 import { BASE_URL } from "../utils/constants";
 import { getAccessToken } from "../utils/storage";
@@ -19,7 +19,7 @@ Axios.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 export default Axios;

@@ -19,8 +19,8 @@
     "moreThan6Chars": "Password must be more than 6 characters",
     "passwordsMustMatch": "Passwords must match",
     "thisFieldIsRequired": "This field is required",
-    "noSpaces":"No spaces allowed",
-    "passwordRules":"English letters, numbers & symbols"
+    "noSpaces": "No spaces allowed",
+    "passwordRules": "English letters, numbers & symbols"
   },
   "bottomTabs": {
     "Home": "Home",

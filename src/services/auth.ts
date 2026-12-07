@@ -1,13 +1,13 @@
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signOut,
-  User,
+  type User,
   updateProfile,
 } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 
 import { auth, db } from "../../FirebaseConfig";
+import { clearAuth, getAccessToken } from "../utils/storage";
 
 export interface AuthCredentials {
   fullName?: string;
@@ -55,9 +55,13 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   "auth/too-many-requests": "Too many attempts. Please try again later",
 };
 
-const getAuthErrorMessage = (error: any, fallback: string): string => {
-  const errorCode = error?.code;
-  return AUTH_ERROR_MESSAGES[errorCode] || error?.message || fallback;
+const getAuthErrorMessage = (error: unknown, fallback: string): string => {
+  if (typeof error !== "object" || error === null) return fallback;
+
+  const { code, message } = error as { code?: unknown; message?: unknown };
+  if (typeof code === "string" && AUTH_ERROR_MESSAGES[code]) return AUTH_ERROR_MESSAGES[code];
+  if (typeof message === "string" && message) return message;
+  return fallback;
 };
 
 export const login = async (credentials: AuthCredentials): Promise<AuthResponse> => {
@@ -65,10 +69,10 @@ export const login = async (credentials: AuthCredentials): Promise<AuthResponse>
     const { user } = await signInWithEmailAndPassword(
       auth,
       credentials.email,
-      credentials.password
+      credentials.password,
     );
     return createAuthResponse(user);
-  } catch (error: any) {
+  } catch (error) {
     console.error("Login service error:", error);
     throw new Error(getAuthErrorMessage(error, "Login failed"));
   }
@@ -79,7 +83,7 @@ export const signup = async (credentials: AuthCredentials): Promise<AuthResponse
     const { user } = await createUserWithEmailAndPassword(
       auth,
       credentials.email,
-      credentials.password
+      credentials.password,
     );
 
     // Update user profile with display name
@@ -98,7 +102,7 @@ export const signup = async (credentials: AuthCredentials): Promise<AuthResponse
     });
 
     return createAuthResponse(user);
-  } catch (error: any) {
+  } catch (error) {
     console.error("Signup service error:", error);
     throw new Error(getAuthErrorMessage(error, "Signup failed"));
   }
@@ -121,4 +125,23 @@ export const validateSession = async (): Promise<AuthResponse | null> => {
       }
     });
   });
+};
+
+/**
+ * Restores the signed-in user on app start. Returns null when there is no stored token or the
+ * Firebase session is gone, and clears the stored token in that case so a stale token can't
+ * trigger the app lock for a signed-out user.
+ */
+export const restoreSession = async (): Promise<AuthResponse | null> => {
+  if (!getAccessToken()) return null;
+
+  try {
+    const session = await validateSession();
+    if (!session) clearAuth();
+    return session;
+  } catch (error) {
+    console.error("Session validation failed:", error);
+    clearAuth();
+    return null;
+  }
 };

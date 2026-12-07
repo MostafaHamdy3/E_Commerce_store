@@ -1,6 +1,10 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HydrationBoundary } from "@tanstack/react-query";
+import {
+  type DehydratedState,
+  HydrationBoundary,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -13,13 +17,10 @@ const queryClient = new QueryClient({
 
 type QueryProviderProps = {
   children: React.ReactNode;
-  dehydratedState?: any;
+  dehydratedState?: DehydratedState;
 };
 
-export const QueryProvider = ({
-  children,
-  dehydratedState,
-}: QueryProviderProps) => (
+export const QueryProvider = ({ children, dehydratedState }: QueryProviderProps) => (
   <QueryClientProvider client={queryClient}>
     <HydrationBoundary state={dehydratedState}>{children}</HydrationBoundary>
   </QueryClientProvider>

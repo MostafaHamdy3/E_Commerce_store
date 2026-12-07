@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, AppStateStatus, StyleSheet, Text } from "react-native";
+import { AppState, type AppStateStatus, StyleSheet, Text } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import BootSplash from "react-native-bootsplash";
+import { type DehydratedState } from "@tanstack/react-query";
 
 import { useTheme } from "../theme/ThemeContext";
 import Login from "../screens/Login";
@@ -14,14 +15,11 @@ import Profile from "../screens/Profile";
 import Cart from "../screens/Cart";
 import CategoryProducts from "../screens/CategoryProducts";
 import ProductDetails from "../screens/ProductDetails";
-import { RootStackParamList } from "../types/navigation";
-import { clearAuth, getAccessToken } from "../utils/storage";
-import { validateSession } from "../services/auth";
+import { type RootStackParamList } from "../types/navigation";
+import { getAccessToken } from "../utils/storage";
+import { restoreSession } from "../services/auth";
 import { loginSuccess, selectAuth } from "../store/authSlice";
-import {
-  checkInternetConnection,
-  initNetworkListener,
-} from "../services/connection";
+import { checkInternetConnection, initNetworkListener } from "../services/connection";
 import LockModal from "../components/LockModal";
 import { loadQueryCache, saveQueryCache } from "../utils/queryPersistence";
 import { QueryProvider } from "../provider/QueryProvider";
@@ -43,9 +41,7 @@ function BottomTabNavigator() {
   const rtl = isRTL();
 
   const getBottomTabIcon = (routeName: string, focused: boolean) => {
-    const iconColor = focused
-      ? getThemeColor("primaryColor")
-      : getThemeColor("placeholder");
+    const iconColor = focused ? getThemeColor("primaryColor") : getThemeColor("placeholder");
     switch (routeName) {
       case "Home":
         return <HomeIcon color={iconColor} />;
@@ -70,13 +66,7 @@ function BottomTabNavigator() {
         tabBarLabel: ({ focused, children, color }) => (
           <Text
             className={`${
-              rtl
-                ? focused
-                  ? "font-arB"
-                  : "font-arMd"
-                : focused
-                  ? "font-enB"
-                  : "font-enMd"
+              rtl ? (focused ? "font-arB" : "font-arMd") : focused ? "font-enB" : "font-enMd"
             }`}
             style={[styles.labelText, { color }]}
           >
@@ -105,15 +95,21 @@ const AppNavigator = () => {
 
   const [isInitialized, setIsInitialized] = useState(false);
   const [isLock, setIsLock] = useState(false);
-  const [dehydratedState, setDehydratedState] = useState<unknown>(undefined);
+  const [dehydratedState, setDehydratedState] = useState<DehydratedState | undefined>(undefined);
+
+  const handleAppStateChange = useCallback(async (nextAppState: AppStateStatus) => {
+    const token = await getAccessToken();
+    if (nextAppState === "active" && appState.current === "background" && token) {
+      setIsLock(true);
+      saveQueryCache();
+    }
+    appState.current = nextAppState;
+  }, []);
 
   useEffect(() => {
-    const subscription = AppState.addEventListener(
-      "change",
-      handleAppStateChange,
-    );
+    const subscription = AppState.addEventListener("change", handleAppStateChange);
     return () => subscription.remove();
-  }, []);
+  }, [handleAppStateChange]);
 
   useEffect(() => {
     const init = async () => {
@@ -121,21 +117,13 @@ const AppNavigator = () => {
         const state = loadQueryCache();
         setDehydratedState(state);
         await checkInternetConnection();
-        const token = await getAccessToken();
-        if (token) {
-          try {
-            const response = await validateSession();
-            if (response) {
-              dispatch(loginSuccess(response.user));
-              setIsLock(true);
-            }
-          } catch (error) {
-            clearAuth();
-            console.log("Session validation failed:", error);
-          }
+        const session = await restoreSession();
+        if (session) {
+          dispatch(loginSuccess(session.user));
+          setIsLock(true);
         }
       } catch (error) {
-        console.log("App initialization error:", error);
+        console.error("App initialization failed:", error);
       } finally {
         setIsInitialized(true);
       }
@@ -152,23 +140,7 @@ const AppNavigator = () => {
     return () => {
       unsubscribeNetListener();
     };
-  }, []);
-
-  const handleAppStateChange = useCallback(
-    async (nextAppState: AppStateStatus) => {
-      const token = await getAccessToken();
-      if (
-        nextAppState === "active" &&
-        appState.current === "background" &&
-        token
-      ) {
-        setIsLock(true);
-        saveQueryCache();
-      }
-      appState.current = nextAppState;
-    },
-    [],
-  );
+  }, [dispatch]);
 
   const unlockHandler = useCallback(() => {
     setIsLock(false);
@@ -199,10 +171,7 @@ const AppNavigator = () => {
                 component={BottomTabNavigator}
                 options={{ headerShown: false }}
               />
-              <Stack.Screen
-                name="CategoryProducts"
-                component={CategoryProducts}
-              />
+              <Stack.Screen name="CategoryProducts" component={CategoryProducts} />
               <Stack.Screen name="ProductDetails" component={ProductDetails} />
               <Stack.Screen name="Favorites" component={Favorites} />
             </>

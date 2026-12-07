@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { scaleFont } from "../utils/Normalize";
-import { Review } from "../services/products";
+import { type Review } from "../services/products";
 
 interface ReviewCardProps {
   review: Review;
@@ -13,12 +13,8 @@ const ReviewCard = ({ review }: ReviewCardProps) => {
     const emptyStars = 5 - filledStars;
     return (
       <View className="flex-row items-center">
-        <Text style={[styles.star, { color: "#FFD700" }]}>
-          {"★".repeat(filledStars)}
-        </Text>
-        <Text style={[styles.star, { color: "#D3D3D3" }]}>
-          {"★".repeat(emptyStars)}
-        </Text>
+        <Text style={[styles.star, { color: "#FFD700" }]}>{"★".repeat(filledStars)}</Text>
+        <Text style={[styles.star, { color: "#D3D3D3" }]}>{"★".repeat(emptyStars)}</Text>
       </View>
     );
   };

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { Modal, Text, View } from "react-native";
 
 import * as LocalAuthentication from "expo-local-authentication";
@@ -14,13 +14,7 @@ type LockModalProps = {
 const LockModal = ({ isVisible, unlockHandler }: LockModalProps) => {
   const isAuthenticating = useRef(false);
 
-  useEffect(() => {
-    if (isVisible && !isAuthenticating.current) {
-      handleBiometric();
-    }
-  }, [isVisible]);
-
-  const handleBiometric = async () => {
+  const handleBiometric = useCallback(async () => {
     if (isAuthenticating.current) return;
 
     isAuthenticating.current = true;
@@ -34,11 +28,17 @@ const LockModal = ({ isVisible, unlockHandler }: LockModalProps) => {
         unlockHandler();
       }
     } catch (error) {
-      console.log("handleBiometric ERROR ==>", error);
+      console.warn("handleBiometric ERROR ==>", error);
     } finally {
       isAuthenticating.current = false;
     }
-  };
+  }, [unlockHandler]);
+
+  useEffect(() => {
+    if (isVisible && !isAuthenticating.current) {
+      handleBiometric();
+    }
+  }, [isVisible, handleBiometric]);
 
   const retryUnlock = () => handleBiometric();
 
@@ -51,11 +51,7 @@ const LockModal = ({ isVisible, unlockHandler }: LockModalProps) => {
       statusBarTranslucent
     >
       <View className={"flex-1 items-center justify-center bg-bgScreen pb-16"}>
-        <View
-          className={
-            "w-[92%] self-center bg-bgContainer p-6 rounded-lg shadow-lg"
-          }
-        >
+        <View className={"w-[92%] self-center bg-bgContainer p-6 rounded-lg shadow-lg"}>
           <Text className={"text-center text-mainColor font-enB text-lg mb-4"}>
             {i18n.t("lock.authenticate")}
           </Text>

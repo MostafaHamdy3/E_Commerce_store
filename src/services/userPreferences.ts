@@ -1,5 +1,6 @@
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "../../FirebaseConfig";
+import { storage } from "../utils/storage";
 
 export interface UserPreferences {
   language: string;
@@ -11,9 +12,7 @@ export interface UserPreferences {
  * Load user preferences from Firestore
  * If no preferences exist, returns null
  */
-export const loadUserPreferences = async (
-  userId: string
-): Promise<UserPreferences | null> => {
+export const loadUserPreferences = async (userId: string): Promise<UserPreferences | null> => {
   try {
     const userRef = doc(db, "users", userId);
     const docSnap = await getDoc(userRef);
@@ -36,10 +35,7 @@ export const loadUserPreferences = async (
 /**
  * Update language preference in Firestore
  */
-export const updateLanguagePreference = async (
-  userId: string,
-  language: string
-): Promise<void> => {
+export const updateLanguagePreference = async (userId: string, language: string): Promise<void> => {
   try {
     const userRef = doc(db, "users", userId);
     await updateDoc(userRef, {
@@ -57,7 +53,7 @@ export const updateLanguagePreference = async (
  */
 export const updateThemePreference = async (
   userId: string,
-  theme: "light" | "dark"
+  theme: "light" | "dark",
 ): Promise<void> => {
   try {
     const userRef = doc(db, "users", userId);
@@ -76,7 +72,6 @@ export const updateThemePreference = async (
  */
 export const clearLocalPreferences = (): void => {
   try {
-    const storage = new (require("react-native-mmkv").MMKV)();
     storage.delete("userTheme");
     storage.delete("userLanguage");
   } catch (error) {

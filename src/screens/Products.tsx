@@ -8,11 +8,15 @@ import { checkInternetConnection } from "../services/connection";
 import NoInternetConnection from "../components/NoInternetConnection";
 import { saveQueryCache } from "../utils/queryPersistence";
 import { useTheme } from "../theme/ThemeContext";
-import { Product } from "../services/products";
-import { CategoryGroup, filterActiveProducts, groupProductsByCategory } from "../utils/productHelpers";
+import { type Product } from "../services/products";
+import {
+  type CategoryGroup,
+  filterActiveProducts,
+  groupProductsByCategory,
+} from "../utils/productHelpers";
 import { scaleFont } from "../utils/Normalize";
 import Header from "../components/common/Header";
-import i18n from './../locales/i18n';
+import i18n from "./../locales/i18n";
 
 const MAX_PRODUCTS_PER_CATEGORY = 7;
 
@@ -41,11 +45,11 @@ const Products = () => {
     if (!productsData?.pages) return [];
     const products = productsData.pages.flatMap((page) => page.products);
     return filterActiveProducts(products);
-  }, [productsData?.pages]);
+  }, [productsData]);
 
   const categorizedProducts = useMemo(
     () => groupProductsByCategory(allProducts, MAX_PRODUCTS_PER_CATEGORY),
-    [allProducts]
+    [allProducts],
   );
 
   const handleEndReached = useCallback(() => {
@@ -56,7 +60,7 @@ const Products = () => {
 
   const renderItem = useCallback(
     ({ item }: { item: Product }) => <ProductCard product={item} />,
-    []
+    [],
   );
 
   const renderCategorySection = useCallback(
@@ -74,7 +78,7 @@ const Products = () => {
         />
       </View>
     ),
-    [renderItem]
+    [renderItem],
   );
 
   const keyExtractor = useCallback((item: CategoryGroup) => item.category, []);
@@ -84,6 +88,10 @@ const Products = () => {
     return <LoadingScreen />;
   }, [isFetchingNextPage]);
 
+  const handleRefresh = () => {
+    refetchProducts();
+  };
+
   if (productsLoading) {
     return <LoadingScreen />;
   }
@@ -91,7 +99,7 @@ const Products = () => {
   return (
     <>
       <NoInternetConnection />
-      <Header title={i18n.t('products.products')} hideBack />
+      <Header title={i18n.t("products.products")} hideBack />
       <View className="flex-1 bg-bgScreen p-4">
         <FlatList
           data={categorizedProducts}
@@ -100,9 +108,9 @@ const Products = () => {
           refreshControl={
             <RefreshControl
               refreshing={productsLoading && !!productsData}
-              onRefresh={refetchProducts}
-              colors={[getThemeColor('primaryColor')]}
-              tintColor={getThemeColor('primaryColor')}
+              onRefresh={handleRefresh}
+              colors={[getThemeColor("primaryColor")]}
+              tintColor={getThemeColor("primaryColor")}
             />
           }
           showsVerticalScrollIndicator={false}

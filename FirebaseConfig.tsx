@@ -28,7 +28,7 @@ const firebaseConfig = {
   projectId: "e-commerce-50506",
   storageBucket: "e-commerce-50506.firebasestorage.app",
   messagingSenderId: "583962377812",
-  appId: "1:583962377812:web:d70c2a5ffd385ac6fa37c1"
+  appId: "1:583962377812:web:d70c2a5ffd385ac6fa37c1",
 };
 
 // Initialize Firebase

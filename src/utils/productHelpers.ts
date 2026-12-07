@@ -1,4 +1,4 @@
-import { Product } from "../services/products";
+import { type Product } from "../services/products";
 
 export interface CategoryGroup {
   category: string;
@@ -6,10 +6,13 @@ export interface CategoryGroup {
 }
 
 export const calculateDiscountedPrice = (price: number, discountPercentage: number): number => {
-  return price - (price * discountPercentage / 100);
+  return price - (price * discountPercentage) / 100;
 };
 
-export const groupProductsByCategory = (products: Product[], maxPerCategory: number = 7): CategoryGroup[] => {
+export const groupProductsByCategory = (
+  products: Product[],
+  maxPerCategory: number = 7,
+): CategoryGroup[] => {
   const categoryMap: Record<string, Product[]> = {};
 
   products.forEach((product) => {

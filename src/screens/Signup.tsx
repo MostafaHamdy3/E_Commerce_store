@@ -1,14 +1,9 @@
-import React, { useMemo } from "react";
-import {
-  Image,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import React from "react";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Formik, FormikHelpers } from "formik";
+import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Formik, type FormikHelpers } from "formik";
 import { object, string } from "yup";
 
 import InputIcon from "../components/common/InputIcon";
@@ -21,7 +16,7 @@ import Email from "../assets/svgs/email.svg";
 import Password from "../assets/svgs/lock.svg";
 import User from "../assets/svgs/user.svg";
 import i18n from "../locales/i18n";
-import { RootStackParamList } from "../types/navigation";
+import { type RootStackParamList } from "../types/navigation";
 import { isRTL } from "../utils/I18nUtils";
 
 interface SignupFormValues {
@@ -30,10 +25,7 @@ interface SignupFormValues {
   password: string;
 }
 
-type SignupScreenNavigationProp = NativeStackNavigationProp<
-  RootStackParamList,
-  "Signup"
->;
+type SignupScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, "Signup">;
 
 interface SignupProps {
   navigation: SignupScreenNavigationProp;
@@ -52,16 +44,16 @@ export const Signup = ({ navigation }: SignupProps) => {
 
   const rtl = isRTL();
   const signupSchema = object({
-    fullName: string().required(i18n.t('validation.thisFieldIsRequired')),
+    fullName: string().required(i18n.t("validation.thisFieldIsRequired")),
     email: string()
-      .email(i18n.t('validation.invalidEmail'))
-      .required(i18n.t('validation.thisFieldIsRequired')),
+      .email(i18n.t("validation.invalidEmail"))
+      .required(i18n.t("validation.thisFieldIsRequired")),
     password: string()
-      .min(6, i18n.t('validation.moreThan6Chars'))
-      .test('no-spaces', i18n.t('validation.noSpaces'), value => {
+      .min(6, i18n.t("validation.moreThan6Chars"))
+      .test("no-spaces", i18n.t("validation.noSpaces"), (value) => {
         return !value || !/\s/.test(value);
       })
-      .test('password-rules', i18n.t('validation.passwordRules'), value => {
+      .test("password-rules", i18n.t("validation.passwordRules"), (value) => {
         if (!value) {
           return true;
         }
@@ -70,12 +62,12 @@ export const Signup = ({ navigation }: SignupProps) => {
         const hasSymbol = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(value);
         return hasEnglish && hasNumber && hasSymbol;
       })
-      .required(i18n.t('validation.thisFieldIsRequired')),
+      .required(i18n.t("validation.thisFieldIsRequired")),
   });
 
   const handleSignup = async (
     values: SignupFormValues,
-    actions: FormikHelpers<SignupFormValues>
+    actions: FormikHelpers<SignupFormValues>,
   ): Promise<void> => {
     try {
       const response = await signupMutation.mutateAsync({
@@ -86,8 +78,7 @@ export const Signup = ({ navigation }: SignupProps) => {
       handleAuthSuccess(response);
       actions.resetForm();
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : i18n.t("auth.signupFailed");
+      const errorMessage = error instanceof Error ? error.message : i18n.t("auth.signupFailed");
       actions.setStatus({ error: errorMessage });
     }
   };
@@ -104,10 +95,7 @@ export const Signup = ({ navigation }: SignupProps) => {
       keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 bg-bgScreen items-center pt-8">
-        <Image
-          source={require("../assets/logo.png")}
-          className="w-48 h-48 mb-[-24px]"
-        />
+        <Image source={require("../assets/logo.png")} className="w-48 h-48 mb-[-24px]" />
         <Text
           className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
           style={authStyles.welcomeText}

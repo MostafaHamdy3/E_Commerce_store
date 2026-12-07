@@ -1,14 +1,8 @@
-import React, { useMemo } from "react";
-import {
-  Image,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import React from "react";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { Formik, FormikHelpers } from "formik";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Formik, type FormikHelpers } from "formik";
 import { object, string } from "yup";
 
 import InputIcon from "../components/common/InputIcon";
@@ -20,7 +14,7 @@ import { authStyles } from "../utils/authStyles";
 import Email from "../assets/svgs/email.svg";
 import Password from "../assets/svgs/lock.svg";
 import i18n from "../locales/i18n";
-import { NavigationProp } from "../types/navigation";
+import { type NavigationProp } from "../types/navigation";
 import { isRTL } from "../utils/I18nUtils";
 
 interface LoginFormValues {
@@ -45,16 +39,16 @@ const Login = ({ navigation }: LoginProps) => {
   const rtl = isRTL();
   const loginSchema = object({
     email: string()
-      .email(i18n.t('validation.invalidEmail'))
-      .required(i18n.t('validation.thisFieldIsRequired')),
+      .email(i18n.t("validation.invalidEmail"))
+      .required(i18n.t("validation.thisFieldIsRequired")),
     password: string()
-      .min(6, i18n.t('validation.moreThan6Chars'))
-      .required(i18n.t('validation.thisFieldIsRequired')),
+      .min(6, i18n.t("validation.moreThan6Chars"))
+      .required(i18n.t("validation.thisFieldIsRequired")),
   });
 
   const handleLogin = async (
     values: LoginFormValues,
-    actions: FormikHelpers<LoginFormValues>
+    actions: FormikHelpers<LoginFormValues>,
   ): Promise<void> => {
     try {
       const response = await loginMutation.mutateAsync({
@@ -64,8 +58,7 @@ const Login = ({ navigation }: LoginProps) => {
       handleAuthSuccess(response);
       actions.resetForm();
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : i18n.t("auth.loginFailed");
+      const errorMessage = error instanceof Error ? error.message : i18n.t("auth.loginFailed");
       actions.setStatus({ error: errorMessage });
     }
   };
@@ -82,10 +75,7 @@ const Login = ({ navigation }: LoginProps) => {
       keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 items-center pt-12">
-        <Image
-          source={require("../assets/logo.png")}
-          className="w-48 h-48 mb-[-24px]"
-        />
+        <Image source={require("../assets/logo.png")} className="w-48 h-48 mb-[-24px]" />
         <Text
           className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
           style={authStyles.welcomeText}
@@ -149,7 +139,7 @@ const Login = ({ navigation }: LoginProps) => {
               </>
             )}
           </Formik>
-          <View className='flex-row justify-center gap-2 mt-8'>
+          <View className="flex-row justify-center gap-2 mt-8">
             <Text className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}>
               {i18n.t("auth.noAccount")}
             </Text>

@@ -6,9 +6,9 @@ import i18n from "../locales/i18n";
 import { scaleFont } from "../utils/Normalize";
 import { Button } from "../components/common/Button";
 import { isRTL } from "../utils/I18nUtils";
-import { NavigationProp } from "../types/navigation";
-import { RootState } from "../store/store";
-import { CartItem, updateQuantity } from "../store/cartSlice";
+import { type NavigationProp } from "../types/navigation";
+import { type RootState } from "../store/store";
+import { type CartItem, updateQuantity } from "../store/cartSlice";
 import Header from "../components/common/Header";
 
 interface CartProps {
@@ -57,7 +57,9 @@ const Cart = ({ navigation }: CartProps) => {
           className="bg-borderColor px-3 rounded-md"
           onPress={() => handleUpdateQuantity(item.id, item.quantity - 1)}
         >
-          <Text className="text-mainColor font-enB" style={styles.quantityBtn}>-</Text>
+          <Text className="text-mainColor font-enB" style={styles.quantityBtn}>
+            -
+          </Text>
         </TouchableOpacity>
         <Text className="text-mainColor font-enMd" style={styles.mediumText}>
           {item.quantity}
@@ -66,7 +68,9 @@ const Cart = ({ navigation }: CartProps) => {
           className="bg-borderColor px-3 rounded-md"
           onPress={() => handleUpdateQuantity(item.id, item.quantity + 1)}
         >
-          <Text className="text-mainColor font-enB" style={styles.quantityBtn}>+</Text>
+          <Text className="text-mainColor font-enB" style={styles.quantityBtn}>
+            +
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -90,16 +94,10 @@ const Cart = ({ navigation }: CartProps) => {
             {i18n.t("cart.whenAdd")}
           </Text>
           <View className="items-center">
-            <Image
-              source={require("../assets/images/cart.png")}
-              className="w-64 h-64 mb-6"
-            />
+            <Image source={require("../assets/images/cart.png")} className="w-64 h-64 mb-6" />
           </View>
           <View className="px-8 mt-6">
-            <Button
-              btnText={i18n.t("cart.startShoppingNow")}
-              onPress={goToProducts}
-            />
+            <Button btnText={i18n.t("cart.startShoppingNow")} onPress={goToProducts} />
           </View>
         </View>
       ) : (
@@ -112,7 +110,10 @@ const Cart = ({ navigation }: CartProps) => {
           />
           <View className="mt-4 p-4 pb-8 bg-bgContainer rounded-lg">
             <View className="flex-row justify-between items-center mb-6 border-b-2 border-borderColor pb-4">
-              <Text className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`} style={styles.mediumText}>
+              <Text
+                className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
+                style={styles.mediumText}
+              >
                 {i18n.t("cart.total")}
               </Text>
               <Text className="text-mainColor font-enB" style={styles.largeText}>

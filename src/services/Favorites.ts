@@ -1,5 +1,5 @@
 import { storage } from "../utils/storage";
-import { Product } from "./products";
+import { type Product } from "./products";
 
 const FAVORITES_KEY = "favorites";
 

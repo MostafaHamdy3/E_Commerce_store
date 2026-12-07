@@ -34,12 +34,8 @@ const ConfirmModal = ({
 }: ConfirmModalProps) => {
   const rtl = isRTL();
 
-  const {
-    slideAnim,
-    fadeAnim,
-    showAnimatedModalHandler,
-    hideAnimatedModalHandler,
-  } = useModalAnimation();
+  const { slideAnim, fadeAnim, showAnimatedModalHandler, hideAnimatedModalHandler } =
+    useModalAnimation();
 
   useEffect(() => {
     if (showModal) {
@@ -47,7 +43,7 @@ const ConfirmModal = ({
     } else {
       hideAnimatedModalHandler();
     }
-  }, [showModal]);
+  }, [showModal, showAnimatedModalHandler, hideAnimatedModalHandler]);
 
   const handleClose = () => {
     hideAnimatedModalHandler(closeModal);
@@ -75,10 +71,7 @@ const ConfirmModal = ({
         className="absolute inset-0 justify-center items-center pointer-events-box-none"
       >
         <Animated.View className="w-[94%] justify-center items-center bg-bgContainer rounded-3xl py-8 px-4 pointer-events-auto">
-          <Image
-            source={require("../../assets/images/warn.png")}
-            className="w-16 h-16"
-          />
+          <Image source={require("../../assets/images/warn.png")} className="w-16 h-16" />
           <Text
             className={`text-mainColor ${rtl ? "font-arB" : "font-enMd"} my-6`}
             style={styles.headerStyle}
@@ -86,11 +79,7 @@ const ConfirmModal = ({
             {mainModalText}
           </Text>
           <View className="w-[92%] gap-2 ">
-            <Button
-              btnText={i18n.t("common.yes")}
-              onPress={confirmPress}
-              isLoading={isLoading}
-            />
+            <Button btnText={i18n.t("common.yes")} onPress={confirmPress} isLoading={isLoading} />
             <Button
               btnText={i18n.t("common.no")}
               onPress={onCancelPress || closeModal}

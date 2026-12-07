@@ -8,14 +8,14 @@ import { isRTL } from "../../utils/I18nUtils";
 import { scaleFont } from "../../utils/Normalize";
 import { useTheme } from "../../theme/ThemeContext";
 import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { RootStackParamList } from "../../types/navigation";
+import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { type RootStackParamList } from "../../types/navigation";
 
 type FavoriteCardNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const FavoriteCard = () => {
   const navigation = useNavigation<FavoriteCardNavigationProp>();
-  const {getThemeColor} = useTheme();
+  const { getThemeColor } = useTheme();
 
   const rtl = isRTL();
 
@@ -31,11 +31,17 @@ const FavoriteCard = () => {
     >
       <View className="flex-row items-center gap-3">
         <FavoriteIcon color={getThemeColor("mainColor")} />
-        <Text className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`} style={styles.favText}>
+        <Text
+          className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
+          style={styles.favText}
+        >
           {i18n.t("settings.favorites")}
         </Text>
       </View>
-      <Arrow color={getThemeColor("mainColor")} style={{ transform: [{ rotate: rtl ? "180deg" : "0deg" }] }} />
+      <Arrow
+        color={getThemeColor("mainColor")}
+        style={{ transform: [{ rotate: rtl ? "180deg" : "0deg" }] }}
+      />
     </TouchableOpacity>
   );
 };

@@ -14,7 +14,7 @@ type HeaderProps = {
 
 const Header = ({ title, hideBack }: HeaderProps) => {
   const navigation = useNavigation();
-  const {getThemeColor} = useTheme();
+  const { getThemeColor } = useTheme();
 
   const rtl = isRTL();
 
@@ -28,7 +28,7 @@ const Header = ({ title, hideBack }: HeaderProps) => {
         <Pressable onPress={goBack}>
           <ArrowBack
             color={getThemeColor("mainColor")}
-            style={{ transform: [{ rotate: rtl ? '0deg' : '180deg' }] }}
+            style={{ transform: [{ rotate: rtl ? "0deg" : "180deg" }] }}
           />
         </Pressable>
       )}

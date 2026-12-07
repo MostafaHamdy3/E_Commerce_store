@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { Product } from "../services/products";
+import { type Product } from "../services/products";
 import { loadCart, saveCart } from "../services/Cart";
 
 export interface CartItem extends Product {
@@ -59,5 +59,6 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addToCart, removeFromCart, updateQuantity, clearCart, toggleCart } = cartSlice.actions;
+export const { addToCart, removeFromCart, updateQuantity, clearCart, toggleCart } =
+  cartSlice.actions;
 export const cartReducer = cartSlice.reducer;

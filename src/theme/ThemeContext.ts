@@ -1,18 +1,18 @@
-import {createContext, useContext} from 'react';
-import {Appearance} from 'react-native';
+import { createContext, useContext } from "react";
+import { Appearance } from "react-native";
 
 export type ThemesVariables =
-  | 'bgScreen'
-  | 'bgContainer'
-  | 'mainColor'
-  | 'primaryColor'
-  | 'secondaryColor'
-  | 'descColor'
-	| 'error'
-	| 'borderColor'
-	| 'placeholder';
+  | "bgScreen"
+  | "bgContainer"
+  | "mainColor"
+  | "primaryColor"
+  | "secondaryColor"
+  | "descColor"
+  | "error"
+  | "borderColor"
+  | "placeholder";
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = "light" | "dark";
 
 type ThemeContextProps = {
   theme: ThemeMode;
@@ -23,9 +23,9 @@ type ThemeContextProps = {
 };
 
 export const ThemeContext = createContext<ThemeContextProps>({
-  theme: Appearance.getColorScheme() === 'light' ? 'light' : 'dark',
+  theme: Appearance.getColorScheme() === "light" ? "light" : "dark",
   switchTheme: () => {},
-  getThemeColor: () => '',
+  getThemeColor: () => "",
   enableSystemTheme: () => {},
   followSystemTheme: true,
 });

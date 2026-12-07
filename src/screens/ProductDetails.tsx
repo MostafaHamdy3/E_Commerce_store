@@ -9,10 +9,10 @@ import {
   View,
   Dimensions,
 } from "react-native";
-import { useRoute, RouteProp, useNavigation } from "@react-navigation/native";
+import { useRoute, type RouteProp } from "@react-navigation/native";
 
 import { useTheme } from "../theme/ThemeContext";
-import { RootStackParamList } from "../types/navigation";
+import { type RootStackParamList } from "../types/navigation";
 import { scaleFont } from "../utils/Normalize";
 import NoInternetConnection from "../components/NoInternetConnection";
 import ReviewCard from "../components/ReviewCard";
@@ -20,7 +20,7 @@ import { calculateDiscountedPrice } from "../utils/productHelpers";
 import Header from "../components/common/Header";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleCart } from "../store/cartSlice";
-import { RootState } from "../store/store";
+import { type RootState } from "../store/store";
 import i18n from "../locales/i18n";
 import { isRTL } from "../utils/I18nUtils";
 
@@ -38,16 +38,15 @@ const ProductDetails = () => {
   const { getThemeColor } = useTheme();
   const rtl = isRTL();
 
-  const initialImage = product.images && product.images.length > 0 
-    ? product.images[0] 
-    : product.thumbnail;
-  
+  const initialImage =
+    product.images && product.images.length > 0 ? product.images[0] : product.thumbnail;
+
   const [selectedImage, setSelectedImage] = useState(initialImage);
   const [isImageLoading, setIsImageLoading] = useState(true);
 
   const discountedPrice = useMemo(
     () => calculateDiscountedPrice(product.price, product.discountPercentage),
-    [product.price, product.discountPercentage]
+    [product.price, product.discountPercentage],
   );
 
   const isInStock = product.stock > 0;
@@ -63,7 +62,7 @@ const ProductDetails = () => {
 
   const addToCart = () => {
     dispatch(toggleCart(product));
-  }
+  };
 
   const hasReviews = product.reviews && product.reviews.length > 0;
 
@@ -72,7 +71,10 @@ const ProductDetails = () => {
       <NoInternetConnection />
       <Header title="Product Details" />
       <ScrollView className="flex-1 bg-bgScreen">
-        <View className="bg-bgContainer items-center justify-center my-4 rounded-lg" style={styles.imageContainer}>
+        <View
+          className="bg-bgContainer items-center justify-center my-4 rounded-lg"
+          style={styles.imageContainer}
+        >
           <Image
             source={{ uri: selectedImage }}
             style={styles.mainImage}
@@ -101,15 +103,9 @@ const ProductDetails = () => {
                 onPress={() => handleImageSelect(image)}
                 className={`rounded-lg overflow-hidden ${
                   selectedImage === image ? "border-2" : "border"
-                } ${
-                  selectedImage === image ? "border-primaryColor" : "border-placeholder"
-                }`}
+                } ${selectedImage === image ? "border-primaryColor" : "border-placeholder"}`}
               >
-                <Image
-                  source={{ uri: image }}
-                  style={styles.thumbnail}
-                  resizeMode="cover"
-                />
+                <Image source={{ uri: image }} style={styles.thumbnail} resizeMode="cover" />
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -120,7 +116,10 @@ const ProductDetails = () => {
             <Text className="text-mainColor font-enB" style={styles.title}>
               {product.title}
             </Text>
-            <Text className={`text-descColor ${rtl ? 'font-arRg' : 'font-enRg'} mt-1`} style={styles.description}>
+            <Text
+              className={`text-descColor ${rtl ? "font-arRg" : "font-enRg"} mt-1`}
+              style={styles.description}
+            >
               {i18n.t("products.brand")}: {product.brand}
             </Text>
           </View>
@@ -132,16 +131,17 @@ const ProductDetails = () => {
               </Text>
             </View>
             <View className="flex-row items-center gap-2">
-              <View className={`w-3 h-3 rounded-full ${isInStock ? "bg-primaryColor" : "bg-error"}`} />
+              <View
+                className={`w-3 h-3 rounded-full ${isInStock ? "bg-primaryColor" : "bg-error"}`}
+              />
               <Text
-                className={`${rtl ? 'font-arMd' : 'font-enMd'} ${isInStock ? "text-primaryColor" : "text-error"}`}
+                className={`${rtl ? "font-arMd" : "font-enMd"} ${isInStock ? "text-primaryColor" : "text-error"}`}
                 style={styles.stock}
                 numberOfLines={1}
               >
                 {isInStock
                   ? `${i18n.t("products.inStock")} (${product.stock} ${i18n.t("products.available")})`
-                  : i18n.t("products.outOfStock")
-                }
+                  : i18n.t("products.outOfStock")}
               </Text>
             </View>
           </View>
@@ -157,7 +157,10 @@ const ProductDetails = () => {
                 </Text>
               </View>
               <View className="bg-error px-3 py-2 rounded-full">
-                <Text className={`text-white ${rtl ? 'font-arMd' : 'font-enB'}`} style={styles.discount}>
+                <Text
+                  className={`text-white ${rtl ? "font-arMd" : "font-enB"}`}
+                  style={styles.discount}
+                >
                   {i18n.t("products.discount")}: {product.discountPercentage}%
                 </Text>
               </View>
@@ -165,7 +168,10 @@ const ProductDetails = () => {
           </View>
 
           <View className="mt-6">
-            <Text className={`text-mainColor ${rtl ? 'font-arB' : 'font-enB'}`} style={styles.sectionTitle}>
+            <Text
+              className={`text-mainColor ${rtl ? "font-arB" : "font-enB"}`}
+              style={styles.sectionTitle}
+            >
               {i18n.t("products.description")}
             </Text>
             <Text className="text-descColor font-enR mt-2 leading-6" style={styles.description}>
@@ -175,7 +181,10 @@ const ProductDetails = () => {
 
           {hasReviews && product.reviews && (
             <View className="mt-6">
-              <Text className={`text-mainColor ${rtl ? 'font-arB' : 'font-enB'} mb-4`} style={styles.sectionTitle}>
+              <Text
+                className={`text-mainColor ${rtl ? "font-arB" : "font-enB"} mb-4`}
+                style={styles.sectionTitle}
+              >
                 {i18n.t("products.customerReviews")}
               </Text>
               {product.reviews.map((review, index) => (
@@ -186,12 +195,12 @@ const ProductDetails = () => {
 
           {isInStock && (
             <TouchableOpacity
-              className={`mt-6 py-4 rounded-xl items-center justify-center ${(isInCart ? "bg-error" : "bg-primaryColor")}`}
+              className={`mt-6 py-4 rounded-xl items-center justify-center ${isInCart ? "bg-error" : "bg-primaryColor"}`}
               onPress={addToCart}
               activeOpacity={0.8}
             >
               <Text
-                className={`text-white ${rtl ? 'font-arB' : 'font-enB'}`}
+                className={`text-white ${rtl ? "font-arB" : "font-enB"}`}
                 style={styles.mediumText}
                 numberOfLines={1}
               >

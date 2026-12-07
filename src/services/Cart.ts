@@ -1,4 +1,4 @@
-import { CartItem } from "../store/cartSlice";
+import { type CartItem } from "../store/cartSlice";
 import { storage } from "../utils/storage";
 
 const CART_KEY = "cart";

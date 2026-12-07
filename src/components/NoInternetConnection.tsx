@@ -12,7 +12,9 @@ const NoInternetConnection = () => {
   return (
     <>
       {!isConnected && (
-        <View className={`bg-borderColor ${I18nManager.isRTL ? "flex-row-reverse" : "flex-row"} items-center justify-center gap-2 p-2`}>
+        <View
+          className={`bg-borderColor ${I18nManager.isRTL ? "flex-row-reverse" : "flex-row"} items-center justify-center gap-2 p-2`}
+        >
           <NoWifi width={24} height={24} />
           <Text>Offline Mode: Data may be outdated.</Text>
         </View>

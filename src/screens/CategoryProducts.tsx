@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
-import { useRoute, RouteProp } from "@react-navigation/native";
+import { useRoute, type RouteProp } from "@react-navigation/native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { useTheme } from "../theme/ThemeContext";
@@ -9,8 +9,8 @@ import NoInternetConnection from "../components/NoInternetConnection";
 import LoadingScreen from "../components/LoadingScreen";
 import EmptyState from "../components/EmptyState";
 import ProductCard from "../components/ProductCard";
-import { RootStackParamList } from "../types/navigation";
-import { getCategoryProducts, ProductsResponse, Product } from "../services/products";
+import { type RootStackParamList } from "../types/navigation";
+import { getCategoryProducts, type ProductsResponse, type Product } from "../services/products";
 import { filterActiveProducts } from "../utils/productHelpers";
 import Header from "../components/common/Header";
 
@@ -42,14 +42,11 @@ const CategoryProducts = () => {
     checkInternetConnection();
   }, []);
 
-  const allProducts = useMemo(
-    () => {
-      if (!productsData?.pages) return [];
-      const products = productsData.pages.flatMap((page) => page.products);
-      return filterActiveProducts(products);
-    },
-    [productsData?.pages]
-  );
+  const allProducts = useMemo(() => {
+    if (!productsData?.pages) return [];
+    const products = productsData.pages.flatMap((page) => page.products);
+    return filterActiveProducts(products);
+  }, [productsData]);
 
   const handleEndReached = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -59,17 +56,19 @@ const CategoryProducts = () => {
 
   const renderItem = useCallback(
     ({ item }: { item: Product }) => <ProductCard product={item} fromCategory />,
-    []
+    [],
   );
 
   const keyExtractor = useCallback((item: Product) => item.id.toString(), []);
 
   const renderFooter = useCallback(() => {
     if (!isFetchingNextPage) return null;
-    return (
-      <LoadingScreen />
-    );
+    return <LoadingScreen />;
   }, [isFetchingNextPage]);
+
+  const handleRefresh = () => {
+    refetch();
+  };
 
   if (isLoading) {
     return <LoadingScreen />;
@@ -96,7 +95,7 @@ const CategoryProducts = () => {
           refreshControl={
             <RefreshControl
               refreshing={isLoading && !!productsData}
-              onRefresh={refetch}
+              onRefresh={handleRefresh}
               colors={[getThemeColor("primaryColor")]}
               tintColor={getThemeColor("primaryColor")}
             />

@@ -42,3 +42,6 @@ yarn-error.*
 /android
 
 CLAUDE.md
+
+# test coverage
+coverage/

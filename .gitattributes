@@ -1,0 +1,10 @@
+# Keep LF everywhere so Prettier's endOfLine: "lf" passes on Windows and in CI.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.apk binary
