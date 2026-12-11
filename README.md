@@ -2,7 +2,7 @@
 
 ## Overview
 
-A full-featured React Native e-commerce application built with Expo. The app provides a complete shopping experience with authentication, product browsing, cart management, favorites, and multi-language support. It uses DummyJSON as the backend API for product data and Firebase for authentication.
+A React Native e-commerce application built with Expo (SDK 58, New Architecture). The app provides a complete shopping experience with authentication, product browsing, cart management, favorites, and multi-language support. It uses DummyJSON as the backend API for product data and Firebase for authentication.
 
 ### Key Features
 
@@ -14,7 +14,8 @@ A full-featured React Native e-commerce application built with Expo. The app pro
 - **Categories**: Dynamic category navigation with category-specific product listings
 - **Multi-language Support**: Full localization support for English and Arabic (RTL)
 - **Offline Support**: Persists React Query cache using MMKV for offline visibility on relaunch
-- **Theme**: Light/dark theme with manual toggle option
+- **Theme**: Light/dark theme driven by CSS variables (NativeWind `colorScheme`), with a manual toggle or follow-system option — switching re-renders only the components that use theme colors
+- **Image Caching**: Product images load through `expo-image` with memory + disk caching and a smooth fade-in
 - **User Profile**: View and manage user settings, language preferences, and theme
 
 ## Demo User
@@ -64,8 +65,8 @@ https://github.com/user-attachments/assets/0c0bc89d-31a3-4056-b065-b81d0b58a5c0 
 
 ### Prerequisites
 
-- Node.js (v18+)
-- Yarn or npm as package manager
+- Node.js (v24 recommended — the version used in CI)
+- npm as package manager
 
 ### Installation
 
@@ -99,50 +100,67 @@ npm run android
 npm run ios
 ```
 
+### Quality Checks
+
+| Command                | Description                                        |
+| ---------------------- | -------------------------------------------------- |
+| `npm run typecheck`    | TypeScript type check (`tsc --noEmit`)             |
+| `npm run lint`         | ESLint (fails on any warning)                      |
+| `npm run format:check` | Prettier format check (`npm run format` to fix)    |
+| `npm test`             | Jest + React Native Testing Library                |
+| `npm run test:ci`      | Tests with coverage                                |
+| `npm run check`        | All of the above — the same steps run in GitHub CI |
+
 ## 📁 Project Structure
+
+The project uses a **feature-based** structure: an `app/` shell, one folder per feature, and cross-feature code in `shared/`.
 
 ```
 src/
-├── assets/                     # Static assets (fonts, images, icons, svgs)
-├── components/                 # Reusable UI components
-├── constants/                  # App constants
-├── hooks/                      # Custom React hooks
-├── locales/                    # i18n translations (English, Arabic)
-├── navigation/                 # Navigation configuration
-├── provider/                   # Context providers (Query, Theme)
-├── screens/                    # Screen components
-├── services/                   # API services and configurations
-├── store/                      # Redux store (auth, cart, favorites, network)
-├── theme/                      # Theme configuration
-├── types/                      # TypeScript type definitions
-└── utils/                      # Utility functions
+├── assets/                     # Fonts, images, SVGs, bootsplash, screenshots
+├── app/                        # App shell
+│   ├── navigation/             # AppNavigator (root stack + bottom tabs), route types
+│   ├── providers/              # React Query provider & cache persistence
+│   └── store.ts                # Redux store
+├── features/                   # One folder per feature (screens, components, hooks, services, store, utils)
+│   ├── auth/                   # Login, Signup, biometric LockModal
+│   ├── products/               # Products list, product details, reviews
+│   ├── categories/             # Categories & category products
+│   ├── cart/                   # Cart screen & persistence
+│   ├── favorites/              # Favorites screen & persistence
+│   ├── profile/                # Profile & settings (language, theme)
+│   └── network/                # Connectivity tracking & offline screen
+└── shared/                     # Feature-agnostic code
+    ├── components/             # Common UI (Button, Header, CachedImage, ThemedIcon, modals...)
+    ├── hooks/                  # Shared hooks
+    ├── i18n/                   # i18next setup + English/Arabic translations
+    ├── services/               # Shared Axios instance
+    ├── theme/                  # Theme variables & provider
+    ├── utils/                  # MMKV storage, constants, helpers
+    └── test-utils/             # Shared test builders
 ```
 
-## Future Improvements
-
-- **Payment Integration**
-  - Implement checkout flow with payment gateway integration
-  - Add order history and tracking
-
-- **Enhanced Authentication**
-  - Add email verification and password reset functionality
+Imports use path aliases: `@/` → `src/` and `@root/` → project root (e.g. `import { storage } from "@/shared/utils/storage"`).
 
 ## Tech Stack 🛠️
 
 <div align="center">
 
-| Category             | Technologies                                                                                                                                                                                                                                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Frontend**         | ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) |
-| **Backend**          | ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black) ![DummyJSON](https://img.shields.io/badge/DummyJSON-FF6B6B?style=for-the-badge&logo=json&logoColor=white)                                                                                                               |
-| **Navigation**       | ![React Navigation](https://img.shields.io/badge/React_Navigation-6F52FF?style=for-the-badge)                                                                                                                                                                                                                                       |
-| **Data Fetching**    | ![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)                                                                                                             |
-| **Storage**          | ![MMKV](https://img.shields.io/badge/MMKV-4CAF50?style=for-the-badge)                                                                                                                                                                                                                                                               |
-| **State Management** | ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)                                                                                                                                                                                                                  |
-| **Validation**       | ![Formik](https://img.shields.io/badge/Formik-2563EB?style=for-the-badge) ![Yup](https://img.shields.io/badge/Yup-FFA500?style=for-the-badge)                                                                                                                                                                                       |
-| **Styling**          | ![NativeWind](https://img.shields.io/badge/NativeWind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)                                                                                                                                                                                                                  |
-| **Localization**     | ![i18next](https://img.shields.io/badge/i18next-26A69A?style=for-the-badge&logo=i18next&logoColor=white)                                                                                                                                                                                                                            |
-| **Security**         | ![Biometrics](https://img.shields.io/badge/Biometrics-00C853?style=for-the-badge)                                                                                                                                                                                                                                                   |
+| Category             | Technologies                                                                                                                                                                                                                                                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Frontend**         | ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)            |
+| **Backend**          | ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black) ![DummyJSON](https://img.shields.io/badge/DummyJSON-FF6B6B?style=for-the-badge&logo=json&logoColor=white)                                                                                                                          |
+| **Navigation**       | ![React Navigation](https://img.shields.io/badge/React_Navigation-6F52FF?style=for-the-badge)                                                                                                                                                                                                                                                  |
+| **Data Fetching**    | ![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)                                                                                                                        |
+| **Storage**          | ![MMKV](https://img.shields.io/badge/MMKV-4CAF50?style=for-the-badge)                                                                                                                                                                                                                                                                          |
+| **Images**           | ![Expo Image](https://img.shields.io/badge/Expo_Image-000020?style=for-the-badge&logo=expo&logoColor=white)                                                                                                                                                                                                                                    |
+| **State Management** | ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)                                                                                                                                                                                                                             |
+| **Validation**       | ![Formik](https://img.shields.io/badge/Formik-2563EB?style=for-the-badge) ![Yup](https://img.shields.io/badge/Yup-FFA500?style=for-the-badge)                                                                                                                                                                                                  |
+| **Styling**          | ![NativeWind](https://img.shields.io/badge/NativeWind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)                                                                                                                                                                                                                             |
+| **Localization**     | ![i18next](https://img.shields.io/badge/i18next-26A69A?style=for-the-badge&logo=i18next&logoColor=white)                                                                                                                                                                                                                                       |
+| **Security**         | ![Biometrics](https://img.shields.io/badge/Biometrics-00C853?style=for-the-badge)                                                                                                                                                                                                                                                              |
+| **Testing**          | ![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white) ![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?style=for-the-badge&logo=testing-library&logoColor=white)                                                                                                               |
+| **Code Quality**     | ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white) |
 
 </div>
 
@@ -150,7 +168,7 @@ src/
 
 <div align="center">
 
-**Mostafa Hamdy**  
+**Mostafa Hamdy**
 React Native | EXPO Developer - Software Engineering
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mostafa7amdy.netlify.app/)
