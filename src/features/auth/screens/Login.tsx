@@ -5,17 +5,17 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { Formik, type FormikHelpers } from "formik";
 import { object, string } from "yup";
 
-import InputIcon from "../../../shared/components/common/InputIcon";
-import { useTheme } from "../../../shared/theme/ThemeContext";
-import { Button } from "../../../shared/components/common/Button";
-import { useLoginMutation } from "../hooks/useLoginMutation";
-import { useAuthSuccess } from "../hooks/useAuthSuccess";
-import { authStyles } from "../utils/authStyles";
-import Email from "../../../assets/svgs/email.svg";
-import Password from "../../../assets/svgs/lock.svg";
-import i18n from "../../../shared/i18n/i18n";
-import { type NavigationProp } from "../../../app/navigation/types";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
+import InputIcon from "@/shared/components/common/InputIcon";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { Button } from "@/shared/components/common/Button";
+import { useLoginMutation } from "@/features/auth/hooks/useLoginMutation";
+import { useAuthSuccess } from "@/features/auth/hooks/useAuthSuccess";
+import { authStyles } from "@/features/auth/utils/authStyles";
+import Email from "@/assets/svgs/email.svg";
+import Password from "@/assets/svgs/lock.svg";
+import i18n from "@/shared/i18n/i18n";
+import { type NavigationProp } from "@/app/navigation/types";
+import { isRTL } from "@/shared/i18n/I18nUtils";
 
 interface LoginFormValues {
   email: string;
@@ -75,7 +75,7 @@ const Login = ({ navigation }: LoginProps) => {
       keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 items-center pt-12">
-        <Image source={require("../../../assets/logo.png")} className="w-48 h-48 mb-[-24px]" />
+        <Image source={require("@/assets/logo.png")} className="w-48 h-48 mb-[-24px]" />
         <Text
           className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
           style={authStyles.welcomeText}

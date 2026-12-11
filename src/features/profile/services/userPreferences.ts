@@ -1,6 +1,6 @@
 import { doc, getDoc, updateDoc } from "firebase/firestore";
-import { db } from "../../../../FirebaseConfig";
-import { storage } from "../../../shared/utils/storage";
+import { db } from "@root/FirebaseConfig";
+import { storage } from "@/shared/utils/storage";
 
 export interface UserPreferences {
   language: string;

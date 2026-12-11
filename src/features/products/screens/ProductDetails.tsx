@@ -11,18 +11,18 @@ import {
 } from "react-native";
 import { useRoute, type RouteProp } from "@react-navigation/native";
 
-import { useTheme } from "../../../shared/theme/ThemeContext";
-import { type RootStackParamList } from "../../../app/navigation/types";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import NoInternetConnection from "../../network/components/NoInternetConnection";
-import ReviewCard from "../components/ReviewCard";
-import { calculateDiscountedPrice } from "../utils/productHelpers";
-import Header from "../../../shared/components/common/Header";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { type RootStackParamList } from "@/app/navigation/types";
+import { scaleFont } from "@/shared/utils/Normalize";
+import NoInternetConnection from "@/features/network/components/NoInternetConnection";
+import ReviewCard from "@/features/products/components/ReviewCard";
+import { calculateDiscountedPrice } from "@/features/products/utils/productHelpers";
+import Header from "@/shared/components/common/Header";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleCart } from "../../cart/store/cartSlice";
-import { type RootState } from "../../../app/store";
-import i18n from "../../../shared/i18n/i18n";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
+import { toggleCart } from "@/features/cart/store/cartSlice";
+import { type RootState } from "@/app/store";
+import i18n from "@/shared/i18n/i18n";
+import { isRTL } from "@/shared/i18n/I18nUtils";
 
 type ProductDetailsRouteProp = RouteProp<RootStackParamList, "ProductDetails">;
 

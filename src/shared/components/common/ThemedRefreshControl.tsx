@@ -1,6 +1,6 @@
 import { RefreshControl, type RefreshControlProps } from "react-native";
 
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "@/shared/theme/ThemeContext";
 
 const ThemedRefreshControl = (props: RefreshControlProps) => {
   const { getThemeColor } = useTheme();

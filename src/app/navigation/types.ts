@@ -1,5 +1,5 @@
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { type Product } from "../../features/products/services/products";
+import { type Product } from "@/features/products/services/products";
 
 export type RootStackParamList = {
   Login: undefined;

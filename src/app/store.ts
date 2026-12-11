@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import { AuthReducer } from "../features/auth/store/authSlice";
-import { networkReducer } from "../features/network/store/networkSlice";
-import { favoritesReducer } from "../features/favorites/store/favoritesSlice";
-import { cartReducer } from "../features/cart/store/cartSlice";
+import { AuthReducer } from "@/features/auth/store/authSlice";
+import { networkReducer } from "@/features/network/store/networkSlice";
+import { favoritesReducer } from "@/features/favorites/store/favoritesSlice";
+import { cartReducer } from "@/features/cart/store/cartSlice";
 
 export const store = configureStore({
   reducer: {

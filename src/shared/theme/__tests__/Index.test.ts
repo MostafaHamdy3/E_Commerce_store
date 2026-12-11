@@ -1,4 +1,4 @@
-import { themesVariables } from "../Index";
+import { themesVariables } from "@/shared/theme/Index";
 
 // Typed locally: the app's tsconfig doesn't include Node types. Jest runs from the project root.
 const { readFileSync } = jest.requireActual<{

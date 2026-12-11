@@ -1,7 +1,7 @@
-import { makeProduct } from "../../../../shared/test-utils/fixtures";
+import { makeProduct } from "@/shared/test-utils/fixtures";
 
 // Imported after jest.mock so the slice's initial state uses the mocked loadCart.
-import { saveCart } from "../../services/Cart";
+import { saveCart } from "@/features/cart/services/Cart";
 import {
   addToCart,
   cartReducer,
@@ -9,12 +9,12 @@ import {
   removeFromCart,
   toggleCart,
   updateQuantity,
-} from "../cartSlice";
+} from "@/features/cart/store/cartSlice";
 
 // The reducer passes an Immer draft to saveCart, which is revoked once the reducer returns,
 // so the mock snapshots what was persisted at call time.
 const mockPersisted: unknown[] = [];
-jest.mock("../../services/Cart", () => ({
+jest.mock("@/features/cart/services/Cart", () => ({
   loadCart: jest.fn(() => []),
   saveCart: jest.fn((items: unknown) => mockPersisted.push(JSON.parse(JSON.stringify(items)))),
 }));

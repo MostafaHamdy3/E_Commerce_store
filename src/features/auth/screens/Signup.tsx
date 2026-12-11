@@ -6,18 +6,18 @@ import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Formik, type FormikHelpers } from "formik";
 import { object, string } from "yup";
 
-import InputIcon from "../../../shared/components/common/InputIcon";
-import { useTheme } from "../../../shared/theme/ThemeContext";
-import { Button } from "../../../shared/components/common/Button";
-import { useSignupMutation } from "../hooks/useSignupMutation";
-import { useAuthSuccess } from "../hooks/useAuthSuccess";
-import { authStyles } from "../utils/authStyles";
-import Email from "../../../assets/svgs/email.svg";
-import Password from "../../../assets/svgs/lock.svg";
-import User from "../../../assets/svgs/user.svg";
-import i18n from "../../../shared/i18n/i18n";
-import { type RootStackParamList } from "../../../app/navigation/types";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
+import InputIcon from "@/shared/components/common/InputIcon";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { Button } from "@/shared/components/common/Button";
+import { useSignupMutation } from "@/features/auth/hooks/useSignupMutation";
+import { useAuthSuccess } from "@/features/auth/hooks/useAuthSuccess";
+import { authStyles } from "@/features/auth/utils/authStyles";
+import Email from "@/assets/svgs/email.svg";
+import Password from "@/assets/svgs/lock.svg";
+import User from "@/assets/svgs/user.svg";
+import i18n from "@/shared/i18n/i18n";
+import { type RootStackParamList } from "@/app/navigation/types";
+import { isRTL } from "@/shared/i18n/I18nUtils";
 
 interface SignupFormValues {
   fullName: string;
@@ -95,7 +95,7 @@ export const Signup = ({ navigation }: SignupProps) => {
       keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 bg-bgScreen items-center pt-8">
-        <Image source={require("../../../assets/logo.png")} className="w-48 h-48 mb-[-24px]" />
+        <Image source={require("@/assets/logo.png")} className="w-48 h-48 mb-[-24px]" />
         <Text
           className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
           style={authStyles.welcomeText}

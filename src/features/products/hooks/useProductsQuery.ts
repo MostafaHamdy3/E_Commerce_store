@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { getProducts, type ProductsResponse } from "../services/products";
+import { getProducts, type ProductsResponse } from "@/features/products/services/products";
 
 export const useProductsQuery = () =>
   useInfiniteQuery<ProductsResponse>({

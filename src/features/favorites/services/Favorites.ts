@@ -1,5 +1,5 @@
-import { storage } from "../../../shared/utils/storage";
-import { type Product } from "../../products/services/products";
+import { storage } from "@/shared/utils/storage";
+import { type Product } from "@/features/products/services/products";
 
 const FAVORITES_KEY = "favorites";
 

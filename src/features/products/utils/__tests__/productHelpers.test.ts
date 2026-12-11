@@ -1,9 +1,9 @@
-import { makeProduct } from "../../../../shared/test-utils/fixtures";
+import { makeProduct } from "@/shared/test-utils/fixtures";
 import {
   calculateDiscountedPrice,
   filterActiveProducts,
   groupProductsByCategory,
-} from "../productHelpers";
+} from "@/features/products/utils/productHelpers";
 
 describe("productHelpers", () => {
   it("applies the discount percentage to the price", () => {

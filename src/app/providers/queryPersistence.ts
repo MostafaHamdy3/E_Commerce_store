@@ -1,6 +1,6 @@
 import { type DehydratedState, dehydrate } from "@tanstack/react-query";
 
-import { storage } from "../../shared/utils/storage";
+import { storage } from "@/shared/utils/storage";
 import { queryClient } from "./QueryProvider";
 
 const QUERY_CACHE_KEY = "queryCache";

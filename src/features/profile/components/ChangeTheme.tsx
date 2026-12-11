@@ -1,11 +1,11 @@
 import React from "react";
 import { useSelector } from "react-redux";
 
-import DarkMode from "../../../assets/svgs/sun-moon.svg";
-import i18n from "../../../shared/i18n/i18n";
-import { useTheme } from "../../../shared/theme/ThemeContext";
-import { selectUser } from "../../auth/store/authSlice";
-import { updateThemePreference } from "../services/userPreferences";
+import DarkMode from "@/assets/svgs/sun-moon.svg";
+import i18n from "@/shared/i18n/i18n";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { selectUser } from "@/features/auth/store/authSlice";
+import { updateThemePreference } from "@/features/profile/services/userPreferences";
 import SettingCard from "./SettingCard";
 
 const ChangeTheme = () => {

@@ -1,5 +1,5 @@
-import ar from "../ar.json";
-import en from "../en.json";
+import ar from "@/shared/i18n/ar.json";
+import en from "@/shared/i18n/en.json";
 
 type Tree = { [key: string]: string | Tree };
 

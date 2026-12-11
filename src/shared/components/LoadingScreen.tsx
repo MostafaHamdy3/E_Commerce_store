@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { ActivityIndicator, View } from "react-native";
-import { useTheme } from "../theme/ThemeContext";
+import { useTheme } from "@/shared/theme/ThemeContext";
 
 const LoadingScreen = () => {
   const { getThemeColor } = useTheme();

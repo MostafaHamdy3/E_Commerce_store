@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getCategories, type Category } from "../../products/services/products";
+import { getCategories, type Category } from "@/features/products/services/products";
 
 export const useCategoriesQuery = () =>
   useQuery<Category[]>({

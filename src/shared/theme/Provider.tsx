@@ -3,7 +3,7 @@ import { colorScheme, useColorScheme } from "nativewind";
 
 import { ThemeContext, type ThemeMode, type ThemesVariables } from "./ThemeContext";
 import { themesVariables } from "./Index";
-import { storage } from "../utils/storage";
+import { storage } from "@/shared/utils/storage";
 
 type ThemeProps = { children: ReactNode };
 

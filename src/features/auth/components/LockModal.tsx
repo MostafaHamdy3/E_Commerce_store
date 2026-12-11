@@ -3,8 +3,8 @@ import { Modal, Text, View } from "react-native";
 
 import * as LocalAuthentication from "expo-local-authentication";
 
-import { Button } from "../../../shared/components/common/Button";
-import i18n from "../../../shared/i18n/i18n";
+import { Button } from "@/shared/components/common/Button";
+import i18n from "@/shared/i18n/i18n";
 
 type LockModalProps = {
   isVisible: boolean;

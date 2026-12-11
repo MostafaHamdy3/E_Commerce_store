@@ -4,18 +4,18 @@ import { StyleSheet, Text, View, TouchableOpacity, ScrollView } from "react-nati
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "firebase/auth";
 
-import { selectAuth, logout } from "../../auth/store/authSlice";
-import { clearAuth } from "../../../shared/utils/storage";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import ChangeLanguage from "../components/ChangeLanguage";
-import ChangeTheme from "../components/ChangeTheme";
-import ConfirmModal from "../../../shared/components/modals/ConfirmModal";
-import { auth } from "../../../../FirebaseConfig";
-import UserIcon from "../../../assets/svgs/user.svg";
-import FavoriteCard from "../components/FavoriteCard";
-import Header from "../../../shared/components/common/Header";
-import i18n from "../../../shared/i18n/i18n";
+import { selectAuth, logout } from "@/features/auth/store/authSlice";
+import { clearAuth } from "@/shared/utils/storage";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { scaleFont } from "@/shared/utils/Normalize";
+import ChangeLanguage from "@/features/profile/components/ChangeLanguage";
+import ChangeTheme from "@/features/profile/components/ChangeTheme";
+import ConfirmModal from "@/shared/components/modals/ConfirmModal";
+import { auth } from "@root/FirebaseConfig";
+import UserIcon from "@/assets/svgs/user.svg";
+import FavoriteCard from "@/features/profile/components/FavoriteCard";
+import Header from "@/shared/components/common/Header";
+import i18n from "@/shared/i18n/i18n";
 
 const Profile = () => {
   const dispatch = useDispatch();

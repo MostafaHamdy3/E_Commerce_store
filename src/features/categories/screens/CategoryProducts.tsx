@@ -3,20 +3,20 @@ import { FlatList, StyleSheet, View } from "react-native";
 import { useRoute, type RouteProp } from "@react-navigation/native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import ThemedRefreshControl from "../../../shared/components/common/ThemedRefreshControl";
-import { checkInternetConnection } from "../../network/services/connection";
-import NoInternetConnection from "../../network/components/NoInternetConnection";
-import LoadingScreen from "../../../shared/components/LoadingScreen";
-import EmptyState from "../../../shared/components/EmptyState";
-import ProductCard from "../../products/components/ProductCard";
-import { type RootStackParamList } from "../../../app/navigation/types";
+import ThemedRefreshControl from "@/shared/components/common/ThemedRefreshControl";
+import { checkInternetConnection } from "@/features/network/services/connection";
+import NoInternetConnection from "@/features/network/components/NoInternetConnection";
+import LoadingScreen from "@/shared/components/LoadingScreen";
+import EmptyState from "@/shared/components/EmptyState";
+import ProductCard from "@/features/products/components/ProductCard";
+import { type RootStackParamList } from "@/app/navigation/types";
 import {
   getCategoryProducts,
   type ProductsResponse,
   type Product,
-} from "../../products/services/products";
-import { filterActiveProducts } from "../../products/utils/productHelpers";
-import Header from "../../../shared/components/common/Header";
+} from "@/features/products/services/products";
+import { filterActiveProducts } from "@/features/products/utils/productHelpers";
+import Header from "@/shared/components/common/Header";
 
 type CategoryProductsRouteProp = RouteProp<RootStackParamList, "CategoryProducts">;
 

@@ -1,22 +1,22 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
-import { useProductsQuery } from "../hooks/useProductsQuery";
-import ProductCard from "../components/ProductCard";
-import LoadingScreen from "../../../shared/components/LoadingScreen";
-import { checkInternetConnection } from "../../network/services/connection";
-import NoInternetConnection from "../../network/components/NoInternetConnection";
-import { saveQueryCache } from "../../../app/providers/queryPersistence";
-import ThemedRefreshControl from "../../../shared/components/common/ThemedRefreshControl";
-import { type Product } from "../services/products";
+import { useProductsQuery } from "@/features/products/hooks/useProductsQuery";
+import ProductCard from "@/features/products/components/ProductCard";
+import LoadingScreen from "@/shared/components/LoadingScreen";
+import { checkInternetConnection } from "@/features/network/services/connection";
+import NoInternetConnection from "@/features/network/components/NoInternetConnection";
+import { saveQueryCache } from "@/app/providers/queryPersistence";
+import ThemedRefreshControl from "@/shared/components/common/ThemedRefreshControl";
+import { type Product } from "@/features/products/services/products";
 import {
   type CategoryGroup,
   filterActiveProducts,
   groupProductsByCategory,
-} from "../utils/productHelpers";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import Header from "../../../shared/components/common/Header";
-import i18n from "../../../shared/i18n/i18n";
+} from "@/features/products/utils/productHelpers";
+import { scaleFont } from "@/shared/utils/Normalize";
+import Header from "@/shared/components/common/Header";
+import i18n from "@/shared/i18n/i18n";
 
 const MAX_PRODUCTS_PER_CATEGORY = 7;
 

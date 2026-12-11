@@ -1,8 +1,8 @@
 import React, { type JSX } from "react";
 import { TouchableOpacity, Text, StyleSheet, ActivityIndicator } from "react-native";
 
-import { scaleFont } from "../../utils/Normalize";
-import { isRTL } from "../../i18n/I18nUtils";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { isRTL } from "@/shared/i18n/I18nUtils";
 
 interface ButtonProps {
   btnText: string;

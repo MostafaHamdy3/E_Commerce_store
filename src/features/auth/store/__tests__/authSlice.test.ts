@@ -1,8 +1,14 @@
-import { AuthReducer, loginSuccess, logout, selectIsAuthenticated, selectUser } from "../authSlice";
-import type { RootState } from "../../../../app/store";
+import {
+  AuthReducer,
+  loginSuccess,
+  logout,
+  selectIsAuthenticated,
+  selectUser,
+} from "@/features/auth/store/authSlice";
+import type { RootState } from "@/app/store";
 
-jest.mock("../../../cart/services/Cart", () => ({ loadCart: () => [], saveCart: jest.fn() }));
-jest.mock("../../../favorites/services/Favorites", () => ({
+jest.mock("@/features/cart/services/Cart", () => ({ loadCart: () => [], saveCart: jest.fn() }));
+jest.mock("@/features/favorites/services/Favorites", () => ({
   loadFavorites: () => [],
   saveFavorites: jest.fn(),
 }));

@@ -1,7 +1,7 @@
 import axios, { type AxiosInstance } from "axios";
 
-import { BASE_URL } from "../utils/constants";
-import { getAccessToken } from "../utils/storage";
+import { BASE_URL } from "@/shared/utils/constants";
+import { getAccessToken } from "@/shared/utils/storage";
 
 const Axios: AxiosInstance = axios.create({
   baseURL: BASE_URL,

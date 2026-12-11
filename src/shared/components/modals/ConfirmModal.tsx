@@ -9,11 +9,11 @@ import {
   Animated,
 } from "react-native";
 
-import i18n from "../../i18n/i18n";
-import { Button } from "../common/Button";
-import { scaleFont } from "../../utils/Normalize";
-import { isRTL } from "../../i18n/I18nUtils";
-import { useModalAnimation } from "../../hooks/useModalAnimation";
+import i18n from "@/shared/i18n/i18n";
+import { Button } from "@/shared/components/common/Button";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { useModalAnimation } from "@/shared/hooks/useModalAnimation";
 
 type ConfirmModalProps = {
   showModal: boolean;
@@ -71,7 +71,7 @@ const ConfirmModal = ({
         className="absolute inset-0 justify-center items-center pointer-events-box-none"
       >
         <Animated.View className="w-[94%] justify-center items-center bg-bgContainer rounded-3xl py-8 px-4 pointer-events-auto">
-          <Image source={require("../../../assets/images/warn.png")} className="w-16 h-16" />
+          <Image source={require("@/assets/images/warn.png")} className="w-16 h-16" />
           <Text
             className={`text-mainColor ${rtl ? "font-arB" : "font-enMd"} my-6`}
             style={styles.headerStyle}

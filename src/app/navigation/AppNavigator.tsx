@@ -11,34 +11,34 @@ import {
 import BootSplash from "react-native-bootsplash";
 import { type DehydratedState } from "@tanstack/react-query";
 
-import ThemedIcon from "../../shared/components/common/ThemedIcon";
-import Login from "../../features/auth/screens/Login";
-import Products from "../../features/products/screens/Products";
-import Categories from "../../features/categories/screens/Categories";
-import Profile from "../../features/profile/screens/Profile";
-import Cart from "../../features/cart/screens/Cart";
-import CategoryProducts from "../../features/categories/screens/CategoryProducts";
-import ProductDetails from "../../features/products/screens/ProductDetails";
+import ThemedIcon from "@/shared/components/common/ThemedIcon";
+import Login from "@/features/auth/screens/Login";
+import Products from "@/features/products/screens/Products";
+import Categories from "@/features/categories/screens/Categories";
+import Profile from "@/features/profile/screens/Profile";
+import Cart from "@/features/cart/screens/Cart";
+import CategoryProducts from "@/features/categories/screens/CategoryProducts";
+import ProductDetails from "@/features/products/screens/ProductDetails";
 import { type RootStackParamList } from "./types";
-import { getAccessToken } from "../../shared/utils/storage";
-import { restoreSession } from "../../features/auth/services/auth";
-import { loginSuccess, selectAuth } from "../../features/auth/store/authSlice";
+import { getAccessToken } from "@/shared/utils/storage";
+import { restoreSession } from "@/features/auth/services/auth";
+import { loginSuccess, selectAuth } from "@/features/auth/store/authSlice";
 import {
   checkInternetConnection,
   initNetworkListener,
-} from "../../features/network/services/connection";
-import LockModal from "../../features/auth/components/LockModal";
-import { loadQueryCache, saveQueryCache } from "../providers/queryPersistence";
-import { QueryProvider } from "../providers/QueryProvider";
-import { isRTL } from "../../shared/i18n/I18nUtils";
-import i18n from "../../shared/i18n/i18n";
-import HomeIcon from "../../assets/svgs/home.svg";
-import CategoriesIcon from "../../assets/svgs/products.svg";
-import ProfileIcon from "../../assets/svgs/user.svg";
-import CartIcon from "../../assets/svgs/cart.svg";
-import { scaleFont } from "../../shared/utils/Normalize";
-import { Signup } from "../../features/auth/screens/Signup";
-import Favorites from "../../features/favorites/screens/Favorites";
+} from "@/features/network/services/connection";
+import LockModal from "@/features/auth/components/LockModal";
+import { loadQueryCache, saveQueryCache } from "@/app/providers/queryPersistence";
+import { QueryProvider } from "@/app/providers/QueryProvider";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import i18n from "@/shared/i18n/i18n";
+import HomeIcon from "@/assets/svgs/home.svg";
+import CategoriesIcon from "@/assets/svgs/products.svg";
+import ProfileIcon from "@/assets/svgs/user.svg";
+import CartIcon from "@/assets/svgs/cart.svg";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { Signup } from "@/features/auth/screens/Signup";
+import Favorites from "@/features/favorites/screens/Favorites";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTab = createBottomTabNavigator();

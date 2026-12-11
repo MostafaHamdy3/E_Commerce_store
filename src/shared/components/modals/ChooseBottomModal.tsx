@@ -9,12 +9,12 @@ import {
   StyleSheet,
 } from "react-native";
 
-import Close from "../../../assets/svgs/close.svg";
-import { isRTL } from "../../i18n/I18nUtils";
-import { useTheme } from "../../theme/ThemeContext";
-import { useModalAnimation } from "../../hooks/useModalAnimation";
-import RadioIcon from "../common/RadioIcon";
-import { scaleFont } from "../../utils/Normalize";
+import Close from "@/assets/svgs/close.svg";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { useModalAnimation } from "@/shared/hooks/useModalAnimation";
+import RadioIcon from "@/shared/components/common/RadioIcon";
+import { scaleFont } from "@/shared/utils/Normalize";
 
 type ChooseBottomModalProps = {
   showModal: boolean;

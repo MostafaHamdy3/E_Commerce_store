@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import { Button } from "../Button";
+import { Button } from "@/shared/components/common/Button";
 
-jest.mock("../../../i18n/I18nUtils", () => ({ isRTL: () => false }));
+jest.mock("@/shared/i18n/I18nUtils", () => ({ isRTL: () => false }));
 
 describe("Button", () => {
   it("renders its label and calls onPress when tapped", async () => {

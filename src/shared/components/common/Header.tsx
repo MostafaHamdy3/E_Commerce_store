@@ -2,10 +2,10 @@ import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-import ArrowBack from "../../../assets/svgs/arrow-right.svg";
-import { scaleFont } from "../../utils/Normalize";
-import { isRTL } from "../../i18n/I18nUtils";
-import { useTheme } from "../../theme/ThemeContext";
+import ArrowBack from "@/assets/svgs/arrow-right.svg";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { useTheme } from "@/shared/theme/ThemeContext";
 
 type HeaderProps = {
   title: string;

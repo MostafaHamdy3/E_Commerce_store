@@ -1,4 +1,4 @@
-import type { Product } from "../../features/products/services/products";
+import type { Product } from "@/features/products/services/products";
 
 /** Builds a minimal Product for tests; override only the fields a test cares about. */
 export const makeProduct = (overrides: Partial<Product> = {}): Product =>

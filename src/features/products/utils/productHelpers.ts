@@ -1,4 +1,4 @@
-import { type Product } from "../services/products";
+import { type Product } from "@/features/products/services/products";
 
 export interface CategoryGroup {
   category: string;

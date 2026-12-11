@@ -3,8 +3,8 @@ import { I18nManager, Text, View } from "react-native";
 
 import { useSelector } from "react-redux";
 
-import { selectNetwork } from "../store/networkSlice";
-import NoWifi from "../../../assets/svgs/no_internet.svg";
+import { selectNetwork } from "@/features/network/store/networkSlice";
+import NoWifi from "@/assets/svgs/no_internet.svg";
 
 const NoInternetConnection = () => {
   const { isConnected } = useSelector(selectNetwork);

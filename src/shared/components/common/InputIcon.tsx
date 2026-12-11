@@ -8,11 +8,11 @@ import {
   type TextInputProps,
 } from "react-native";
 
-import { useTheme } from "../../theme/ThemeContext";
-import { scaleFont } from "../../utils/Normalize";
-import Visible from "../../../assets/svgs/visible.svg";
-import UnVisible from "../../../assets/svgs/unVisible.svg";
-import { isRTL } from "../../i18n/I18nUtils";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { scaleFont } from "@/shared/utils/Normalize";
+import Visible from "@/assets/svgs/visible.svg";
+import UnVisible from "@/assets/svgs/unVisible.svg";
+import { isRTL } from "@/shared/i18n/I18nUtils";
 
 type inputIconProps = {
   escortSvg: JSX.Element;

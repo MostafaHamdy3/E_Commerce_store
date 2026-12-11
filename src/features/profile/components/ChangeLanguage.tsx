@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 
-import Language from "../../../assets/svgs/language.svg";
+import Language from "@/assets/svgs/language.svg";
 import SettingCard from "./SettingCard";
-import ChooseBottomModal from "../../../shared/components/modals/ChooseBottomModal";
-import { changeLanguage, getCurrentLanguage, isRTL } from "../../../shared/i18n/I18nUtils";
-import i18n from "../../../shared/i18n/i18n";
-import { selectAuth } from "../../auth/store/authSlice";
-import { updateLanguagePreference } from "../services/userPreferences";
+import ChooseBottomModal from "@/shared/components/modals/ChooseBottomModal";
+import { changeLanguage, getCurrentLanguage, isRTL } from "@/shared/i18n/I18nUtils";
+import i18n from "@/shared/i18n/i18n";
+import { selectAuth } from "@/features/auth/store/authSlice";
+import { updateLanguagePreference } from "@/features/profile/services/userPreferences";
 
 const ChangeLanguage = () => {
   const rtl = isRTL();

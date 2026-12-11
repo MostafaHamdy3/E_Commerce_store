@@ -1,9 +1,9 @@
 import { useCallback } from "react";
 import { useDispatch } from "react-redux";
 
-import { type AuthResponse } from "../services/auth";
-import { setAccessToken, setUserId } from "../../../shared/utils/storage";
-import { loginSuccess } from "../store/authSlice";
+import { type AuthResponse } from "@/features/auth/services/auth";
+import { setAccessToken, setUserId } from "@/shared/utils/storage";
+import { loginSuccess } from "@/features/auth/store/authSlice";
 
 export const useAuthSuccess = () => {
   const dispatch = useDispatch();

@@ -5,17 +5,17 @@ import { useNavigation } from "@react-navigation/native";
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useDispatch, useSelector } from "react-redux";
 
-import { scaleFont } from "../../../shared/utils/Normalize";
-import { type RootStackParamList } from "../../../app/navigation/types";
-import { type Product } from "../services/products";
-import ThemedIcon from "../../../shared/components/common/ThemedIcon";
-import { type RootState } from "../../../app/store";
-import { toggleFavorite } from "../../favorites/store/favoritesSlice";
-import { toggleCart } from "../../cart/store/cartSlice";
-import Heart from "../../../assets/svgs/heart-plus.svg";
-import HeartFilled from "../../../assets/svgs/heart.svg";
-import CartPlus from "../../../assets/svgs/cart-plus.svg";
-import Shopping from "../../../assets/svgs/shopping-cart.svg";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { type RootStackParamList } from "@/app/navigation/types";
+import { type Product } from "@/features/products/services/products";
+import ThemedIcon from "@/shared/components/common/ThemedIcon";
+import { type RootState } from "@/app/store";
+import { toggleFavorite } from "@/features/favorites/store/favoritesSlice";
+import { toggleCart } from "@/features/cart/store/cartSlice";
+import Heart from "@/assets/svgs/heart-plus.svg";
+import HeartFilled from "@/assets/svgs/heart.svg";
+import CartPlus from "@/assets/svgs/cart-plus.svg";
+import Shopping from "@/assets/svgs/shopping-cart.svg";
 
 type ProductCardNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 

@@ -1,4 +1,4 @@
-import Axios from "../../../shared/services/axiosConfig";
+import Axios from "@/shared/services/axiosConfig";
 
 export interface Product {
   id: number;

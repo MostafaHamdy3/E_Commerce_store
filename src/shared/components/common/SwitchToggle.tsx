@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 
 import ToggleSwitch from "toggle-switch-react-native";
 
-import { useTheme } from "../../theme/ThemeContext";
+import { useTheme } from "@/shared/theme/ThemeContext";
 
 type SwitchToggleProps = {
   isOn: boolean;

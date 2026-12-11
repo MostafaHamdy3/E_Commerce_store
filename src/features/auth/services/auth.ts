@@ -6,8 +6,8 @@ import {
 } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 
-import { auth, db } from "../../../../FirebaseConfig";
-import { clearAuth, getAccessToken } from "../../../shared/utils/storage";
+import { auth, db } from "@root/FirebaseConfig";
+import { clearAuth, getAccessToken } from "@/shared/utils/storage";
 
 export interface AuthCredentials {
   fullName?: string;

@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { type RootState } from "../../../app/store";
-import { type FirebaseUser } from "../services/auth";
+import { type RootState } from "@/app/store";
+import { type FirebaseUser } from "@/features/auth/services/auth";
 
 interface AuthState {
   isAuthenticated: boolean;

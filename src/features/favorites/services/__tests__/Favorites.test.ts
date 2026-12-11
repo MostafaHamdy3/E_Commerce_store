@@ -1,10 +1,10 @@
-import { makeProduct } from "../../../../shared/test-utils/fixtures";
+import { makeProduct } from "@/shared/test-utils/fixtures";
 
-import { loadFavorites, saveFavorites } from "../Favorites";
+import { loadFavorites, saveFavorites } from "@/features/favorites/services/Favorites";
 
 // In-memory stand-in for the shared MMKV instance.
 const mockStore = new Map<string, string>();
-jest.mock("../../../../shared/utils/storage", () => ({
+jest.mock("@/shared/utils/storage", () => ({
   storage: {
     set: (key: string, value: string) => mockStore.set(key, value),
     getString: (key: string) => mockStore.get(key),

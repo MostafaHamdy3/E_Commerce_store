@@ -1,5 +1,5 @@
-import { type CartItem } from "../store/cartSlice";
-import { storage } from "../../../shared/utils/storage";
+import { type CartItem } from "@/features/cart/store/cartSlice";
+import { storage } from "@/shared/utils/storage";
 
 const CART_KEY = "cart";
 

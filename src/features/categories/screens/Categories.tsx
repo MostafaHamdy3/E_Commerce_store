@@ -3,17 +3,17 @@ import React, { useCallback, useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
 
-import { useCategoriesQuery } from "../hooks/useCategoriesQuery";
-import { type Category } from "../../products/services/products";
-import ThemedRefreshControl from "../../../shared/components/common/ThemedRefreshControl";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import NoInternetConnection from "../../network/components/NoInternetConnection";
-import LoadingScreen from "../../../shared/components/LoadingScreen";
-import CategoryCard from "../components/CategoryCard";
-import { checkInternetConnection } from "../../network/services/connection";
-import { type RootStackParamList } from "../../../app/navigation/types";
-import i18n from "../../../shared/i18n/i18n";
-import Header from "../../../shared/components/common/Header";
+import { useCategoriesQuery } from "@/features/categories/hooks/useCategoriesQuery";
+import { type Category } from "@/features/products/services/products";
+import ThemedRefreshControl from "@/shared/components/common/ThemedRefreshControl";
+import { scaleFont } from "@/shared/utils/Normalize";
+import NoInternetConnection from "@/features/network/components/NoInternetConnection";
+import LoadingScreen from "@/shared/components/LoadingScreen";
+import CategoryCard from "@/features/categories/components/CategoryCard";
+import { checkInternetConnection } from "@/features/network/services/connection";
+import { type RootStackParamList } from "@/app/navigation/types";
+import i18n from "@/shared/i18n/i18n";
+import Header from "@/shared/components/common/Header";
 
 type CategoriesNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 

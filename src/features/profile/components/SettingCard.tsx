@@ -1,11 +1,11 @@
 import React from "react";
 import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 
-import { useTheme } from "../../../shared/theme/ThemeContext";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
-import Arrow from "../../../assets/svgs/arrow.svg";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import SwitchToggle from "../../../shared/components/common/SwitchToggle";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import Arrow from "@/assets/svgs/arrow.svg";
+import { scaleFont } from "@/shared/utils/Normalize";
+import SwitchToggle from "@/shared/components/common/SwitchToggle";
 
 type SettingCardProps = {
   leftText?: string;

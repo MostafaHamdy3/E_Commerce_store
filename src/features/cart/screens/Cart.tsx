@@ -2,14 +2,14 @@ import React from "react";
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 
-import i18n from "../../../shared/i18n/i18n";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import { Button } from "../../../shared/components/common/Button";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
-import { type NavigationProp } from "../../../app/navigation/types";
-import { type RootState } from "../../../app/store";
-import { type CartItem, updateQuantity } from "../store/cartSlice";
-import Header from "../../../shared/components/common/Header";
+import i18n from "@/shared/i18n/i18n";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { Button } from "@/shared/components/common/Button";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { type NavigationProp } from "@/app/navigation/types";
+import { type RootState } from "@/app/store";
+import { type CartItem, updateQuantity } from "@/features/cart/store/cartSlice";
+import Header from "@/shared/components/common/Header";
 
 interface CartProps {
   navigation: NavigationProp;
@@ -94,7 +94,7 @@ const Cart = ({ navigation }: CartProps) => {
             {i18n.t("cart.whenAdd")}
           </Text>
           <View className="items-center">
-            <Image source={require("../../../assets/images/cart.png")} className="w-64 h-64 mb-6" />
+            <Image source={require("@/assets/images/cart.png")} className="w-64 h-64 mb-6" />
           </View>
           <View className="px-8 mt-6">
             <Button btnText={i18n.t("cart.startShoppingNow")} onPress={goToProducts} />

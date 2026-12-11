@@ -1,14 +1,14 @@
 import { signInWithEmailAndPassword } from "firebase/auth";
 
-import { auth } from "../../../../../FirebaseConfig";
-import { clearAuth, getAccessToken } from "../../../../shared/utils/storage";
-import { login, restoreSession } from "../auth";
+import { auth } from "@root/FirebaseConfig";
+import { clearAuth, getAccessToken } from "@/shared/utils/storage";
+import { login, restoreSession } from "@/features/auth/services/auth";
 
-jest.mock("../../../../../FirebaseConfig", () => ({
+jest.mock("@root/FirebaseConfig", () => ({
   auth: { onAuthStateChanged: jest.fn() },
   db: {},
 }));
-jest.mock("../../../../shared/utils/storage", () => ({
+jest.mock("@/shared/utils/storage", () => ({
   getAccessToken: jest.fn(),
   clearAuth: jest.fn(),
 }));

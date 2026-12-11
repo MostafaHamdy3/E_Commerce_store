@@ -1,15 +1,15 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import i18n from "../../../shared/i18n/i18n";
-import FavoriteIcon from "../../../assets/svgs/favorite.svg";
-import Arrow from "../../../assets/svgs/arrow.svg";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import { useTheme } from "../../../shared/theme/ThemeContext";
+import i18n from "@/shared/i18n/i18n";
+import FavoriteIcon from "@/assets/svgs/favorite.svg";
+import Arrow from "@/assets/svgs/arrow.svg";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { useTheme } from "@/shared/theme/ThemeContext";
 import { useNavigation } from "@react-navigation/native";
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { type RootStackParamList } from "../../../app/navigation/types";
+import { type RootStackParamList } from "@/app/navigation/types";
 
 type FavoriteCardNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 

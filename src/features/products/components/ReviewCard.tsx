@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import { type Review } from "../services/products";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { type Review } from "@/features/products/services/products";
 
 interface ReviewCardProps {
   review: Review;

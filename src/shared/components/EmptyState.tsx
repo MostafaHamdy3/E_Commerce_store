@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { scaleFont } from "../utils/Normalize";
+import { scaleFont } from "@/shared/utils/Normalize";
 
 interface EmptyStateProps {
   message: string;

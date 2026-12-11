@@ -3,7 +3,7 @@ import { initializeApp } from "firebase/app";
 //@ts-ignore - getReactNativePersistence is available in react-native bundle
 import { initializeAuth, getReactNativePersistence } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { storage } from "./src/shared/utils/storage";
+import { storage } from "@/shared/utils/storage";
 
 const MMKVAdapter = {
   getItem: (key: string): Promise<string | null> => {

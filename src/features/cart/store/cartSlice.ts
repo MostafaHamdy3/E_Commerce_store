@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { type Product } from "../../products/services/products";
-import { loadCart, saveCart } from "../services/Cart";
+import { type Product } from "@/features/products/services/products";
+import { loadCart, saveCart } from "@/features/cart/services/Cart";
 
 export interface CartItem extends Product {
   quantity: number;

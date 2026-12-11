@@ -2,21 +2,21 @@ import React from "react";
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 
-import i18n from "../../../shared/i18n/i18n";
-import { scaleFont } from "../../../shared/utils/Normalize";
-import { isRTL } from "../../../shared/i18n/I18nUtils";
-import { type RootState } from "../../../app/store";
-import { removeFromFavorites } from "../store/favoritesSlice";
-import { toggleCart } from "../../cart/store/cartSlice";
-import ThemedIcon from "../../../shared/components/common/ThemedIcon";
-import { type Product } from "../../products/services/products";
-import { Button } from "../../../shared/components/common/Button";
-import { type NavigationProp } from "../../../app/navigation/types";
-import Header from "../../../shared/components/common/Header";
-import Trash from "../../../assets/svgs/trash.svg";
-import CartPlus from "../../../assets/svgs/cart-plus.svg";
-import Shopping from "../../../assets/svgs/shopping-cart.svg";
-import AddFavorite from "../../../assets/svgs/heart-plus.svg";
+import i18n from "@/shared/i18n/i18n";
+import { scaleFont } from "@/shared/utils/Normalize";
+import { isRTL } from "@/shared/i18n/I18nUtils";
+import { type RootState } from "@/app/store";
+import { removeFromFavorites } from "@/features/favorites/store/favoritesSlice";
+import { toggleCart } from "@/features/cart/store/cartSlice";
+import ThemedIcon from "@/shared/components/common/ThemedIcon";
+import { type Product } from "@/features/products/services/products";
+import { Button } from "@/shared/components/common/Button";
+import { type NavigationProp } from "@/app/navigation/types";
+import Header from "@/shared/components/common/Header";
+import Trash from "@/assets/svgs/trash.svg";
+import CartPlus from "@/assets/svgs/cart-plus.svg";
+import Shopping from "@/assets/svgs/shopping-cart.svg";
+import AddFavorite from "@/assets/svgs/heart-plus.svg";
 
 interface FavoritesProps {
   navigation: NavigationProp;

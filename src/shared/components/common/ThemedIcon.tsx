@@ -1,8 +1,8 @@
 import { memo, type ComponentType } from "react";
 import type { SvgProps } from "react-native-svg";
 
-import { useTheme } from "../../theme/ThemeContext";
-import type { ThemesVariables } from "../../theme/ThemeContext";
+import { useTheme } from "@/shared/theme/ThemeContext";
+import type { ThemesVariables } from "@/shared/theme/ThemeContext";
 
 type ThemedIconProps = Omit<SvgProps, "color" | "fill"> & {
   Icon: ComponentType<SvgProps>;

@@ -1,14 +1,14 @@
-import { makeProduct } from "../../../../shared/test-utils/fixtures";
+import { makeProduct } from "@/shared/test-utils/fixtures";
 
-import { saveFavorites } from "../../services/Favorites";
+import { saveFavorites } from "@/features/favorites/services/Favorites";
 import {
   addToFavorites,
   favoritesReducer,
   removeFromFavorites,
   toggleFavorite,
-} from "../favoritesSlice";
+} from "@/features/favorites/store/favoritesSlice";
 
-jest.mock("../../services/Favorites", () => ({
+jest.mock("@/features/favorites/services/Favorites", () => ({
   loadFavorites: jest.fn(() => []),
   saveFavorites: jest.fn(),
 }));
