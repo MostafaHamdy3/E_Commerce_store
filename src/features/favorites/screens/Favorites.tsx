@@ -1,5 +1,5 @@
 import React from "react";
-import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 
 import i18n from "@/shared/i18n/i18n";
@@ -13,6 +13,7 @@ import { type Product } from "@/features/products/services/products";
 import { Button } from "@/shared/components/common/Button";
 import { type NavigationProp } from "@/app/navigation/types";
 import Header from "@/shared/components/common/Header";
+import CachedImage from "@/shared/components/common/CachedImage";
 import Trash from "@/assets/svgs/trash.svg";
 import CartPlus from "@/assets/svgs/cart-plus.svg";
 import Shopping from "@/assets/svgs/shopping-cart.svg";
@@ -45,11 +46,7 @@ const Favorites = ({ navigation }: FavoritesProps) => {
 
     return (
       <View className="flex-row bg-bgContainer rounded-lg p-3 mb-3 items-center">
-        <Image
-          source={{ uri: item.thumbnail }}
-          className="w-20 h-20 rounded-lg"
-          resizeMode="cover"
-        />
+        <CachedImage uri={item.thumbnail} className="w-20 h-20 rounded-lg" />
         <View className="flex-1 ml-3">
           <Text
             className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}

@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -9,6 +9,7 @@ import { scaleFont } from "@/shared/utils/Normalize";
 import { type RootStackParamList } from "@/app/navigation/types";
 import { type Product } from "@/features/products/services/products";
 import ThemedIcon from "@/shared/components/common/ThemedIcon";
+import CachedImage from "@/shared/components/common/CachedImage";
 import { type RootState } from "@/app/store";
 import { toggleFavorite } from "@/features/favorites/store/favoritesSlice";
 import { toggleCart } from "@/features/cart/store/cartSlice";
@@ -55,7 +56,7 @@ const ProductCard = ({ product, fromCategory }: productCardProps) => {
       className={`${fromCategory ? "w-[48%]" : "w-48 mr-2"} bg-bgContainer rounded-lg p-4 mb-4 ${Platform.OS === "ios" ? "shadow-sm" : "shadow-md"}`}
     >
       <View className="w-48 h-48 self-center justify-center items-center mb-8">
-        <Image source={{ uri: product.thumbnail }} className="w-36 h-36" resizeMode="cover" />
+        <CachedImage uri={product.thumbnail} className="w-36 h-36" />
         <TouchableOpacity
           className="absolute top-2 left-2 z-10 bg-borderColor p-2 rounded-md"
           onPress={onAddToFav}

@@ -1,7 +1,6 @@
 import React, { useCallback, useMemo, useState } from "react";
 import {
   ActivityIndicator,
-  Image,
   ScrollView,
   StyleSheet,
   Text,
@@ -18,6 +17,7 @@ import NoInternetConnection from "@/features/network/components/NoInternetConnec
 import ReviewCard from "@/features/products/components/ReviewCard";
 import { calculateDiscountedPrice } from "@/features/products/utils/productHelpers";
 import Header from "@/shared/components/common/Header";
+import CachedImage from "@/shared/components/common/CachedImage";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleCart } from "@/features/cart/store/cartSlice";
 import { type RootState } from "@/app/store";
@@ -75,10 +75,10 @@ const ProductDetails = () => {
           className="bg-bgContainer items-center justify-center my-4 rounded-lg"
           style={styles.imageContainer}
         >
-          <Image
-            source={{ uri: selectedImage }}
+          <CachedImage
+            uri={selectedImage}
             style={styles.mainImage}
-            resizeMode="contain"
+            contentFit="contain"
             onLoadEnd={handleImageLoad}
           />
           {isImageLoading && (
@@ -105,7 +105,7 @@ const ProductDetails = () => {
                   selectedImage === image ? "border-2" : "border"
                 } ${selectedImage === image ? "border-primaryColor" : "border-placeholder"}`}
               >
-                <Image source={{ uri: image }} style={styles.thumbnail} resizeMode="cover" />
+                <CachedImage uri={image} style={styles.thumbnail} />
               </TouchableOpacity>
             ))}
           </ScrollView>

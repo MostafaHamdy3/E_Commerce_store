@@ -10,6 +10,7 @@ import { type NavigationProp } from "@/app/navigation/types";
 import { type RootState } from "@/app/store";
 import { type CartItem, updateQuantity } from "@/features/cart/store/cartSlice";
 import Header from "@/shared/components/common/Header";
+import CachedImage from "@/shared/components/common/CachedImage";
 
 interface CartProps {
   navigation: NavigationProp;
@@ -34,11 +35,7 @@ const Cart = ({ navigation }: CartProps) => {
   const renderItem = ({ item }: { item: CartItem }) => (
     <View className="flex-row items-center bg-bgContainer rounded-xl p-3 mx-4 mt-2">
       <View className="flex-1 flex-row items-center gap-3">
-        <Image
-          source={{ uri: item.thumbnail }}
-          className="w-20 h-20 rounded-lg"
-          resizeMode="cover"
-        />
+        <CachedImage uri={item.thumbnail} className="w-20 h-20 rounded-lg" />
         <View className="flex-1">
           <Text
             className={`text-mainColor ${rtl ? "font-arMd" : "font-enMd"}`}
